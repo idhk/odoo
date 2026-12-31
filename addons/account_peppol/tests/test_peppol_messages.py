@@ -53,7 +53,7 @@ class TestPeppolMessageCommon(TestAccountMoveSendCommon):
             'country_id': cls.env.ref('base.be').id,
             'invoice_sending_method': 'peppol',
             'peppol_eas': '0208',
-            'peppol_endpoint': '3141592654',
+            'peppol_endpoint': '0314159265',
         }, {
             'name': 'Molly',
             'city': 'Namur',
@@ -61,7 +61,7 @@ class TestPeppolMessageCommon(TestAccountMoveSendCommon):
             'country_id': cls.env.ref('base.be').id,
             'invoice_sending_method': 'peppol',
             'peppol_eas': '0208',
-            'peppol_endpoint': '2718281828',
+            'peppol_endpoint': '0271828182',
         }])
 
         cls.env['res.partner.bank'].create({
@@ -116,16 +116,17 @@ class TestPeppolMessageCommon(TestAccountMoveSendCommon):
                             {
                                 "href": f"http://iap-services.odoo.com/iso6523-actorid-upis%3A%3A{url_quoted_peppol_identifier}/services/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Abilling%3A3.0%3A%3A2.1",
                                 "document_id": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1",
+                                "formats": ["urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0"],
                             },
                         ],
                     },
                 }
                 return response
-            if peppol_identifier.endswith('3141592654'):
+            if peppol_identifier.endswith('0314159265'):
                 response.status_code = 404
                 response.json = lambda: {"error": {"code": "NOT_FOUND", "message": "no naptr record", "retryable": False}}
                 return response
-            if peppol_identifier.endswith('2718281828'):
+            if peppol_identifier.endswith('0271828182'):
                 response.status_code = 200
                 response.json = lambda: {
                     "result": {
@@ -137,27 +138,27 @@ class TestPeppolMessageCommon(TestAccountMoveSendCommon):
                             {
                                 "href": f"http://iap-services.odoo.com/iso6523-actorid-upis%3A%3A{url_quoted_peppol_identifier}/services/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Abilling%3A3.0%3A%3A2.1",
                                 "document_id": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1",
+                                "formats": ["urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0"],
                             },
                             {
                                 "href": f"http://iap-services.odoo.com/iso6523-actorid-upis%3A%3A{url_quoted_peppol_identifier}/services/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Aselfbilling%3A3.0%3A%3A2.1",
                                 "document_id": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:selfbilling:3.0::2.1",
+                                "formats": ["urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:selfbilling:3.0"],
                             },
                         ],
                     },
                 }
                 return response
-
-            if peppol_identifier == '0198:dk16356706':
-                response.status_code = 200
-                response.json = lambda: {"result": {
-                        'identifier': peppol_identifier,
-                        'smp_base_url': "http://iap-services.odoo.com",
-                        'ttl': 60,
-                        'service_group_url': f'http://iap-services.odoo.com/iso6523-actorid-upis%3A%3A{url_quoted_peppol_identifier}',
-                        'services': [],
-                    },
-                }
-                return response
+            response.status_code = 200
+            response.json = lambda: {"result": {
+                    'identifier': peppol_identifier,
+                    'smp_base_url': "http://iap-services.odoo.com",
+                    'ttl': 60,
+                    'service_group_url': f'http://iap-services.odoo.com/iso6523-actorid-upis%3A%3A{url_quoted_peppol_identifier}',
+                    'services': [],
+                },
+            }
+            return response
 
         body = json.loads(r.body)
         if url == '/api/peppol/1/send_document':
@@ -204,9 +205,20 @@ class TestPeppolMessageCommon(TestAccountMoveSendCommon):
                     'state': 'done' if not cls.env.context.get('error') else 'error',
                     'direction': 'incoming',
                     'document_type': 'Invoice',
+                    'origin_message_uuid': FAKE_UUID[1],
                 }
 
             response.json = lambda: {'result': {uuid: response_content}}
+            return response
+
+        if url == '/api/peppol/1/send_response':
+            # This will be called if account_peppol_response is installed, to be overridden in that module
+            num_responses = len(body['params']['reference_uuids'])
+            response.json = lambda: {
+                'result': {
+                    'messages': [{'message_uuid': 'rrrrrrrr-rrrr-rrrr-rrrr-rrrrrrrrrrrr'}] * num_responses
+                }
+            }
             return response
 
         return super()._request_handler(s, r, **kw)
@@ -274,15 +286,15 @@ class TestPeppolMessage(TestPeppolMessageCommon):
         self.assertTrue(wizard.sending_method_checkboxes['peppol']['readonly'])  # peppol is not possible to select
         self.assertFalse(wizard.alerts)  # there is no alerts
 
-    @patch('odoo.addons.account_peppol.models.res_partner.ResPartner._check_document_type_support', return_value=False)
-    def test_send_peppol_alerts_not_valid_format_partner(self, mocked_check):
+    def test_send_peppol_alerts_not_valid_format_partner(self):
+        ''' Tries to send using the NLCIUS format but the partner only accepts BIS3 '''
+        self.valid_partner.invoice_edi_format = 'nlcius'
         move = self.create_move(self.valid_partner)
         move.action_post()
-        wizard = self.create_send_and_print(move, sending_methods=['peppol'])  # partner can't receive BIS3 so Peppol not checked by default, force it
-
-        self.assertEqual(wizard.invoice_edi_format, 'ubl_bis3')
-        self.assertEqual(self.valid_partner.peppol_verification_state, 'not_valid_format')  # on peppol but can't receive bis3
+        wizard = self.create_send_and_print(move, sending_methods=['peppol'])  # Peppol not checked by default, force it
+        self.assertEqual(wizard.invoice_edi_format, 'nlcius')
         self.assertTrue('account_peppol_warning_partner' in wizard.alerts)
+        self.assertEqual(self.valid_partner.peppol_verification_state, 'not_valid_format')  # on peppol but can't receive NLCIUS
 
     def test_send_peppol_alerts_invalid_partner(self):
         """If there's already account_edi_ubl_cii_configure_partner, the warning should not appear."""
@@ -379,6 +391,40 @@ class TestPeppolMessage(TestPeppolMessageCommon):
                 'move_type': 'in_invoice',
             }])
 
+    def test_receive_peppol_document_parsing_failure_creates_empty_move(self):
+        # return False to simulate an error during the parsing
+        with patch(
+            'odoo.addons.account.models.account_move.AccountMove._extend_with_attachments',
+            return_value=False,
+        ):
+            self.env['account_edi_proxy_client.user']._cron_peppol_get_new_documents()
+
+        move = self.env['account.move'].search([('peppol_message_uuid', '=', FAKE_UUID[1])])
+        self.assertTrue(move, "the move should still have been created")
+
+        # Move should be fully empty
+        self.assertFalse(move.invoice_line_ids)
+        self.assertFalse(move.partner_id)
+        self.assertEqual(move.amount_total, 0)
+        self.assertEqual(move.state, 'draft')
+        self.assertEqual(move.peppol_move_state, 'done')
+
+        messages = self.env['mail.message'].search([
+            ('model', '=', 'account.move'),
+            ('res_id', '=', move.id),
+        ])
+        self.assertTrue(
+            messages.filtered(lambda m: 'error' in (m.body or '').lower()),
+            "an error should be surfaced to the user on the failed import",
+        )
+
+        # document must be attached even if there's nothing
+        attachment = self.env['ir.attachment'].search([
+            ('res_model', '=', 'account.move'),
+            ('res_id', '=', move.id),
+        ])
+        self.assertTrue(attachment, "the original document should still be attached to the move")
+
     def test_peppol_document_retrieval_with_company_context(self):
         # Ensure that the bill creation is done using the move company/proxy user context
 
@@ -423,12 +469,12 @@ class TestPeppolMessage(TestPeppolMessageCommon):
                 'peppol_endpoint': '0477472701',
             }])
 
-        new_partner.peppol_endpoint = '3141592654'
+        new_partner.peppol_endpoint = '0314159265'
         self.assertRecordValues(
             new_partner, [{
                 'peppol_verification_state': 'not_valid',
                 'peppol_eas': '0208',
-                'peppol_endpoint': '3141592654',
+                'peppol_endpoint': '0314159265',
             }])
 
         # the participant exists on the network but cannot receive XRechnung
@@ -538,7 +584,7 @@ class TestPeppolMessage(TestPeppolMessageCommon):
         """When in multi/async mode, the generation of XML can fail silently (without raising).
         This needs to be reflected as an error and put the move in Peppol Error state.
         """
-        def mocked_export_invoice_constraints(self, invoice, vals):
+        def mocked_export_document_node_constraints(self, vals):
             return {'test_error_key': 'test_error_description'}
 
         self.valid_partner.invoice_edi_format = 'ubl_bis3'
@@ -548,8 +594,8 @@ class TestPeppolMessage(TestPeppolMessageCommon):
 
         wizard = self.create_send_and_print(move_1 + move_2)
         with patch(
-            'odoo.addons.account_edi_ubl_cii.models.account_edi_xml_ubl_20.AccountEdiXmlUBL20._export_invoice_constraints',
-            mocked_export_invoice_constraints
+            'odoo.addons.account_edi_ubl_cii.models.account_edi_ubl.AccountEdiUBL._export_document_node_constraints',
+            mocked_export_document_node_constraints
         ):
             wizard.action_send_and_print()
             self.env.ref('account.ir_cron_account_move_send').method_direct_trigger()
@@ -644,6 +690,27 @@ class TestPeppolMessage(TestPeppolMessageCommon):
             "Peppol XML must embed the already-generated PDF"
         )
 
+    def test_send_email_then_peppol_attachments_in_chatter(self):
+        """ The peppol chatter message must show the pdf and xml even if they
+        were already generated by a previous send (by email). """
+        move = self.create_move(self.valid_partner)
+        move.action_post()
+        wizard_email = self.create_send_and_print(move, sending_methods=['email'])
+        wizard_email.action_send_and_print()
+        self.assertTrue(move.invoice_pdf_report_id)
+
+        wizard_peppol = self.create_send_and_print(move, sending_methods=['peppol'])
+        wizard_peppol.action_send_and_print()
+
+        message = move.message_ids.filtered(
+            lambda m: 'sent to the Peppol Access Point' in (m.preview or '')
+        )[:1]
+        self.assertTrue(message)
+        self.assertEqual(
+            sorted(message.attachment_ids.mapped('name')),
+            sorted([move.invoice_pdf_report_id.name, move.ubl_cii_xml_id.name]),
+        )
+
 
 @freeze_time('2023-01-01')
 @tagged('-at_install', 'post_install')
@@ -705,3 +772,41 @@ class TestPeppolSelfBillingImport(TestPeppolMessageCommon):
                 'currency_id': self.env.ref('base.EUR').id,
             },
         ])
+
+    def test_receive_self_billed_invoice_from_peppol_multi_company(self):
+        """Test that when two companies exist in the database and both are registered on Peppol, receiving a
+        self-billed invoice from Peppol assigns the invoice to the correct company."""
+
+        other_company = self.setup_other_company()['company']
+        other_company.write(
+            {
+                "country_id": self.env.ref("base.be").id,
+                "peppol_eas": "0208",
+                "peppol_endpoint": "0477472701",
+                "account_peppol_proxy_state": "receiver",
+            }
+        )
+        edi_identification = self.env["account_edi_proxy_client.user"]._get_proxy_identification(
+            other_company, "peppol"
+        )
+        self.env["account_edi_proxy_client.user"].create(
+            {
+                "company_id": other_company.id,
+                "id_client": "random-id",
+                "proxy_type": "peppol",
+                "edi_mode": "test",
+                "edi_identification": edi_identification,
+                "private_key_id": self.private_key.id,
+                "refresh_token": FAKE_UUID[0],
+            }
+        )
+
+        # Receive the self-billed invoices (using existing mock data)
+        self.env["account_edi_proxy_client.user"]._cron_peppol_get_new_documents()
+
+        # Verify that 1 invoice was received in each company
+        moves = self.env["account.move"].search([("peppol_message_uuid", "=", FAKE_UUID[1])])
+        self.assertEqual(len(moves), 2)
+        self.assertEqual(len(moves.company_id), 2)
+        self.assertEqual(len(moves.line_ids), 4)
+        self.assertEqual(set(moves.mapped("move_type")), {"out_invoice"})

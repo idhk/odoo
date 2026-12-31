@@ -1,18 +1,22 @@
 /** @odoo-module */
 
-import { after, describe, expect, mockFetch, test } from "@odoo/hoot";
+import {
+    describe,
+    expect,
+    microTick,
+    mockFetch,
+    mockWebSocket,
+    mockWorker,
+    test,
+    tick,
+} from "@odoo/hoot";
 import { parseUrl } from "../local_helpers";
 
-/**
- * @param {Blob | MediaSource} obj
- */
-function createObjectURL(obj) {
-    const url = URL.createObjectURL(obj);
-    after(() => URL.revokeObjectURL(url));
-    return url;
-}
-
 describe(parseUrl(import.meta.url), () => {
+    /** @type {BroadcastChannel} */
+    let broadcastChannel;
+    let objectURL;
+
     test("setup network values", async () => {
         expect(document.cookie).toBe("");
 
@@ -32,7 +36,7 @@ describe(parseUrl(import.meta.url), () => {
         const blob = new Blob([JSON.stringify({ name: "coucou" })], {
             type: "application/json",
         });
-        const blobUrl = createObjectURL(blob);
+        const blobUrl = URL.createObjectURL(blob);
         const blobResponse = await fetch(blobUrl).then((res) => res.json());
         const dataResponse = await fetch("data:text/html,<body></body>").then((res) => res.text());
 
@@ -62,7 +66,7 @@ describe(parseUrl(import.meta.url), () => {
         const blob = new Blob([JSON.stringify({ name: "coucou" })], {
             type: "application/json",
         });
-        const blobUrl = createObjectURL(blob);
+        const blobUrl = URL.createObjectURL(blob);
         const response = await fetch(blobUrl);
         const json = await response.json();
 
@@ -80,7 +84,7 @@ describe(parseUrl(import.meta.url), () => {
         const blob = new Blob([JSON.stringify({ name: "coucou" })], {
             type: "application/json",
         });
-        const blobUrl = createObjectURL(blob);
+        const blobUrl = URL.createObjectURL(blob);
         const response = await fetch(blobUrl);
 
         expect(response.headers).toEqual(new Headers([["Content-Type", "text/plain"]]));
@@ -90,6 +94,255 @@ describe(parseUrl(import.meta.url), () => {
         expect(text).toBe("Some other content");
 
         expect.verifySteps([blobUrl]);
+    });
+
+    // ! WARNING: the following 2 tests need to be run sequentially to work, as they
+    // ! attempt to test the in-between-tests object URLs cleanup.
+    test("object URLs are revoked between tests: setup", async () => {
+        objectURL = URL.createObjectURL(new Blob(["coucou"]));
+
+        expect(await fetch(objectURL).then((res) => res.text())).toBe("coucou");
+    });
+    test("object URLs are revoked between tests: check", async () => {
+        expect(objectURL).toMatch(/^blob:/);
+
+        await expect(fetch(objectURL)).rejects.toThrow();
+    });
+
+    test("broadcast channels only reach other channels of the same name", async () => {
+        const sender = new BroadcastChannel("hoot");
+        const receiver = new BroadcastChannel("hoot");
+        const other = new BroadcastChannel("other");
+        const message = { value: 1 };
+        sender.onmessage = () => expect.step("sender");
+        receiver.onmessage = (ev) => {
+            expect.step(`receiver:${ev.data.value}`);
+            expect(ev.data).not.toBe(message);
+        };
+        other.onmessage = () => expect.step("other");
+
+        expect(sender.name).toBe("hoot");
+
+        sender.postMessage(message);
+
+        // Messages are delivered asynchronously, in a later task
+        expect.verifySteps([]);
+
+        await microTick();
+
+        expect.verifySteps([]);
+
+        await tick();
+
+        expect.verifySteps(["receiver:1"]);
+
+        receiver.close();
+        sender.postMessage(message);
+        await tick();
+
+        expect.verifySteps([]);
+
+        sender.close();
+
+        expect(() => sender.postMessage(message)).toThrow(DOMException);
+        expect(() => new BroadcastChannel()).toThrow(TypeError);
+    });
+
+    test("mocked messages are delivered in posting order", async () => {
+        const first = new BroadcastChannel("hoot");
+        const second = new BroadcastChannel("hoot");
+        const { port1, port2 } = new MessageChannel();
+        first.onmessage = (ev) => expect.step(`first:${ev.data}`);
+        second.onmessage = (ev) => {
+            expect.step(`second:${ev.data}`);
+            if (ev.data === "a") {
+                second.postMessage("d");
+            }
+        };
+        port2.onmessage = (ev) => expect.step(`port:${ev.data}`);
+
+        first.postMessage("a");
+        port1.postMessage("b");
+        second.postMessage("c");
+        await tick();
+
+        // Messages posted while delivering are delivered in a later task
+        expect.verifySteps(["second:a", "port:b", "first:c"]);
+
+        await tick();
+
+        expect.verifySteps(["first:d"]);
+    });
+
+    test("message ports send copies of their messages", async () => {
+        const { port1, port2 } = new MessageChannel();
+        const message = { value: 1 };
+        port2.onmessage = (ev) => {
+            expect.step(`message:${ev.data.value}`);
+            expect(ev.data).not.toBe(message);
+        };
+
+        port1.postMessage(message);
+        message.value = 2;
+
+        expect.verifySteps([]);
+
+        await microTick();
+
+        expect.verifySteps([]);
+
+        await tick();
+
+        expect.verifySteps(["message:1"]);
+        expect(() => port1.postMessage(() => {})).toThrow(/could not be cloned/);
+    });
+
+    test("message ports queue messages until started", async () => {
+        const { port1, port2 } = new MessageChannel();
+        port2.addEventListener("message", (ev) => expect.step(ev.data));
+
+        port1.postMessage("a");
+        await tick();
+
+        expect.verifySteps([]);
+
+        port1.postMessage("b");
+        port2.start();
+        port1.postMessage("c");
+        await tick();
+
+        expect.verifySteps(["a", "b", "c"]);
+
+        port2.close();
+        port1.postMessage("d");
+        await tick();
+
+        expect.verifySteps([]);
+    });
+
+    test("message ports deliver messages posted before their sibling is closed", async () => {
+        const { port1, port2 } = new MessageChannel();
+        port1.onmessage = (ev) => expect.step(`port1:${ev.data}`);
+        port2.addEventListener("message", (ev) => expect.step(`port2:${ev.data}`));
+
+        port1.postMessage("a");
+        port2.postMessage("b");
+        port1.postMessage("c");
+        port1.close();
+        port1.postMessage("d");
+        port2.postMessage("e");
+        await tick();
+
+        expect.verifySteps([]);
+
+        port2.start();
+        await tick();
+
+        expect.verifySteps(["port2:a", "port2:c"]);
+    });
+
+    test("message ports do not receive messages once closed", async () => {
+        const { port1, port2 } = new MessageChannel();
+        port2.onmessage = (ev) => {
+            expect.step(ev.data);
+            port2.close();
+        };
+
+        port1.postMessage("a");
+        port1.postMessage("b");
+        await tick();
+
+        expect.verifySteps(["a"]);
+    });
+
+    test("message ports transfer ports", async () => {
+        const channel = new MessageChannel();
+        const { port1, port2 } = new MessageChannel();
+        port2.onmessage = (ev) => {
+            expect.step(ev.data);
+            expect(ev.ports).toEqual([channel.port1]);
+        };
+
+        port1.postMessage("transfer", [channel.port1]);
+        await tick();
+
+        expect.verifySteps(["transfer"]);
+    });
+
+    test("terminated workers drop their pending messages", async () => {
+        /** @type {MessagePort} */
+        let workerPort;
+        mockWorker((worker) => {
+            workerPort = worker._messageChannel.port2;
+            workerPort.addEventListener("message", (ev) => expect.step(`worker:${ev.data}`));
+        });
+
+        const worker = new Worker("/worker.js");
+        worker.onmessage = (ev) => expect.step(`page:${ev.data}`);
+        worker.postMessage("a");
+        workerPort.postMessage("b");
+        await tick();
+
+        expect.verifySteps(["worker:a", "page:b"]);
+
+        worker.postMessage("c");
+        workerPort.postMessage("d");
+        worker.terminate();
+        await tick();
+
+        expect.verifySteps([]);
+    });
+
+    test("websockets close after their last messages", async () => {
+        /** @type {WebSocket} */
+        let serverWs;
+        mockWebSocket((ws) => {
+            serverWs = ws;
+            ws.addEventListener("message", (ev) => expect.step(`server:${ev.data}`));
+            ws.addEventListener("close", () => expect.step("server:close"));
+        });
+
+        const clientWs = new WebSocket("ws://127.0.0.1/hoot");
+        clientWs.onmessage = (ev) => expect.step(`client:${ev.data}`);
+        clientWs.onclose = () => expect.step("client:close");
+        await tick();
+
+        serverWs.send("a");
+        serverWs.send("b");
+        serverWs.close();
+
+        expect.verifySteps([]);
+
+        await tick();
+
+        expect.verifySteps(["client:a", "client:b", "client:close", "server:close"]);
+
+        const otherWs = new WebSocket("ws://127.0.0.1/hoot");
+        await tick();
+        otherWs.send("c");
+        otherWs.close();
+
+        expect.verifySteps([]);
+
+        await tick();
+
+        expect.verifySteps(["server:c", "server:close"]);
+    });
+
+    // ! WARNING: the following 2 tests need to be run sequentially to work, as they
+    // ! attempt to test the in-between-tests broadcast channels cleanup.
+    test("broadcast channels are closed between tests: setup", async () => {
+        broadcastChannel = new BroadcastChannel("hoot");
+
+        expect(broadcastChannel.name).toBe("hoot");
+    });
+    test("broadcast channels are closed between tests: check", async () => {
+        broadcastChannel.onmessage = () => expect.step("message");
+        new BroadcastChannel("hoot").postMessage("test");
+        await tick();
+
+        expect.verifySteps([]);
+        expect(() => broadcastChannel.postMessage("test")).toThrow(DOMException);
     });
 
     test("mock response with nested blobs", async () => {
@@ -152,6 +405,14 @@ describe(parseUrl(import.meta.url), () => {
         expect(result.get("name")).toBe("Frodo");
     });
 
+    test("mock responses: invalid formData", async () => {
+        mockFetch(() => "some text");
+
+        const response = await fetch("/formData");
+
+        await expect(response.formData()).rejects.toThrow(TypeError);
+    });
+
     test("mock responses: json", async () => {
         mockFetch(() => ({ json: "content" }));
 
@@ -168,6 +429,25 @@ describe(parseUrl(import.meta.url), () => {
         const result = await response.text();
 
         expect(result).toBe("some text");
+    });
+
+    test("mock responses: stream", async () => {
+        const encoder = new TextEncoder();
+        mockFetch(
+            () =>
+                new Response(
+                    new ReadableStream({
+                        start(controller) {
+                            controller.enqueue(encoder.encode("streamed content"));
+                            controller.close();
+                        },
+                    })
+                )
+        );
+        const response = await fetch("/stream");
+        const { value } = await response.body.getReader().read();
+        expect(response.headers.get("content-type")).toBe(null);
+        expect(new TextDecoder().decode(value)).toBe("streamed content");
     });
 
     test("mock responses: error handling after reading body", async () => {

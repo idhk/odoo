@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
-from odoo import fields, models, api
+from odoo import models, api
 from odoo.tools import float_compare, float_is_zero
 from odoo.tools.misc import groupby
 
@@ -40,7 +40,8 @@ class AccountMove(models.Model):
             for line in move.invoice_line_ids:
                 # Filter out lines being not eligible for price difference.
                 # Moreover, this function is used for standard cost method only.
-                if not line._eligible_for_cogs() or line.product_id.cost_method != 'standard':
+                # We also filter out services to filter out landed costs (they are eligible for cogs but we want to filter them out here)
+                if not line._eligible_for_cogs() or line.product_id.type == 'service' or line.product_id.cost_method != 'standard':
                     continue
 
                 # Retrieve accounts needed to generate the price difference.
@@ -77,14 +78,11 @@ class AccountMove(models.Model):
                         'price_unit': price_unit_val_dif,
                         'price_subtotal': relevant_qty * price_unit_val_dif,
                         'amount_currency': relevant_qty * price_unit_val_dif,
-                        'balance': line.currency_id._convert(
-                            relevant_qty * price_unit_val_dif,
-                            line.company_currency_id,
-                            line.company_id, fields.Date.today(),
-                        ),
+                        'balance': line.company_currency_id.round(relevant_qty * price_unit_val_dif / line.currency_rate),
                         'account_id': debit_pdiff_account.id,
                         'analytic_distribution': line.analytic_distribution,
                         'display_type': 'cogs',
+                        'tax_ids': [],
                     }
                     lines_vals_list.append(vals)
 
@@ -100,14 +98,11 @@ class AccountMove(models.Model):
                         'price_unit': -price_unit_val_dif,
                         'price_subtotal': relevant_qty * -price_unit_val_dif,
                         'amount_currency': relevant_qty * -price_unit_val_dif,
-                        'balance': line.currency_id._convert(
-                            relevant_qty * -price_unit_val_dif,
-                            line.company_currency_id,
-                            line.company_id, fields.Date.today(),
-                        ),
+                        'balance': line.company_currency_id.round(relevant_qty * -price_unit_val_dif / line.currency_rate),
                         'account_id': line.account_id.id,
                         'analytic_distribution': line.analytic_distribution,
                         'display_type': 'cogs',
+                        'tax_ids': [],
                     }
                     lines_vals_list.append(vals)
         return lines_vals_list

@@ -3,6 +3,7 @@ import {
     click,
     contains,
     defineMailModels,
+    hover,
     insertText,
     onRpcBefore,
     onRpcAfter,
@@ -14,8 +15,8 @@ import {
     triggerHotkey,
 } from "@mail/../tests/mail_test_helpers";
 import { describe, expect, test } from "@odoo/hoot";
-import { Deferred } from "@odoo/hoot-mock";
-import { mockService, serverState, withUser } from "@web/../tests/web_test_helpers";
+import { animationFrame, Deferred } from "@odoo/hoot-mock";
+import { mockService, onRpc, serverState, withUser } from "@web/../tests/web_test_helpers";
 
 import { rpc } from "@web/core/network/rpc";
 
@@ -67,6 +68,11 @@ test("reply: discard on pressing escape", async () => {
         notification_type: "inbox",
         res_partner_id: serverState.partnerId,
     });
+    const { promise: fetchHeld, resolve: releaseFetch } = Promise.withResolvers();
+    onRpc("res.partner", "get_mention_suggestions", async () => {
+        step("get_mention_suggestions");
+        await fetchHeld;
+    });
     await start();
     await openDiscuss();
     await contains(".o-mail-Message");
@@ -81,9 +87,12 @@ test("reply: discard on pressing escape", async () => {
     await contains(".o-mail-Composer");
     // Escape on suggestion prompt does not stop replying
     await insertText(".o-mail-Composer-input", "@");
-    await contains(".o-mail-Composer-suggestionList .o-open");
+    await assertSteps(["get_mention_suggestions"]);
+    await contains(".o-mail-Composer-suggestionList .o-open .o-mail-NavigableList-item");
     triggerHotkey("Escape");
     await contains(".o-mail-Composer-suggestionList .o-open", { count: 0 });
+    releaseFetch();
+    await animationFrame(); // wait for any re-open of the list by the late answer
     await contains(".o-mail-Composer");
     await click(".o-mail-Composer-input").catch(() => {});
     await contains(".o-mail-Composer.o-focused");
@@ -159,21 +168,39 @@ test('"reply to" composer should send message if message replied to is not a not
 
 test("show subject of message in Inbox", async () => {
     const pyEnv = await startServer();
-    const messageId = pyEnv["mail.message"].create({
-        body: "not empty",
-        model: "discuss.channel",
-        needaction: true,
-        subject: "Salutations, voyageur",
-    });
-    pyEnv["mail.notification"].create({
-        mail_message_id: messageId,
-        notification_status: "sent",
-        notification_type: "inbox",
-        res_partner_id: serverState.partnerId,
-    });
+    const [messageId1, messageId2] = pyEnv["mail.message"].create([
+        {
+            body: "not empty",
+            model: "discuss.channel",
+            needaction: true,
+            subject: "Salutations, voyageur",
+        },
+        {
+            body: "",
+            model: "discuss.channel",
+            needaction: true,
+            subject: "Hello, wanderer",
+        },
+    ]);
+    pyEnv["mail.notification"].create([
+        {
+            mail_message_id: messageId1,
+            notification_status: "sent",
+            notification_type: "inbox",
+            res_partner_id: serverState.partnerId,
+        },
+        {
+            mail_message_id: messageId2,
+            notification_status: "sent",
+            notification_type: "inbox",
+            res_partner_id: serverState.partnerId,
+        },
+    ]);
     await start();
     await openDiscuss();
     await contains(".o-mail-Message", { text: "Subject: Salutations, voyageurnot empty" });
+    // Empty body: display subject only
+    await contains(".o-mail-Message:has(:text('Subject: Hello, wanderer'))");
 });
 
 test("show subject of message in history", async () => {
@@ -785,4 +812,35 @@ test("can reply to email message", async () => {
     await click("[title='Expand']");
     await click("[title='Reply']");
     await contains(".o-mail-Composer", { text: "Replying to md@oilcompany.fr" });
+});
+
+test("no reply on a message of an archived channel", async () => {
+    const pyEnv = await startServer();
+    for (const [active, body] of [
+        [true, "active channel message"],
+        [false, "archived channel message"],
+    ]) {
+        const channelId = pyEnv["discuss.channel"].create({ active, name: body });
+        const messageId = pyEnv["mail.message"].create({
+            body,
+            model: "discuss.channel",
+            needaction: true,
+            res_id: channelId,
+        });
+        pyEnv["mail.notification"].create({
+            mail_message_id: messageId,
+            notification_status: "sent",
+            notification_type: "inbox",
+            res_partner_id: serverState.partnerId,
+        });
+    }
+    await start();
+    await openDiscuss();
+    await hover(".o-mail-Message:contains(active channel message)");
+    await contains(".o-mail-Message:contains(active channel message) [title='Reply']");
+    await hover(".o-mail-Message:contains(archived channel message)");
+    await contains(".o-mail-Message:contains(archived channel message) [title='Mark as Read']");
+    await contains(".o-mail-Message:contains(archived channel message) [title='Reply']", {
+        count: 0,
+    });
 });

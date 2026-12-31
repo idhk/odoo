@@ -2,8 +2,8 @@
 
 import { delay, tick } from "@odoo/hoot-dom";
 import {
-    mockedCancelAnimationFrame,
-    mockedRequestAnimationFrame,
+    _mockedCancelAnimationFrame,
+    _mockedRequestAnimationFrame,
 } from "@web/../lib/hoot-dom/helpers/time";
 import { isInstanceOf } from "../../hoot-dom/hoot_dom_utils";
 import { makeNetworkLogger } from "../core/logger";
@@ -23,9 +23,7 @@ import { ensureTest } from "../main_runner";
  *  url?: string;
  * }} MockResponseInit
  *
- * @typedef {AbortController
- *  | MockBroadcastChannel
- *  | MockMessageChannel
+ * @typedef {MockBroadcastChannel
  *  | MockMessagePort
  *  | MockSharedWorker
  *  | MockWebSocket
@@ -40,6 +38,7 @@ import { ensureTest } from "../main_runner";
 
 const {
     AbortController,
+    Array: { isArray: $isArray },
     Blob,
     BroadcastChannel,
     document,
@@ -48,17 +47,20 @@ const {
     Headers,
     Map,
     Math: { floor: $floor, max: $max, min: $min, random: $random },
+    MessageChannel,
     Object: {
         assign: $assign,
         create: $create,
         defineProperty: $defineProperty,
         entries: $entries,
+        freeze: $freeze,
     },
     ProgressEvent,
     ReadableStream,
     Request,
     Response,
     Set,
+    structuredClone,
     TextEncoder,
     Uint8Array,
     URL,
@@ -70,6 +72,23 @@ const { parse: $parse, stringify: $stringify } = globalThis.JSON;
 //-----------------------------------------------------------------------------
 // Internal
 //-----------------------------------------------------------------------------
+
+/**
+ * Returns a promise resolved in the next task, like {@link tick}, but scheduled
+ * through a (real) message channel: browsers clamp nested `setTimeout(0)` calls
+ * to 4ms, which adds up quickly when messages are relayed through the mocked
+ * workers, ports and sockets (e.g. bus notifications).
+ *
+ * @returns {Promise<void>}
+ */
+function nextTask() {
+    return new Promise((resolve) => {
+        nextTaskResolvers.push(resolve);
+        if (nextTaskResolvers.length === 1) {
+            nextTaskChannel.port2.postMessage(null);
+        }
+    });
+}
 
 /**
  * @param {EventTarget} target
@@ -87,27 +106,20 @@ function dispatchClose(target, eventInit) {
 
 /**
  * @param {EventTarget} target
- * @param {any} data
- * @param {Transferable[] | StructuredSerializeOptions} [transfer]
+ * @param {MessageEventInit & { ports?: MockMessagePort[] }} eventInit
  */
-async function dispatchMessage(target, data, transfer) {
-    const targets = [];
-    if (transfer) {
-        targets.push(...(transfer?.transfer || transfer));
+function dispatchMessage(target, { ports, ...eventInit }) {
+    const event = new MessageEvent("message", eventInit);
+    if (ports) {
+        // Native message events only accept actual message ports
+        $defineProperty(event, "ports", { value: $freeze(ports) });
     }
-    if (!targets.length) {
-        targets.push(target);
-    }
-    const messageEventInit = { data };
-    let dispatched = false;
-    for (const target of targets) {
-        if (isOpen(target)) {
-            dispatched = true;
-            target.dispatchEvent(new MessageEvent("message", messageEventInit));
-        }
-    }
-    if (dispatched) {
-        await tick();
+    target.dispatchEvent(event);
+}
+
+function flushMessageTasks() {
+    for (const task of messageTasks.splice(0)) {
+        task();
     }
 }
 
@@ -143,7 +155,7 @@ function getHeaders(object, content) {
  * @param {...NetworkInstance} instances
  */
 function isOpen(...instances) {
-    return instances.every((i) => openNetworkInstances.has(i));
+    return instances.every((i) => openInstances.has(i));
 }
 
 /**
@@ -151,16 +163,15 @@ function isOpen(...instances) {
  */
 function markClosed(...instances) {
     for (const instance of instances) {
-        openNetworkInstances.delete(instance);
+        openInstances.delete(instance);
     }
 }
 
 /**
  * @param {NetworkInstance} instance
- * @param {Promise<any> | null} [promise]
  */
 function markOpen(instance) {
-    openNetworkInstances.add(instance);
+    openInstances.add(instance);
     return instance;
 }
 
@@ -215,6 +226,47 @@ function parseNetworkDelay(min, max) {
 }
 
 /**
+ * Dispatches a message on the given target in a later task, unless it is closed
+ * by then.
+ *
+ * @param {NetworkInstance} target
+ * @param {MessageEventInit} eventInit
+ */
+function queueMessage(target, eventInit) {
+    queueMessageTask(() => {
+        if (isOpen(target)) {
+            dispatchMessage(target, eventInit);
+        }
+    });
+}
+
+/**
+ * Runs the given callback in a later task, after the ones queued before it. All
+ * mocked messaging (channels, ports, workers and websockets) goes through this
+ * single queue, which keeps their messages in posting order: separate timers may
+ * not run in the order they were started.
+ *
+ * @param {() => any} callback
+ */
+function queueMessageTask(callback) {
+    if (!messageTasks.length) {
+        nextTask().then(flushMessageTasks);
+    }
+    messageTasks.push(callback);
+}
+
+/**
+ * Reads the body of a native response twice, to fail with the browser's own error.
+ *
+ * @param {keyof typeof requestResponseMixin} reader
+ */
+async function readConsumedBody(reader) {
+    const response = new Response("");
+    await response.text();
+    return response[reader]();
+}
+
+/**
  * @param {Uint8Array<ArrayBuffer> | string} value
  * @returns {Uint8Array<ArrayBuffer>}
  */
@@ -234,32 +286,49 @@ const R_SEMICOLON = /\s*;\s*/;
 
 const requestResponseMixin = {
     async arrayBuffer() {
-        return toBytes(this._readValue("arrayBuffer", true)).buffer;
+        return toBytes(this._readValue(true)).buffer;
     },
     async blob() {
-        const value = this._readValue("blob", false);
+        const value = this._readValue(false);
         return isInstanceOf(value, Blob) ? value : new MockBlob([value]);
     },
     async bytes() {
-        return toBytes(this._readValue("bytes", true));
+        return toBytes(this._readValue(true));
     },
     async formData() {
-        const data = this._readValue("formData", false);
-        if (!isInstanceOf(data, FormData)) {
-            throw new TypeError("Failed to fetch");
+        const data = this._readValue(false);
+        if (isInstanceOf(data, FormData)) {
+            return data;
         }
-        return data;
+        // Other values are left to the browser, along with its own errors: it
+        // parses them according to the 'Content-Type' header
+        return new Response(data, { headers: this.headers }).formData();
     },
     async json() {
-        return $parse(this._readValue("json", true));
+        return $parse(this._readValue(true));
     },
     async text() {
-        return this._readValue("text", true);
+        return this._readValue(true);
     },
 };
 
-/** @type {Set<NetworkInstance>} */
-const openNetworkInstances = new Set();
+/** @type {Map<string, Set<MockBroadcastChannel>>} */
+const broadcastChannels = new Map();
+/** @type {(() => any)[]} */
+const messageTasks = [];
+/** @type {Set<string>} */
+const objectURLs = new Set();
+/**
+ * Open network instances: clearing it closes them all at once.
+ * @type {Set<NetworkInstance>}
+ */
+const openInstances = new Set();
+/** @type {Set<AbortController>} */
+const pendingFetches = new Set();
+/** @type {Set<ServerWebSocket>} */
+const serverWebSockets = new Set();
+/** @type {Set<(worker: MockSharedWorker | MockWorker) => any>} */
+const workerConnections = new Set();
 
 /** @type {ReturnType<parseNetworkDelay>} */
 let getNetworkDelay = null;
@@ -267,8 +336,16 @@ let getNetworkDelay = null;
 let mockFetchFn = null;
 /** @type {((websocket: ServerWebSocket) => any) | null} */
 let mockWebSocketConnection = null;
-/** @type {((worker: MockSharedWorker | MockWorker) => any)[]} */
-const mockWorkerConnections = [];
+/** @type {(() => void)[]} */
+let nextTaskResolvers = [];
+const nextTaskChannel = new MessageChannel();
+nextTaskChannel.port1.onmessage = () => {
+    const resolvers = nextTaskResolvers;
+    nextTaskResolvers = [];
+    for (const resolve of resolvers) {
+        resolve();
+    }
+};
 
 //-----------------------------------------------------------------------------
 // Exports
@@ -278,26 +355,26 @@ export function cleanupNetwork() {
     // Mocked functions
     mockFetchFn = null;
     mockWebSocketConnection = null;
-    mockWorkerConnections.length = 0;
+    workerConnections.clear();
 
     // Network instances
-    for (const instance of openNetworkInstances) {
-        if (isInstanceOf(instance, AbortController)) {
-            instance.abort();
-        } else if (
-            instance instanceof MockBroadcastChannel ||
-            instance instanceof MockMessagePort ||
-            instance instanceof MockWebSocket ||
-            instance instanceof ServerWebSocket
-        ) {
-            instance.close();
-        } else if (instance instanceof MockSharedWorker) {
-            instance.port.close(); // Will also close `MockMessageChannel` instances
-        } else if (instance instanceof MockWorker) {
-            instance.terminate();
-        }
+    for (const controller of pendingFetches) {
+        controller.abort();
     }
-    openNetworkInstances.clear();
+    pendingFetches.clear();
+    for (const serverWs of serverWebSockets) {
+        dispatchClose(serverWs, {});
+    }
+    serverWebSockets.clear();
+    broadcastChannels.clear();
+    messageTasks.length = 0;
+    openInstances.clear();
+
+    // Object URLs: revoked to release the blobs they retain
+    for (const url of objectURLs) {
+        URL.revokeObjectURL(url);
+    }
+    objectURLs.clear();
 
     // Cookie
     mockCookie._jar = $create(null);
@@ -324,7 +401,8 @@ export async function mockedFetch(input, init) {
             `Could not fetch "${strInput}": cannot make a request when fetch is not mocked`
         );
     }
-    const controller = markOpen(new AbortController());
+    const controller = new AbortController();
+    pendingFetches.add(controller);
 
     init = { ...init };
     init.headers = getHeaders(init, init.body);
@@ -365,9 +443,7 @@ export async function mockedFetch(input, init) {
         failed = true;
         error = err;
     }
-    if (isOpen(controller)) {
-        markClosed(controller);
-    } else {
+    if (!pendingFetches.delete(controller)) {
         return ENDLESS_PROMISE;
     }
     if (failed) {
@@ -380,7 +456,8 @@ export async function mockedFetch(input, init) {
     }
 
     // Result can be a request or the final request value
-    const responseHeaders = getHeaders(result, result);
+    // Guess the content type of a raw value only: a response already carries its headers.
+    const responseHeaders = getHeaders(result, isInstanceOf(result, Response) ? null : result);
 
     if (result instanceof MockResponse) {
         // Mocked response
@@ -478,7 +555,7 @@ export function mockWebSocket(onWebSocketConnected) {
  *  (see {@link mockFetch});
  *  - the `onWorkerConnected` callback will be called after a worker has been created.
  *
- * @param {typeof mockWorkerConnections[number]} [onWorkerConnected]
+ * @param {Parameters<(typeof workerConnections)["add"]>[0]} [onWorkerConnected]
  * @example
  *  mockWorker((worker) => {
  *      worker.addEventListener("message", (event) => {
@@ -488,7 +565,7 @@ export function mockWebSocket(onWebSocketConnected) {
  */
 export function mockWorker(onWorkerConnected) {
     ensureTest("mockWorker");
-    mockWorkerConnections.push(onWorkerConnected);
+    workerConnections.add(onWorkerConnected);
 }
 
 /**
@@ -534,11 +611,68 @@ export class MockBlob extends Blob {
     }
 }
 
-export class MockBroadcastChannel extends BroadcastChannel {
-    constructor() {
+/**
+ * Broadcast channels only reach the other channels of the current page: native
+ * ones are shared with all same-origin pages, including other test runners in
+ * different tabs. Tests simulating several tabs with several channels in the same
+ * page still communicate through them.
+ */
+export class MockBroadcastChannel extends MockEventTarget {
+    static publicListeners = ["message", "messageerror"];
+
+    /**
+     * @private
+     */
+    _name;
+
+    get name() {
+        return this._name;
+    }
+
+    /**
+     * @param {string} name
+     */
+    constructor(name) {
+        if (!arguments.length) {
+            // Fails with the browser's own error
+            return new BroadcastChannel(...arguments);
+        }
+
         super(...arguments);
 
         markOpen(this);
+
+        this._name = String(name);
+        let channels = broadcastChannels.get(this._name);
+        if (!channels) {
+            channels = new Set();
+            broadcastChannels.set(this._name, channels);
+        }
+        channels.add(this);
+    }
+
+    /** @type {BroadcastChannel["close"]} */
+    close() {
+        markClosed(this);
+        broadcastChannels.get(this._name)?.delete(this);
+    }
+
+    /** @type {BroadcastChannel["postMessage"]} */
+    postMessage(message) {
+        if (!isOpen(this)) {
+            // Fails with the browser's own error
+            const closedChannel = new BroadcastChannel(this._name);
+            closedChannel.close();
+            return closedChannel.postMessage(message);
+        }
+        // Like native channels, the message is serialized right away, and only
+        // reaches the channels open at that time, each with its own copy
+        const data = structuredClone(message);
+        for (const receiver of broadcastChannels.get(this._name)) {
+            if (receiver !== this) {
+                queueMessage(receiver, { data: structuredClone(data) });
+            }
+        }
     }
 }
 
@@ -576,9 +710,9 @@ export class MockDedicatedWorkerGlobalScope {
         $assign(
             this,
             {
-                cancelanimationframe: mockedCancelAnimationFrame,
+                cancelAnimationFrame: _mockedCancelAnimationFrame,
                 onconnect: null,
-                requestanimationframe: mockedRequestAnimationFrame,
+                requestAnimationFrame: _mockedRequestAnimationFrame,
                 self: this,
             },
             worker
@@ -770,67 +904,125 @@ export class MockLocation extends MockEventTarget {
 }
 
 export class MockMessageChannel {
-    /**
-     * @protected
-     */
-    _mutex = Promise.resolve();
-
     constructor() {
-        markOpen(this);
-
-        this.port1 = new MockMessagePort(this);
-        this.port2 = new MockMessagePort(this);
+        this.port1 = new MockMessagePort();
+        this.port2 = new MockMessagePort();
         this.port1._target = this.port2;
         this.port2._target = this.port1;
     }
 }
 
+/**
+ * Like native ports, ports only dispatch the messages they receive once started,
+ * either explicitly or by setting their `onmessage` handler.
+ */
 export class MockMessagePort extends MockEventTarget {
-    static publicListeners = ["error", "message"];
+    static publicListeners = ["error"];
 
     /**
      * @private
-     * @type {MessageChannel}
+     * @type {MessagePort["onmessage"]}
      */
-    _owner;
+    _onmessage = null;
+    /**
+     * Messages received before the port is started, delivered in order after it.
+     * @private
+     * @type {MessageEventInit[]}
+     */
+    _pendingMessages = [];
     /**
      * @private
-     * @type {MockMessagePort}
      */
-    _target = this;
-
+    _started = false;
     /**
-     * @param {MessageChannel} owner
+     * @private
+     * @type {MockMessagePort | null}
      */
-    constructor(owner) {
+    _target = null;
+
+    constructor() {
         super();
 
-        this._owner = owner;
+        markOpen(this);
+    }
+
+    get onmessage() {
+        return this._onmessage;
+    }
+
+    set onmessage(value) {
+        if (this._onmessage) {
+            this.removeEventListener("message", this._onmessage);
+        }
+        this._onmessage = value;
+        if (value) {
+            this.addEventListener("message", value);
+        }
+        this.start();
     }
 
     /** @type {MessagePort["close"]} */
     close() {
-        // Closing a message port also closes its sibling port & parent channel.
-        markClosed(this, this._target, this._owner);
+        // The sibling port can no longer send messages, but still receives the
+        // ones posted before this port was closed
+        markClosed(this);
+        this._pendingMessages = [];
     }
 
     /** @type {MessagePort["postMessage"]} */
     postMessage(message, transfer) {
-        if (!isOpen(this, this._owner, this._target)) {
+        const ports = [];
+        const transferables = [];
+        for (const object of $isArray(transfer) ? transfer : transfer?.transfer || []) {
+            if (object instanceof MockMessagePort) {
+                ports.push(object);
+            } else {
+                transferables.push(object);
+            }
+        }
+        // Serialized even when closed, as native ports do
+        const data = structuredClone(message, { transfer: transferables });
+        if (!isOpen(this, this._target)) {
             return;
         }
-        if (this._owner._mutex) {
-            this._owner._mutex = this._owner._mutex.then(() =>
-                dispatchMessage(this._target, message, transfer)
-            );
-        } else {
-            dispatchMessage(this._target, message, transfer);
-        }
+        const target = this._target;
+        queueMessageTask(() => target._receiveMessage({ data, ports }));
     }
 
     /** @type {MessagePort["start"]} */
     start() {
-        markOpen(this);
+        if (this._started) {
+            return;
+        }
+        this._started = true;
+        if (this._pendingMessages.length) {
+            queueMessageTask(() => this._flushMessages());
+        }
+    }
+
+    /**
+     * @private
+     */
+    _flushMessages() {
+        while (this._pendingMessages.length && isOpen(this)) {
+            dispatchMessage(this, this._pendingMessages.shift());
+        }
+    }
+
+    /**
+     * @private
+     * @param {MessageEventInit & { ports: MockMessagePort[] }} eventInit
+     */
+    _receiveMessage(eventInit) {
+        if (!isOpen(this)) {
+            return;
+        }
+        // Pending messages are still delivered first once the port is started
+        if (this._started && !this._pendingMessages.length) {
+            dispatchMessage(this, eventInit);
+        } else {
+            this._pendingMessages.push(eventInit);
+        }
     }
 }
 
@@ -860,17 +1052,20 @@ export class MockRequest extends Request {
      * As such, their 'body' isn't consumed upon reading.
      *
      * @protected
-     * @param {string} reader
      * @param {boolean} toStringValue
      */
-    _readValue(reader, toStringValue) {
+    _readValue(toStringValue) {
         return getSyncValue(this, toStringValue);
     }
 }
 
 export class MockResponse extends Response {
     static {
-        Object.assign(this.prototype, requestResponseMixin);
+        for (const [reader, read] of $entries(requestResponseMixin)) {
+            this.prototype[reader] = function () {
+                return this.bodyUsed ? readConsumedBody(reader) : read.call(this);
+            };
+        }
     }
 
     /**
@@ -909,15 +1104,9 @@ export class MockResponse extends Response {
      * body.
      *
      * @protected
-     * @param {string} reader
      * @param {boolean} toStringValue
      */
-    _readValue(reader, toStringValue) {
-        if (this.bodyUsed) {
-            throw new TypeError(
-                `Failed to execute '${reader}' on '${this.constructor.name}': body stream already read`
-            );
-        }
+    _readValue(toStringValue) {
         $defineProperty(this, "bodyUsed", { value: true, configurable: true, enumerable: true });
         return getSyncValue(this, toStringValue);
     }
@@ -950,13 +1139,26 @@ export class MockSharedWorker extends MockEventTarget {
         // First port has to be started manually
         this._messageChannel.port2.start();
 
-        for (const onWorkerConnected of mockWorkerConnections) {
+        for (const onWorkerConnected of workerConnections) {
             onWorkerConnected(this);
         }
     }
 }
 
 export class MockURL extends URL {
+    /** @type {typeof URL["createObjectURL"]} */
+    static createObjectURL(obj) {
+        const url = super.createObjectURL(obj);
+        objectURLs.add(url);
+        return url;
+    }
+
+    /** @type {typeof URL["revokeObjectURL"]} */
+    static revokeObjectURL(url) {
+        objectURLs.delete(url);
+        return super.revokeObjectURL(url);
+    }
+
     constructor(url, base) {
         super(url, base || mockLocation);
     }
@@ -1018,7 +1220,7 @@ export class MockWebSocket extends MockEventTarget {
             return;
         }
         this._readyState = WebSocket.CLOSING;
-        tick().then(() => dispatchClose(this, { code, reason }));
+        queueMessageTask(() => dispatchClose(this, { code, reason }));
     }
 
     /** @type {WebSocket["send"]} */
@@ -1027,7 +1229,7 @@ export class MockWebSocket extends MockEventTarget {
             return;
         }
         this._logger.logRequest(() => [data]);
-        dispatchMessage(this._serverWs, data);
+        queueMessage(this._serverWs, { data });
     }
 }
 
@@ -1054,10 +1256,10 @@ export class MockWorker extends MockEventTarget {
         this._messageChannel.port1.start();
         this._messageChannel.port2.start();
         this._messageChannel.port1.addEventListener("message", (ev) => {
-            this.dispatchEvent(new MessageEvent("message", { data: ev.data }));
+            dispatchMessage(this, { data: ev.data, ports: [...ev.ports] });
         });
 
-        for (const onWorkerConnected of mockWorkerConnections) {
+        for (const onWorkerConnected of workerConnections) {
             onWorkerConnected(this);
         }
     }
@@ -1075,7 +1277,9 @@ export class MockWorker extends MockEventTarget {
         if (!isOpen(this, this._messageChannel.port1)) {
             return;
         }
+        // Unlike closed ports, terminated workers drop messages in both directions
         this._messageChannel.port1.close();
+        this._messageChannel.port2.close();
 
         markClosed(this);
     }
@@ -1296,6 +1500,7 @@ export class ServerWebSocket extends MockEventTarget {
         super();
 
         markOpen(this);
+        serverWebSockets.add(this);
 
         this._clientWs = websocket;
         this._logger = logger;
@@ -1311,7 +1516,7 @@ export class ServerWebSocket extends MockEventTarget {
 
     /** @type {WebSocket["close"]} */
     close(code, reason) {
-        dispatchClose(this, { code, reason });
+        queueMessageTask(() => dispatchClose(this, { code, reason }));
     }
 
     /** @type {WebSocket["send"]} */
@@ -1320,7 +1525,7 @@ export class ServerWebSocket extends MockEventTarget {
             return;
         }
         this._logger.logResponse(() => [data]);
-        dispatchMessage(this._clientWs, data);
+        queueMessage(this._clientWs, { data });
     }
 }
 

@@ -225,6 +225,28 @@ class TestLoyalty(TransactionCase):
         self.product.action_archive()
         self.assertFalse(self.product.active)
 
+    def test_archive_product_of_reward_no_longer_specific(self):
+        """A reward switched from specific products to another applicability or type drops its
+        discounted products, hidden in the form, so that they no longer prevent archiving them."""
+        for vals in (
+            {'discount_applicability': 'order'},
+            {'discount_applicability': 'cheapest'},
+            {'reward_type': 'product', 'reward_product_id': self.product},
+        ):
+            with self.subTest(vals=vals):
+                product = self.env['product.product'].create({'name': "Discounted Product"})
+                reward = self.env['loyalty.reward'].create({
+                    'program_id': self.program.id,
+                    'discount_applicability': 'specific',
+                    'discount_product_ids': product.ids,
+                })
+                with Form(reward) as reward_form:
+                    for field_name, value in vals.items():
+                        reward_form[field_name] = value
+                self.assertFalse(reward.discount_product_ids)
+                product.action_archive()
+                self.assertFalse(product.active)
+
     def test_prevent_archiving_product_when_archiving_program(self):
         """
         Test prevent archiving a product when archiving a "Buy X Get Y" program.
@@ -342,3 +364,23 @@ class TestLoyalty(TransactionCase):
         # attempt to unarchive both programs together
         with self.assertRaises(ValidationError):
             (program1 + program2).action_unarchive()
+
+    def test_discount_description_translation(self):
+        """A discount product's name field should automatically update for all languages for which changes
+        are made on the reward's description"""
+        self.env['res.lang']._activate_lang('fr_FR')
+        program = self.env['loyalty.program'].create({
+            'name': 'Test Program',
+            'reward_ids': [(0, 0, {})],
+        })
+        reward = self.env['loyalty.reward'].with_context(lang='en_US').create({
+            'program_id': program.id,
+            'reward_type': 'discount',
+            'description': 'My Discount'
+        })
+        product = reward.discount_line_product_id
+        translations = {'en_US': 'Test Discount EN', 'fr_FR': 'Test Discount FR'}
+        reward.update_field_translations('description', translations)
+        product.invalidate_recordset(['name'])
+        self.assertEqual(product.with_context(lang='en_US').name, 'Test Discount EN')
+        self.assertEqual(product.with_context(lang='fr_FR').name, 'Test Discount FR')

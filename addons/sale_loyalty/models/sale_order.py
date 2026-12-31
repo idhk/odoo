@@ -161,7 +161,7 @@ class SaleOrder(models.Model):
         self.coupon_point_ids.coupon_id.sudo().filtered(
             lambda c: not c.program_id.is_nominative and c.order_id in self and not c.use_count)\
             .unlink()
-        self.coupon_point_ids.unlink()
+        self.coupon_point_ids.sudo().unlink()
         return res
 
     def action_open_reward_wizard(self):
@@ -257,7 +257,7 @@ class SaleOrder(models.Model):
             )
             # To compute the discountable amount we get the subtotal and add
             # non-fixed tax totals. This way fixed taxes will not be discounted
-            taxes = line.tax_id.filtered(lambda t: t.amount_type != 'fixed')
+            taxes = line.tax_id.filtered(lambda t: t._can_be_discounted())
             discountable += tax_data['total_excluded'] + sum(
                 tax['amount'] for tax in tax_data['taxes'] if tax['id'] in taxes.ids
             )
@@ -285,6 +285,11 @@ class SaleOrder(models.Model):
             # Gift cards and eWallets are applied on the total order amount
             # Other types of programs are not expected to apply on delivery lines
             lines -= self._get_no_effect_on_threshold_lines()
+        else:
+            # Prevent paying for a payment program's own top-up product using that
+            # same program (e.g. topping up an eWallet by paying with the eWallet).
+            top_up_products = reward.program_id.trigger_product_ids
+            lines -= lines.filtered(lambda line: line.product_id in top_up_products)
 
         discountable = 0
         discountable_per_tax = defaultdict(float)
@@ -293,14 +298,17 @@ class SaleOrder(models.Model):
         base_lines = []
         for line in lines:
             base_line = line._prepare_base_line_for_taxes_computation()
-            taxes = base_line['tax_ids'].flatten_taxes_hierarchy()
+            taxes = base_line['tax_ids']
+            discountable_taxes = base_line['tax_ids'].flatten_taxes_hierarchy()
             if not reward.program_id.is_payment_program:
                 # To compute the discountable amount we get the subtotal and add
                 # non-fixed tax totals. This way fixed taxes will not be discounted
                 # This does not apply to Gift Cards and e-Wallet, where the total
                 # order amount may be paid with the card balance
-                taxes = taxes.filtered(lambda t: t.amount_type != 'fixed')
+                taxes = taxes.filtered(lambda t: t._can_be_discounted())
+                discountable_taxes = discountable_taxes.filtered(lambda t: t._can_be_discounted())
             base_line['discount_taxes'] = taxes
+            base_line['discountable_taxes'] = discountable_taxes
             base_lines.append(base_line)
         AccountTax._add_tax_details_in_base_lines(base_lines, self.company_id)
         AccountTax._round_base_lines_tax_details(base_lines, self.company_id)
@@ -311,7 +319,7 @@ class SaleOrder(models.Model):
             return {
                 'taxes': base_line['discount_taxes'],
                 'skip': (
-                    tax_data['tax'] not in base_line['discount_taxes']
+                    tax_data['tax'] not in base_line['discountable_taxes']
                     or base_line['record'] not in lines
                 ),
             }
@@ -368,7 +376,7 @@ class SaleOrder(models.Model):
         discountable_per_tax = defaultdict(int)
         for line in cheapest_line:
             discountable += line.price_total / line.product_uom_qty
-            taxes = line.tax_id.filtered(lambda t: t.amount_type != 'fixed')
+            taxes = line.tax_id.filtered(lambda t: t._can_be_discounted())
             discountable_per_tax[taxes] += line.price_unit * (1 - (line.discount or 0) / 100)
 
         return discountable, discountable_per_tax
@@ -438,23 +446,23 @@ class SaleOrder(models.Model):
                 non_common_lines = discounted_lines - lines_to_discount
                 # Fixed prices are per tax
                 discounted_amounts = defaultdict(int, {
-                    line.tax_id.filtered(lambda t: t.amount_type != 'fixed'): abs(line.price_total)
+                    line.tax_id.filtered(lambda t: t._can_be_discounted()): abs(line.price_total)
                     for line in lines
                 })
                 for line in itertools.chain(non_common_lines, common_lines):
                     # For gift card and eWallet programs we have no tax but we can consume the amount completely
                     if lines.reward_id.program_id.is_payment_program:
-                        discounted_amount = discounted_amounts[lines.tax_id.filtered(lambda t: t.amount_type != 'fixed')]
+                        discounted_amount = discounted_amounts[lines.tax_id.filtered(lambda t: t._can_be_discounted())]
                     else:
-                        discounted_amount = discounted_amounts[line.tax_id.filtered(lambda t: t.amount_type != 'fixed')]
+                        discounted_amount = discounted_amounts[line.tax_id.filtered(lambda t: t._can_be_discounted())]
                     if discounted_amount == 0:
                         continue
                     remaining = remaining_amount_per_line[line]
                     consumed = min(remaining, discounted_amount)
                     if lines.reward_id.program_id.is_payment_program:
-                        discounted_amounts[lines.tax_id.filtered(lambda t: t.amount_type != 'fixed')] -= consumed
+                        discounted_amounts[lines.tax_id.filtered(lambda t: t._can_be_discounted())] -= consumed
                     else:
-                        discounted_amounts[line.tax_id.filtered(lambda t: t.amount_type != 'fixed')] -= consumed
+                        discounted_amounts[line.tax_id.filtered(lambda t: t._can_be_discounted())] -= consumed
                     remaining_amount_per_line[line] -= consumed
 
         discountable = 0
@@ -465,7 +473,7 @@ class SaleOrder(models.Model):
             # line_discountable is the same as in a 'order' discount
             #  but first multiplied by a factor for the taxes to apply
             #  and then multiplied by another factor coming from the discountable
-            taxes = line.tax_id.filtered(lambda t: t.amount_type != 'fixed')
+            taxes = line.tax_id.filtered(lambda t: t._can_be_discounted())
             discountable_per_tax[taxes] += line_discountable *\
                 (remaining_amount_per_line[line] / line.price_total)
         return discountable, discountable_per_tax
@@ -733,7 +741,8 @@ class SaleOrder(models.Model):
                 points += self.coupon_point_ids.filtered(lambda p: p.coupon_id == coupon).points
             # Points already used by rewards
             points -= sum(self.order_line.filtered(lambda l: l.coupon_id == coupon).mapped('points_cost'))
-        points = coupon.currency_id.round(points)
+        if any(rule.reward_point_mode == 'money' for rule in coupon.program_id.rule_ids):
+            points = coupon.currency_id.round(points)
         return points
 
     def _add_points_for_coupon(self, coupon_points):
@@ -762,9 +771,18 @@ class SaleOrder(models.Model):
             ('order_model', '=', self._name),
             ('order_id', '=', self.id),
         ], limit=1)
-        order_coupon_history.update({
-            'used': order_coupon_history.used + points,
-        })
+        if order_coupon_history:
+            order_coupon_history.update({'used': order_coupon_history.used + points})
+        else:
+            issued = self.coupon_point_ids.filtered(lambda p: p.coupon_id == coupon_id).points
+            self.env['loyalty.history'].create({
+                'card_id': coupon_id.id,
+                'order_model': self._name,
+                'order_id': self.id,
+                'description': _("Order %s", self.display_name),
+                'issued': issued,
+                'used': points,
+            })
 
     def _remove_program_from_points(self, programs):
         self.coupon_point_ids.filtered(lambda p: p.coupon_id.program_id in programs).sudo().unlink()
@@ -1245,7 +1263,9 @@ class SaleOrder(models.Model):
                                 or line.product_uom_qty <= 0
                             ):
                                 continue
-                            line_price_total = self._get_order_line_price(line, 'price_total')
+                            line_price_total = self.currency_id._convert(
+                                self._get_order_line_price(line, 'price_total'), program.currency_id, self.company_id,
+                            )
                             points_per_unit = float_round(
                                 (rule.reward_point_amount * line_price_total / line.product_uom_qty),
                                 precision_digits=2, rounding_method='DOWN')
@@ -1273,6 +1293,8 @@ class SaleOrder(models.Model):
                                 else 0.0
                             )
 
+                        # Points are given per amount spent in the currency of the program
+                        amount_paid = self.currency_id._convert(amount_paid, program.currency_id, self.company_id)
                         points += float_round(rule.reward_point_amount * amount_paid, precision_digits=2, rounding_method='DOWN')
                     elif rule.reward_point_mode == 'unit':
                         points += rule.reward_point_amount * ordered_rule_products_qty
@@ -1393,7 +1415,10 @@ class SaleOrder(models.Model):
         coupon = False
         check_date = self._get_confirmed_tx_create_date()
 
-        if rule in self.code_enabled_rule_ids:
+        if (
+            rule in self.code_enabled_rule_ids
+            and program in self.order_line.filtered("is_reward_line").reward_id.program_id
+        ):
             return {'error': _('This promo code is already applied.')}
 
         # No trigger was found from the code, try to find a coupon

@@ -7,13 +7,14 @@
 # Andrzej Gerasimuk, 2025
 # Wil Odoo, 2025
 # Marta Wacławek, 2025
-# "Marta (wacm)" <wacm@odoo.com>, 2025.
+# "Marta (wacm)" <wacm@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:36+0000\n"
-"PO-Revision-Date: 2025-11-12 16:30+0000\n"
+"POT-Creation-Date: 2026-12-04 17:51+0000\n"
+"PO-Revision-Date: 2026-12-08 12:28+0000\n"
 "Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
 "Language-Team: Polish <https://translate.odoo.com/projects/odoo-18/"
 "hr_holidays/pl/>\n"
@@ -24,7 +25,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_holidays
 #. odoo-python
@@ -133,6 +134,16 @@ msgstr "%(name)s (zostało %(time)g z %(maximum)g godzin)"
 #. module: hr_holidays
 #. odoo-python
 #: code:addons/hr_holidays/models/hr_leave.py:0
+msgid ""
+"%(name)s does not have a valid allocation for the leave type %(leave_type)s "
+"to cover that request."
+msgstr ""
+"%(name)s nie ma ważnego przydziału dla typu urlopu %(leave_type)s, który "
+"pokrywałby ten wniosek."
+
+#. module: hr_holidays
+#. odoo-python
+#: code:addons/hr_holidays/models/hr_leave.py:0
 msgid "%(name)s: %(duration)s"
 msgstr "%(name)s: %(duration)s"
 
@@ -153,7 +164,7 @@ msgstr "%(person)s: %(duration)s (%(start)s)"
 #: code:addons/hr_holidays/models/hr_leave_accrual_plan.py:0
 #: code:addons/hr_holidays/models/hr_leave_type.py:0
 msgid "%s (copy)"
-msgstr "%s (kopiuj)"
+msgstr "%s (kopia)"
 
 #. module: hr_holidays
 #. odoo-python
@@ -203,11 +214,6 @@ msgstr "(ważne do"
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_accrual_plan_view_form
 msgid "- Valid for"
 msgstr "- Ważne przez"
-
-#. module: hr_holidays
-#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
-msgid "00:00"
-msgstr "00:00"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_allocation_view_kanban
@@ -577,7 +583,7 @@ msgstr "Ikona typu aktywności"
 #: model:ir.actions.act_window,name:hr_holidays.mail_activity_type_action_config_hr_holidays
 #: model:ir.ui.menu,name:hr_holidays.hr_holidays_menu_config_activity_type
 msgid "Activity Types"
-msgstr "Typy czynności"
+msgstr "Typy aktywności"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
@@ -641,8 +647,8 @@ msgstr "Cały dzień"
 #. module: hr_holidays
 #. odoo-javascript
 #: code:addons/hr_holidays/static/src/dashboard/time_off_card.xml:0
-msgid "Allocated ("
-msgstr "Przypisany ("
+msgid "Allocated"
+msgstr "Przydzielone"
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__duration_display
@@ -1816,13 +1822,13 @@ msgstr "Wyświetlanie pierwszego dnia miesiąca"
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__message_follower_ids
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__message_follower_ids
 msgid "Followers"
-msgstr "Obserwatorzy"
+msgstr "Obserwujący"
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__message_partner_ids
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__message_partner_ids
 msgid "Followers (Partners)"
-msgstr "Obserwatorzy (partnerzy)"
+msgstr "Obserwujący (partnerzy)"
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave__activity_type_icon
@@ -1870,7 +1876,7 @@ msgstr "Od daty"
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_leave_allocation_filter
 msgid "Future Activities"
-msgstr "Przyszłe czynności"
+msgstr "Przyszłe aktywności"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_generate_multi_wizard_view_form
@@ -2070,15 +2076,6 @@ msgstr ""
 "roboczych, a nie kalendarzowych."
 
 #. module: hr_holidays
-#: model:ir.model.fields,help:hr_holidays.field_hr_leave_type__allows_negative
-msgid ""
-"If checked, users request can exceed the allocated days and balance can go "
-"in negative."
-msgstr ""
-"Jeśli ta opcja jest zaznaczona, wnioski użytkowników mogą przekroczyć "
-"przydzieloną liczbę dni, a ich suma może być ujemna."
-
-#. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave__active_employee
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave_allocation__active_employee
 msgid ""
@@ -2095,6 +2092,17 @@ msgid ""
 msgstr ""
 "Jeśli aktywne pole jest ustawione na wartość false, pozwoli to ukryć typ "
 "czasu wolnego bez jego usuwania."
+
+#. module: hr_holidays
+#: model:ir.model.fields,help:hr_holidays.field_hr_leave_type__create_calendar_meeting
+msgid ""
+"If this field is checked, every leave request of this type will have a "
+"corresponding entry in the calendar application. There will be no entry if "
+"this stays unchecked."
+msgstr ""
+"Jeśli to pole jest zaznaczone, każdy wniosek o urlop tego typu będzie miał "
+"odpowiadający mu wpis w aplikacji Kalendarz. Jeśli pole pozostanie "
+"niezaznaczone, wpis nie zostanie utworzony."
 
 #. module: hr_holidays
 #: model:ir.model.constraint,message:hr_holidays.constraint_hr_leave_duration_check
@@ -2347,6 +2355,36 @@ msgid "Maximum amount of accruals to transfer"
 msgstr "Maksymalna ilość planu przydziału do przeniesienia"
 
 #. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.edit_holiday_status_form
+msgid "Maximum negative balance allowed, in days"
+msgstr "Maksymalne dopuszczalne saldo ujemne, w dniach"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.edit_holiday_status_form
+msgid "Maximum negative balance allowed, in days. Value must be at least 1."
+msgstr ""
+"Maksymalne dopuszczalne saldo ujemne, w dniach. Wartość musi być "
+"przynajmniej 1."
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.edit_holiday_status_form
+msgid "Maximum negative balance allowed, in hours"
+msgstr "Maksymalne dozwolone ujemne saldo, w godzinach"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.edit_holiday_status_form
+msgid "Maximum negative balance allowed, in hours. Value must be at least 1."
+msgstr ""
+"Maksymalne dozwolone ujemne saldo, w godzinach. Wartość musi być "
+"przynajmniej 1."
+
+#. module: hr_holidays
+#: model:ir.model.fields,help:hr_holidays.field_hr_leave_type__allows_negative
+msgid "Maximum negative balance allowed, in the unit of this time-off type."
+msgstr ""
+"Maksymalne dozwolone negatywne saldo, w jednostce miary tego typu urlopu."
+
+#. module: hr_holidays
 #: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_accrual_level__first_month__may
 #: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_accrual_level__yearly_month__may
 #: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_accrual_plan__carryover_month__may
@@ -2510,13 +2548,13 @@ msgstr "Nowa %(leave_type)s prośba utworzona przez %(user)s"
 #. odoo-javascript
 #: code:addons/hr_holidays/static/src/views/hooks.js:0
 msgid "New Allocation"
-msgstr "Nowy przydział"
+msgstr "Nowy wniosek o dzień wolny"
 
 #. module: hr_holidays
 #. odoo-javascript
 #: code:addons/hr_holidays/static/src/dashboard/time_off_dashboard.xml:0
 msgid "New Allocation Request"
-msgstr "Nowy wniosek o alokację"
+msgstr "Nowy wniosek o dzień wolny"
 
 #. module: hr_holidays
 #. odoo-python
@@ -3366,10 +3404,10 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
-"Status na podstawie czynności\n"
+"Status na podstawie aktywności\n"
 "Zaległe: Termin już minął\n"
-"Dzisiaj: Data czynności przypada na dzisiaj\n"
-"Zaplanowane: Przyszłe czynności."
+"Dzisiaj: Data aktywności przypada na dzisiaj\n"
+"Zaplanowane: Przyszłe aktywności."
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__is_striked
@@ -3556,7 +3594,7 @@ msgstr ""
 #. module: hr_holidays
 #: model:ir.model.constraint,message:hr_holidays.constraint_hr_leave_mandatory_day_date_from_after_day_to
 msgid "The start date must be anterior than the end date."
-msgstr "Data początkowa musi być wcześniejsza niż data końcowa."
+msgstr "Data początkowa musi być wcześniejsza niż data zakończenia."
 
 #. module: hr_holidays
 #: model:ir.model.constraint,message:hr_holidays.constraint_hr_leave_date_check2
@@ -3621,12 +3659,6 @@ msgid ""
 msgstr ""
 "Nie ma ustawionego pracownika na czas wolny. Upewnij się, że jesteś "
 "zalogowany w odpowiedniej firmie."
-
-#. module: hr_holidays
-#. odoo-python
-#: code:addons/hr_holidays/models/hr_leave.py:0
-msgid "There is no valid allocation to cover that request."
-msgstr "Nie ma ważnego przydziału na pokrycie tego wniosku."
 
 #. module: hr_holidays
 #. odoo-python
@@ -4033,7 +4065,7 @@ msgstr "Dzisiaj"
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_leave_allocation_filter
 msgid "Today Activities"
-msgstr "Dzisiejsze czynności"
+msgstr "Dzisiejsze aktywności"
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_employee__allocations_count
@@ -4380,9 +4412,27 @@ msgstr ""
 
 #. module: hr_holidays
 #. odoo-python
+#: code:addons/hr_holidays/report/hr_leave_report_calendar.py:0
+msgid "You are not allowed to approve this leave request."
+msgstr "Nie masz upoważnienia, aby zaakceptować ten wniosek o urlop."
+
+#. module: hr_holidays
+#. odoo-python
+#: code:addons/hr_holidays/report/hr_leave_report_calendar.py:0
+msgid "You are not allowed to refuse this leave request."
+msgstr "Nie masz upoważnienia, aby odrzucić ten wniosek o urlop."
+
+#. module: hr_holidays
+#. odoo-python
 #: code:addons/hr_holidays/models/hr_leave.py:0
 msgid "You are not allowed to request time off on a Mandatory Day"
 msgstr "Nie możesz wnioskować o urlop w dniu obowiązkowym."
+
+#. module: hr_holidays
+#. odoo-python
+#: code:addons/hr_holidays/report/hr_leave_report_calendar.py:0
+msgid "You are not allowed to validate this leave request."
+msgstr "Nie masz uprawnień do zatwierdzenia tego wniosku urlopowego."
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave_accrual_level__accrual_validity_count
@@ -4815,6 +4865,22 @@ msgstr "zatwierdź"
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_kanban
 msgid "validated"
 msgstr "zatwierdzone"
+
+#~ msgid ""
+#~ "If checked, users request can exceed the allocated days and balance can "
+#~ "go in negative."
+#~ msgstr ""
+#~ "Jeśli ta opcja jest zaznaczona, wnioski użytkowników mogą przekroczyć "
+#~ "przydzieloną liczbę dni, a ich suma może być ujemna."
+
+#~ msgid "Allocated ("
+#~ msgstr "Przypisany ("
+
+#~ msgid "There is no valid allocation to cover that request."
+#~ msgstr "Nie ma ważnego przydziału na pokrycie tego wniosku."
+
+#~ msgid "00:00"
+#~ msgstr "00:00"
 
 #~ msgid ""
 #~ "You cannot refuse this allocation request since the employee has already "

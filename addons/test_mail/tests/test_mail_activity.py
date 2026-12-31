@@ -75,6 +75,13 @@ class TestActivityRights(TestActivityCommon):
         self.assertTrue(activity.can_write)
         activity.write({'user_id': self.user_admin.id})
 
+    def test_activity_can_write_of_current_user(self):
+        user_portal = mail_new_test_user(self.env, login="portal_test", groups="base.group_portal")
+        self.assertTrue(user_portal.share)
+        activity = self.test_record.activity_schedule("test_mail.mail_act_test_todo", user_id=self.user_admin.id)
+        self.assertTrue(activity.with_user(self.user_admin).can_write)
+        self.assertFalse(activity.with_user(user_portal).can_write)
+
     def test_activity_security_user_access_customized(self):
         """ Test '_get_mail_message_access' support when scheduling activities. """
         access_open, access_ro, access_locked = self.env['mail.test.access.custo'].with_user(self.user_admin).create([
@@ -865,6 +872,60 @@ class TestActivityMixin(TestActivityCommon):
                 ('my_activity_date_deadline', '=', date_today)
             ])
             self.assertFalse(record, "Should not find record if the only late activity is done")
+
+    @users('employee')
+    def test_record_rename(self):
+        records = (self.test_record + self.test_record_2).with_user(self.env.user)
+        activities = records.activity_schedule(user_id=self.env.uid)
+        activities += records.activity_schedule(active=False, user_id=self.env.uid)
+        self.assertEqual(activities.mapped('res_name'), ['Test', 'Test_2', 'Test', 'Test_2'])
+
+        self.env.flush_all()
+        # record write + activity search + activity write (+ autosubscribe) with only test_mail installed
+        with self.assertQueryCount(employee=5):
+            records.write({'name': 'Renamed'})
+            self.env.flush_all()
+        self.env.invalidate_all()
+        self.assertEqual(activities.mapped('res_name'), ['Renamed'] * 4)
+        self.assertEqual(self.env['mail.activity'].with_context(active_test=False).search([
+            ('id', 'in', activities.ids), ('res_name', '=', 'Renamed'),
+        ]), activities)
+
+    @users('employee')
+    def test_record_rename_computed_name(self):
+        """ Check activities follow renames of their record when its name is
+        computed from other fields of the record, directly, transitively or
+        through an inverse method. """
+        container = self.env['mail.test.container'].sudo().create({'name': 'Container'})
+        record = self.env['mail.test.activity.computed.name'].create({'code': 'A'})
+        activities = record.activity_schedule(user_id=self.env.uid)
+        # archived activities still need to be updated
+        activities += record.activity_schedule(active=False, user_id=self.env.uid)
+        self.assertEqual(activities.mapped('res_name'), ['No Container / MACN-REF-A'] * 2)
+
+        # code -> reference -> name
+        record.code = 'B'
+        self.assertEqual(activities.mapped('res_name'), ['No Container / MACN-REF-B'] * 2)
+
+        # code_short -> write on code via inverse: code -> reference -> name
+        record.code_short = 'C'
+        self.assertEqual(activities.mapped('res_name'), ['No Container / MACN-REF-code_C'] * 2)
+
+        # container -> name
+        record.container_id = container
+        self.assertEqual(activities.mapped('res_name'), ['Container / MACN-REF-code_C'] * 2)
+
+        # Updating the container is not easily detected from the mixin -> activities keep their name
+        container.name = 'Renamed Container'
+        self.assertEqual(record.name, 'Renamed Container / MACN-REF-code_C')
+        self.assertEqual(activities.mapped('res_name'), ['Container / MACN-REF-code_C'] * 2)
+
+        self.env.flush_all()
+        with patch.object(MailActivity, '_compute_res_name') as mock_compute, \
+             self.assertQueryCount(employee=1):  # should be a simple single-row update = 1 query
+            record.move_date = date(2024, 1, 1)
+            self.env.flush_all()
+        mock_compute.assert_not_called()
 
     @users('employee')
     def test_record_unlink(self):

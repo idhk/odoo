@@ -48,14 +48,14 @@
 # Ayhan Kızıltan, 2025
 # Wil Odoo, 2025
 # Deniz Guvener_Odoo <degu@odoo.com>, 2025
-# "Deniz Guvener Unal (degu)" <degu@odoo.com>, 2025.
+# "Deniz Guvener Unal (degu)" <degu@odoo.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-16 16:38+0000\n"
-"PO-Revision-Date: 2026-02-25 12:35+0000\n"
+"PO-Revision-Date: 2026-12-24 05:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Turkish <https://translate.odoo.com/projects/odoo-18/base/tr/>"
 "\n"
@@ -64,7 +64,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_at_reports
@@ -230,7 +230,8 @@ msgstr ""
 "Bu özellik, e-posta özellikli birçok Odoo belgesi için e-posta tabanlı iş "
 "akışlarını kolayca\n"
 "oluşturmak için kullanılabilir, örneğin:\n"
-"----------------------------------------------------------------------------------------------------------\n"
+"----------------------------------------------------------------------------------------------------------"
+"\n"
 "    * CRM Müşteri Adayları/Fırsatlar\n"
 "    * CRM Talepleri\n"
 "    * Proje Sorunları\n"
@@ -333,6 +334,87 @@ msgid ""
 "\n"
 "**Købskonto:**      4010 Restaurationsbesøg\n"
 msgstr ""
+"\n"
+"\n"
+"Danimarka için yerelleştirme modülü\n"
+"===============================\n"
+"\n"
+"This is the module to manage the **accounting chart for Denmark**. Cover "
+"both one-man business as well as I/S, IVS, ApS and A/S\n"
+"\n"
+"**Modulet opsætter:**\n"
+"\n"
+"- **Dansk kontoplan**\n"
+"\n"
+"- Dansk moms\n"
+"        - 25% moms\n"
+"        - Resturationsmoms 6,25%\n"
+"        - Omvendt betalingspligt\n"
+"\n"
+"- Konteringsgrupper\n"
+"        - EU (Virksomhed)\n"
+"        - EU (Privat)\n"
+"        - 3.lande\n"
+"\n"
+"- Finans raporter\n"
+"        - Resulttopgørelse\n"
+"        - Balance\n"
+"        - Momsafregning\n"
+"            - Afregning\n"
+"            - Rubrik A, B og C\n"
+"\n"
+"- **Anglo-Saxon regnskabsmetode**\n"
+"\n"
+".\n"
+"\n"
+"Produkt setup:\n"
+"==============\n"
+"\n"
+"**Vare**\n"
+"\n"
+"**Salgsmoms:**      Salgmoms 25%\n"
+"\n"
+"**Salgskonto:**     1010 Salg af vare, m/moms\n"
+"\n"
+"**Købsmoms:**       Købsmoms 25%\n"
+"\n"
+"**Købskonto:**      2010 Direkte omkostninger vare, m/moms\n"
+"\n"
+".\n"
+"\n"
+"**Ydelse**\n"
+"\n"
+"**Salgsmoms:**      Salgmoms 25%, ydelser\n"
+"\n"
+"**Salgskonto:**     1011 Salg af ydelser, m/moms\n"
+"\n"
+"**Købsmoms:**       Købsmoms 25%, ydelser\n"
+"\n"
+"**Købskonto:**      2011 Direkte omkostninger ydelser, m/moms\n"
+"\n"
+".\n"
+"\n"
+"**Vare med omvendt betalingspligt**\n"
+"\n"
+"**Salgsmoms:**      Salg omvendt betalingspligt\n"
+"\n"
+"**Salgskonto:**     1012 Salg af vare, u/moms\n"
+"\n"
+"**Købsmoms:**       Køb omvendt betalingspligt\n"
+"\n"
+"**Købskonto:**      2012 Direkte omkostninger vare, u/moms\n"
+"\n"
+"\n"
+".\n"
+"\n"
+"**Restauration**\n"
+"\n"
+"**Købsmoms:**       Restaurationsmoms 6,25%, købsmoms\n"
+"\n"
+"**Købskonto:**      4010 Restaurationsbesøg\n"
+"\n"
+".\n"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_do
@@ -1283,7 +1365,8 @@ msgstr ""
 "\n"
 "Bu modül, desteklenmeyen bir Fransa modülüne dayanmaktadır. Lütfen bu modülü "
 "desteklemeyeceğimizi göz önünde bulundurunuz.\n"
-"--------------------------------------------------------------------------------------------------------\n"
+"--------------------------------------------------------------------------------------------------------"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_hk_hr_payroll_account
@@ -2401,8 +2484,8 @@ msgstr ""
 "\n"
 "- the company linked to the website is mexican\n"
 "- the option 'automatic_invoice' is enabled in the website settings "
-"(\"Generate the invoice automatically when the online payment is "
-"confirmed\")\n"
+"(\"Generate the invoice automatically when the online payment is confirmed\")"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_crm
@@ -3402,8 +3485,8 @@ msgstr ""
 "sisteminde\n"
 "  kullanabileceğiniz komutlar:\n"
 "\n"
-"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys "
-"-clcerts\n"
+"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys -"
+"clcerts\n"
 "\n"
 "  - CRT -> CER: openssl x509 -inform pem -in my_cert.crt -outform der -out "
 "my_cert.cer\n"
@@ -3841,8 +3924,8 @@ msgstr ""
 "  üretin (.pem dosyası). UNIX sistemlerinde aşağıdaki komutları "
 "kullanabilirsiniz:\n"
 "\n"
-"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys "
-"-clcerts\n"
+"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys -"
+"clcerts\n"
 "\n"
 "  - CRT -> CER: openssl x509 -inform pem -in my_cert.crt -outform der -out "
 "my_cert.cer\n"
@@ -5576,8 +5659,8 @@ msgstr ""
 "\n"
 "Referanslar\n"
 "++++++++++\n"
-"Avrupa Konseyi Direktifi (AB) 2017/2455 Avrupa Konseyi Direktifi (AB) "
-"2019/1995\n"
+"Avrupa Konseyi Direktifi (AB) 2017/2455 Avrupa Konseyi Direktifi (AB) 2019/"
+"1995\n"
 "Avrupa Konseyi Uygulama Yönetmeliği (AB) 2019/2026\n"
 "\n"
 
@@ -6268,8 +6351,8 @@ msgstr ""
 "\n"
 "Elektronik günlükler üzerinden bir fatura onaylandığında, bu fatura hem "
 "Odoo’da hem de AFIP sisteminde eş zamanlı olarak onaylanır. Onay işlemi \n"
-"anlık olarak yapılır ve AFIP'ten “onaylandı / gözlemle onaylandı / "
-"reddedildi” şeklinde bir durum bilgisi alınır. Eğer bir fatura\n"
+"anlık olarak yapılır ve AFIP'ten “onaylandı / gözlemle onaylandı / reddedildi"
+"” şeklinde bir durum bilgisi alınır. Eğer bir fatura\n"
 "AFIP tarafından reddedilirse, sistemde kaydedilmez ve kullanıcıya hem alınan "
 "hata detaylarını (reddetme sebepleri)\n"
 "hem de sorunun ne olabileceğine dair bir İPUCU içeren bir uyarı mesajı "
@@ -7340,9 +7423,9 @@ msgstr ""
 "Step 1: First you need to create an API username and password in the E-"
 "invoice portal.\n"
 "Step 2: Switch to company related to that GST number\n"
-"Step 3: Set that username and password in Odoo (Goto: Invoicing/Accounting "
-"-> Configuration -> Settings -> Customer Invoices or find \"E-invoice\" in "
-"search bar)\n"
+"Step 3: Set that username and password in Odoo (Goto: Invoicing/"
+"Accounting -> Configuration -> Settings -> Customer Invoices or find \"E-"
+"invoice\" in search bar)\n"
 "Step 4: Repeat steps 1,2,3 for all GSTIN you have in odoo. If you have a "
 "multi-company with the same GST number then perform step 1 for the first "
 "company only.\n"
@@ -7378,9 +7461,9 @@ msgstr ""
 "Step 1: First you need to create an API username and password in the E-"
 "waybill portal.\n"
 "Step 2: Switch to company related to that GST number\n"
-"Step 3: Set that username and password in Odoo (Goto: Invoicing/Accounting "
-"-> Configration -> Settings -> Indian Electronic WayBill or find \"E-"
-"waybill\" in search bar)\n"
+"Step 3: Set that username and password in Odoo (Goto: Invoicing/"
+"Accounting -> Configration -> Settings -> Indian Electronic WayBill or find "
+"\"E-waybill\" in search bar)\n"
 "Step 4: Repeat steps 1,2,3 for all GSTIN you have in odoo. If you have a "
 "multi-company with the same GST number then perform step 1 for the first "
 "company only.\n"
@@ -8395,6 +8478,11 @@ msgid ""
 "-Profit and Loss\n"
 "-Balance Sheet\n"
 msgstr ""
+"\n"
+"Moritanya muhasebe raporları.\n"
+"====================================================\n"
+"-Gelir Tablosu\n"
+"-Bilanço\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_mr
@@ -8403,6 +8491,8 @@ msgid ""
 "Mauritania basic package that contains the chart of accounts, the taxes, tax "
 "reports, etc.\n"
 msgstr ""
+"\n"
+"Hesap planı, vergiler, vergi raporları vb. içeren Moritanya temel paketi.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_mx_hr_payroll
@@ -8805,7 +8895,8 @@ msgstr ""
 "    Yapılandırma / Takip / Takip Seviyeleri\n"
 "Tanımladıktan sonra her gün kolayca aşağıdaki menüden hatırlatma "
 "mektuplarını yazdırabilirsiniz\n"
-"------------------------------------------------------------------------------------------------------\n"
+"------------------------------------------------------------------------------------------------------"
+"\n"
 "    Ödeme Takibi / E-posta ve Mektup Gönder\n"
 "\n"
 "Bu işlem PDF oluşturur / e-posta gönderir / farklı takip seviyelerine göre\n"
@@ -8948,10 +9039,10 @@ msgstr ""
 "Bazı durumlarda, bir işlem kodu, işlem kategorisi veya yapılandırılmış "
 "açıklama kodu \n"
 "CODA V2 ile birlikte yeni veya daha açıklayıcı bir tanım kazanmıştır.  \n"
-"CODA yapılandırma tabloları tarafından sağlanan açıklamalar, CODA V2.2 "
-"teknik  \n"
-"dokümantasyonuna dayanmaktadır. Gerekirse, bu açıklamaları CODA "
-"yapılandırma \n"
+"CODA yapılandırma tabloları tarafından sağlanan açıklamalar, CODA V2.2 teknik"
+"  \n"
+"dokümantasyonuna dayanmaktadır. Gerekirse, bu açıklamaları CODA yapılandırma "
+"\n"
 "menüsü aracılığıyla manuel olarak güncelleyebilirsiniz.\n"
 
 #. module: base
@@ -9176,8 +9267,8 @@ msgstr ""
 "  OpenDocument dosyaları gibi) uygun özel arayüzler geliştirerek  \n"
 "  iş akışlarına ya da veri kaynaklarına daha uygun çözümler oluşturabilir.\n"
 "\n"
-"* Bu işlevsellik bir modül haline getirildi; böylece çevrim içi içe "
-"aktarma \n"
+"* Bu işlevsellik bir modül haline getirildi; böylece çevrim içi içe aktarma "
+"\n"
 "  özelliğine ihtiyaç duymayan ya da bu özelliği kullanmak istemeyen \n"
 "  yönetici ve kullanıcılar, bu özelliğin kullanıcılar için erişilebilir "
 "olmasını \n"
@@ -10148,8 +10239,8 @@ msgid ""
 "Sell your event booths and track payments on sale orders.\n"
 msgstr ""
 "\n"
-"Etkinlik stantlarınızı satın ve ödemeleri satış siparişlerinden takip "
-"edin. \n"
+"Etkinlik stantlarınızı satın ve ödemeleri satış siparişlerinden takip edin. "
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_digest
@@ -10627,7 +10718,8 @@ msgstr ""
 "\n"
 "Randevuları planlarken çalışanların çalışma programını (hastalık izinleri, "
 "yarı zamanlı çalışma vb.) dikkate alın.\n"
-"--------------------------------------------------------------------------------------------------------------\n"
+"--------------------------------------------------------------------------------------------------------------"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_tz_account
@@ -10845,8 +10937,8 @@ msgstr ""
 "gönderildiğini kanıtlayan belgedir.\n"
 "\n"
 "Teslimat rehberinde fiyat bilgisi gerekip gerekmediği, bu bilgilerin\n"
-"satış siparişinden mi yoksa ürünün kendisinden mi alınacağı partner "
-"üzerinde \n"
+"satış siparişinden mi yoksa ürünün kendisinden mi alınacağı partner üzerinde "
+"\n"
 "yapılandırılabilir.\n"
 "\n"
 "Teslimat siparişi onaylandıktan sonra teslimat rehberi oluşturulabilir\n"
@@ -10960,7 +11052,8 @@ msgstr ""
 "teknik gereksinimleri karşılar. Bu düzenleme, bireysel müşterilere (B2C) "
 "yönelik satış verilerinin değiştirilemezliği, güvenliği, saklanması ve "
 "arşivlenmesine ilişkin belirli kriterleri zorunlu kılar.\n"
-"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n"
+"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+"\n"
 "\n"
 "Bireylere satış yapmak için Satış Noktası (PoS) uygulamasını kullanıyorsanız "
 "bu modülü yüklemeniz gerekmektedir.\n"
@@ -11030,6 +11123,9 @@ msgid ""
 "This bridge module allows the user to input Ecpay information in ecommerce "
 "for sending their invoices to the Ecpay system\n"
 msgstr ""
+"\n"
+"Bu köprü modülü, kullanıcının faturalarını Ecpay sistemine göndermek için e-"
+"ticarette Ecpay bilgilerini girmesini sağlar\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_mrp_subcontracting_dropshipping
@@ -12364,8 +12460,8 @@ msgstr ""
 "popis_struktury_detail.faces?zkratka=DPHSHV\n"
 "\n"
 "3. Vergi raporu (XML dışa aktarma). Daha fazla bilgi için bkz.: https://"
-"adisspr.mfcr.cz/dpr/adis/idpr_pub/epo2_info/popis_struktury_detail.faces?"
-"zkratka=DPHDP3\n"
+"adisspr.mfcr.cz/dpr/adis/idpr_pub/epo2_info/"
+"popis_struktury_detail.faces?zkratka=DPHDP3\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_approvals_purchase
@@ -12802,8 +12898,8 @@ msgid ""
 msgstr ""
 "\n"
 "Bu modül, üretim emrine ek maliyetleri kolayca eklemenize ve bu \n"
-"maliyetlerin stok hareketleri arasında nasıl dağıtılacağına karar "
-"vermenize \n"
+"maliyetlerin stok hareketleri arasında nasıl dağıtılacağına karar vermenize "
+"\n"
 "olanak tanır. Böylece bu maliyetler stok değerlemenize dahil edilir.\n"
 
 #. module: base
@@ -13094,8 +13190,8 @@ msgid ""
 "can be verified to make sure the code has not been tampered with.\n"
 msgstr ""
 "\n"
-"Bu modül, Satış Noktası'nı LNE "
-"(Laboratoire national de métrologie et d'essais) ile belgelendirir,\n"
+"Bu modül, Satış Noktası'nı LNE (Laboratoire national de métrologie et "
+"d'essais) ile belgelendirir,\n"
 "Bazı AB ülkelerinde yasal bir gerekliliktir. Belirli ayarları zorlar ve bir "
 "sağlama toplamı sağlar.\n"
 "kodun değiştirilmediğinden emin olmak için doğrulanabilir.\n"
@@ -13317,6 +13413,11 @@ msgid ""
 "- Possibility to attribute LPP amounts in %\n"
 "- Add custom amounts for employer parts for LAAC and IJM\n"
 msgstr ""
+"\n"
+"Bu modül, sertifikasyonu ELM 5.1'e genişletir ve ELM 5.3, aşağıdakiler gibi "
+"çeşitli kalite iyileştirmeleri ekler: \n"
+"- %'de LPP tutarlarını atama imkanı \n"
+"- LAAC ve IJM için işveren paylarına özel tutarlar ekleme\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_ch_hr_payroll_elm_transmission
@@ -13882,8 +13983,8 @@ msgstr ""
 "alanları  ayarlayın.\n"
 "4. Faturalara gidin ve bunları onaylayın. Ardından, hükümete göndermek ve "
 "CFE üretmek için Gönder ve Yazdır seçeneğini kullanın. Yeni bir “CFE Durumu” "
-"alanı göreceksiniz; elektronik belgenin durumunu gösterecektir: başlangıçta "
-"“DGI yanıtı bekleniyor” durumunda olacak ve bir süre sonra otomatik olarak "
+"alanı göreceksiniz; elektronik belgenin durumunu gösterecektir: başlangıçta “"
+"DGI yanıtı bekleniyor” durumunda olacak ve bir süre sonra otomatik olarak "
 "Onaylandı/Reddedildi olarak güncellenecektir. Ayrıca CFE ile ilgili yasal "
 "PDF ve XML dosyalarını da belgeye eklenmiş şekilde alacaksınız.\n"
 "\n"
@@ -14313,8 +14414,8 @@ msgstr ""
 "\n"
 "* the factur-x doc (form the FNFE)\n"
 "* the peppol-bis-invoice-3 doc (the github repository: https://github.com/"
-"OpenPEPPOL/peppol-bis-invoice-3/tree/master/rules/examples contains "
-"examples)\n"
+"OpenPEPPOL/peppol-bis-invoice-3/tree/master/rules/examples contains examples)"
+"\n"
 "* odoo, these files pass all validation tests (using ecosio or the FNFE "
 "validator)\n"
 "\n"
@@ -15056,6 +15157,8 @@ msgid ""
 "\n"
 "e-invoicing for Croatia\n"
 msgstr ""
+"\n"
+"Hırvatistan için e-fatura\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_rs_edi
@@ -15469,8 +15572,8 @@ msgid ""
 "- Record is company “%(company)s” and “%(field)s” (%(fname)s: %(values)s) "
 "belongs to another company."
 msgstr ""
-"- Kayıt “%(company)s” şirketine ait ancak “%(field)s” (%(fname)s: %"
-"(values)s) başka bir şirkete ait."
+"- Kayıt “%(company)s” şirketine ait ancak “%(field)s” (%(fname)s: %(values)"
+"s) başka bir şirkete ait."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -15616,6 +15719,8 @@ msgid ""
 "5th and 6th Set Financial Reports. Inventory and Balance 3.1-3.7, 3.11-3.18, "
 "3.20,3.24 and 3.25"
 msgstr ""
+"5. ve 6. Set Finansal Raporlar. Envanter ve Bilanço 3.1-3.7, 3.11-3.18, "
+"3.20, 3.24 ve 3.25"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_lang_form
@@ -15749,8 +15854,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: kullanışlı Python kütüphaneleri"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: kullanışlı Python kütüphaneleri"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_company_kanban
@@ -15773,8 +15878,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_users_kanban
 msgid "<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
-msgstr ""
-"<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
+msgstr "<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_users_kanban
@@ -15920,8 +16024,8 @@ msgid ""
 "                                <span colspan=\"2\">Second: %(sec)s</span>"
 msgstr ""
 "<span colspan=\"2\">Saat 00-&gt;24: %(h24)s</span>\n"
-"                                 <span colspan=\"2\">Saat 00-&gt;12: %"
-"(h12)s</span>\n"
+"                                 <span colspan=\"2\">Saat 00-&gt;12: %(h12)"
+"s</span>\n"
 "                                 <span colspan=\"2\">Dakika: %(min)s</span>\n"
 "                                 <span colspan=\"2\">Saniye: %(sec)s</span>"
 
@@ -15958,12 +16062,12 @@ msgid ""
 "                        <span invisible=\"reset_mode != 'other_view'\">You "
 "need two views to compare.</span>"
 msgstr ""
-"<span invisible=\"reset_mode != 'soft'\">Bu görünümün önceki bir sürümü yok."
-"</span>\n"
+"<span invisible=\"reset_mode != 'soft'\">Bu görünümün önceki bir sürümü "
+"yok.</span>\n"
 "                        <span invisible=\"reset_mode != 'hard'\">Bu görünüm "
 "bir dosyadan gelmiyor.</span>\n"
-"                        <span invisible=\"reset_mode != "
-"'other_view'\">Karşılaştırmak için iki görünüme ihtiyacınız var.</span>"
+"                        <span invisible=\"reset_mode != 'other_view'\">"
+"Karşılaştırmak için iki görünüme ihtiyacınız var.</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -16406,8 +16510,7 @@ msgstr "Birkaç Avrupa ülkesini kapsayan Hollandalı bir ödeme sağlayıcısı
 #. module: base
 #: model:ir.module.module,summary:base.module_payment_buckaroo
 msgid "A Dutch payment provider covering several countries in Europe."
-msgstr ""
-"Avrupa'daki çeşitli ülkeleri kapsayan Hollandalı bir ödeme sağlayıcısı."
+msgstr "Avrupa'daki çeşitli ülkeleri kapsayan Hollandalı bir ödeme sağlayıcısı."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_payment_worldline
@@ -16591,14 +16694,12 @@ msgstr "Banka havaleleri gibi özel akışlar için bir ödeme sağlayıcısı."
 #. module: base
 #: model:ir.module.module,summary:base.module_payment_sepa_direct_debit
 msgid "A payment provider for enabling Sepa Direct Debit in the EU."
-msgstr ""
-"AB'de Sepa Otomatik Ödeme'yi etkinleştirmek için bir ödeme sağlayıcısı."
+msgstr "AB'de Sepa Otomatik Ödeme'yi etkinleştirmek için bir ödeme sağlayıcısı."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_payment_demo
 msgid "A payment provider for running fake payment flows for demo purposes."
-msgstr ""
-"Demo amacıyla sahte ödeme akışları yürütmek için bir ödeme sağlayıcısı."
+msgstr "Demo amacıyla sahte ödeme akışları yürütmek için bir ödeme sağlayıcısı."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_partner_merge_automatic_wizard__exclude_contact
@@ -17029,6 +17130,11 @@ msgid ""
 "productive,\n"
 "                responsive and profitable."
 msgstr ""
+"Acme Corporation, müşterilerimizin daha üretken,\n"
+"                hızlı tepki veren ve kârlı olmalarını sağlamak amacıyla İK "
+"ve Tedarik\n"
+"                Zinciri süreçlerini tasarlar, geliştirir, entegre eder ve "
+"destekler."
 
 #. module: base
 #: model:res.partner,website_short_description:base.res_partner_2
@@ -17038,6 +17144,9 @@ msgid ""
 "Chain processes in order to make our customers more productive, responsive "
 "and profitable."
 msgstr ""
+"Acme Corporation, müşterilerimizin daha üretken, hızlı tepki veren ve kârlı "
+"olmalarını sağlamak amacıyla İK ve Tedarik Zinciri süreçlerini tasarlar, "
+"geliştirir, entegre eder ve destekler."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_2
@@ -17047,6 +17156,10 @@ msgid ""
 "                with Open Sources software to manage their businesses. Our\n"
 "                consultants are experts in the following areas:"
 msgstr ""
+"Acme Corporation, KOBİ'lerin işlerini yönetmeleri için Açık Kaynaklı "
+"yazılımlarla destek sağlar ve Küresel Şirketler için ERP\n"
+"                  entegrasyonu yapar. \n"
+"                 Danışmanlarımız aşağıdaki alanlarda uzmandır:"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_act_window_view__act_window_id
@@ -17466,7 +17579,7 @@ msgstr "Ekleme"
 #. module: base
 #: model:res.partner,website_short_description:base.res_partner_address_31
 msgid "Addison Olson is a mighty sales representative at Acme Corporation."
-msgstr ""
+msgstr "Addison Olson, Acme Corporation'da başarılı bir satış temsilcisidir."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_31
@@ -18254,8 +18367,7 @@ msgstr ""
 msgid ""
 "All the emails and documents sent to this contact will be translated in this "
 "language."
-msgstr ""
-"Bu kişiye gönderilen tüm e-postalar ve belgeler bu dilde çevrilecektir."
+msgstr "Bu kişiye gönderilen tüm e-postalar ve belgeler bu dilde çevrilecektir."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_hr_holidays
@@ -19326,6 +19438,8 @@ msgid ""
 "An error occurred while evaluating the domain:\n"
 "%(error)s"
 msgstr ""
+"Etki alanı değerlendirilirken bir hata oluştu:\n"
+"%(error)s"
 
 #. module: base
 #. odoo-python
@@ -20719,7 +20833,7 @@ msgstr "Avatax Brezilya"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_edi_fiscal_reform
 msgid "Avatax Brazil Fiscal Reform"
-msgstr ""
+msgstr "Avatax Brezilya Vergi Reformu"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_avatax_sale
@@ -20729,12 +20843,12 @@ msgstr "Avatax Brezilya Satışı"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_edi_sale_fiscal_reform
 msgid "Avatax Brazil Sale Fiscal Reform"
-msgstr ""
+msgstr "Avatax Brezilya Satış Vergi Reformu"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_website_sale_fiscal_reform
 msgid "Avatax Brazil eCommerce Fiscal Reform"
-msgstr ""
+msgstr "Avatax Brezilya e-Ticaret Vergi Reformu"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_avatax_stock
@@ -21172,8 +21286,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,summary:base.module_iot
 msgid "Basic models and helpers to support Internet of Things."
-msgstr ""
-"Nesnelerin İnterneti'ni desteklemek için temel modeller ve yardımcılar."
+msgstr "Nesnelerin İnterneti'ni desteklemek için temel modeller ve yardımcılar."
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_batch_payment
@@ -22856,7 +22969,7 @@ msgstr "Bulut Depolama Google"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_cloud_storage_migration
 msgid "Cloud Storage Migration"
-msgstr ""
+msgstr "Bulut Depolama Geçişi"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_website_cf_turnstile
@@ -23210,8 +23323,8 @@ msgid ""
 "Company used for the original currency (only used for t-esc). By default use "
 "the user company"
 msgstr ""
-"Orijinal para birimi için kullanılan şirket (yalnızca t-esc için "
-"kullanılır). Varsayılan olarak kullanıcı şirketini kullanın"
+"Orijinal para birimi için kullanılan şirket (yalnızca t-esc için kullanılır)"
+". Varsayılan olarak kullanıcı şirketini kullanın"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_reset_view_arch_wizard__compare_view_id
@@ -23292,8 +23405,8 @@ msgid ""
 "<strong>Compute</strong>."
 msgstr ""
 "Hesaplanmış alanlar\n"
-"                                    <strong>Bağlılıklar </strong> ve "
-"<strong>Hesaplama</strong>\n"
+"                                    <strong>Bağlılıklar </strong> ve <strong>"
+"Hesaplama</strong>\n"
 "alanları ile birlikte tanımlanmış."
 
 #. module: base
@@ -23706,6 +23819,9 @@ msgid ""
 "have a 'company_id' or 'company_ids' field, and isn't company-dependent "
 "either."
 msgstr ""
+"%s alanı için şirkete bağlı bir etki alanı oluşturulamadı. Modelde "
+"'company_id' veya 'company_ids' alanı bulunmuyor ve model de şirkete bağlı "
+"değil."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model__count
@@ -24232,7 +24348,7 @@ msgstr "Hırvatistan - Muhasebe Raporları"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_hr_edi
 msgid "Croatia - e-invoicing"
-msgstr ""
+msgstr "Hırvatistan - e-fatura"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_cron_progress__cron_id
@@ -24558,7 +24674,7 @@ msgstr "DIN 5008 Serisi"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_din5008_expense
 msgid "DIN 5008 - Expenses"
-msgstr ""
+msgstr "DIN 5008 - Masraflar"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_din5008_industry_fsm
@@ -24900,6 +25016,8 @@ msgid ""
 "Deleting the public user is not allowed. Deleting this profile will "
 "compromise critical functionalities."
 msgstr ""
+"Şablon kullanıcılarını silmeye izin verilmez. Bu profili silmek kritik "
+"işlevleri tehlikeye atacaktır."
 
 #. module: base
 #. odoo-python
@@ -25762,7 +25880,7 @@ msgstr "Dong"
 #. module: base
 #: model:res.partner,website_short_description:base.res_partner_address_3
 msgid "Douglas Fletcher is a mighty functional consultant at Acme Corporation"
-msgstr ""
+msgstr "Douglas Fletcher, Acme Corporation'da güçlü bir fonksiyonel danışmandır"
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_3
@@ -25902,7 +26020,7 @@ msgstr "Hollanda yerelleştirmesi için EC Satış (ICP) SBR"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_tw_edi_ecpay_website_sale
 msgid "ECpay E-invoice bridge module for Ecommerce"
-msgstr ""
+msgstr "e-Ticaret için ECpay e-fatura köprü modülü"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_edi
@@ -26386,6 +26504,9 @@ msgid ""
 "(e-Remitos) for Uruguay. This module integrates with the EDI system to "
 "generate e-Remitos according to Uruguayan fiscal requirements."
 msgstr ""
+"Uruguay için uyumlu elektronik sevk irsaliyeleri (e-Remitos) ile stok "
+"toplama işlemlerini geliştirir. Bu modül, Uruguay mali gereksinimlerine göre "
+"e-Remitos oluşturmak için EDI sistemiyle entegre olur."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_crm_iap_enrich
@@ -27419,6 +27540,7 @@ msgstr "Tümünü Dışa Aktar"
 msgid ""
 "Export FA(3) compliant XML invoices and prepare for integration with KSeF."
 msgstr ""
+"FA(3) uyumlu XML faturaları dışarı aktarın ve KSeF entegrasyonuna hazırlanın."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_exports__export_fields
@@ -28292,7 +28414,7 @@ msgstr "Çiçekçi, Bahçeler, Çiçekler, Doğa, Yeşil, Güzellik, Mağazalar"
 #. module: base
 #: model:res.partner,website_short_description:base.res_partner_address_4
 msgid "Floyd Steward is a mighty analyst at Acme Corporation."
-msgstr ""
+msgstr "Floyd Steward, Acme Corporation'da güçlü bir analisttir."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_4
@@ -28539,8 +28661,8 @@ msgstr "Fransa - İzin"
 msgid ""
 "France - VAT Anti-Fraud Certification for Point of Sale (CGI 286 I-3 bis)"
 msgstr ""
-"Fransa - Satış Noktası için Vergi Numarası Anti-Fraud Sertifikası (CGI 286 "
-"I-3 bis)"
+"Fransa - Satış Noktası için Vergi Numarası Anti-Fraud Sertifikası (CGI 286 I-"
+"3 bis)"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_fr_hr_work_entry_holidays
@@ -31337,8 +31459,8 @@ msgid ""
 "Invalid inherit mode. Module \"%(module)s\" and template name \"%"
 "(template_name)s\""
 msgstr ""
-"Geçersiz devralma modu. Modül \"%(module)s\" ve şablon adı \"%"
-"(template_name)s\""
+"Geçersiz devralma modu. Modül \"%(module)s\" ve şablon adı \"%(template_name)"
+"s\""
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_ir_ui_view_inheritance_mode
@@ -31450,6 +31572,8 @@ msgid ""
 "Invalid value in Default Value field. Expected type '%(field_type)s' for '%"
 "(model_name)s.%(field_name)s'."
 msgstr ""
+"Varsayılan Değer alanında geçersiz değer. '%(model_name)s.%(field_name)s' "
+"için beklenen tür '%(field_type)s'."
 
 #. module: base
 #. odoo-python
@@ -33957,12 +34081,12 @@ msgstr "Moritanya"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_mr
 msgid "Mauritania - Accounting"
-msgstr ""
+msgstr "Moritanya - Muhasebe"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_mr_reports
 msgid "Mauritania - Accounting Reports"
-msgstr ""
+msgstr "Moritanya - Muhasebe Raporları"
 
 #. module: base
 #: model:res.country,name:base.mu
@@ -34159,7 +34283,7 @@ msgstr "Microsoft Users"
 #. module: base
 #: model:ir.module.module,summary:base.module_cloud_storage_migration
 msgid "Migrate local attachments to cloud storage"
-msgstr ""
+msgstr "Yerel ekleri bulut depolama alanına taşıyın"
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.TND
@@ -34379,7 +34503,7 @@ msgstr "Bayan"
 #. odoo-python
 #: code:addons/template_inheritance.py:0
 msgid "Missing 'expr' attribute in xpath specification"
-msgstr ""
+msgstr "xpath belirtiminde 'expr' özniteliği eksik"
 
 #. module: base
 #. odoo-python
@@ -34406,8 +34530,8 @@ msgid ""
 "Missing required value for the field '%(name)s' on a linked model [%"
 "(linked_model)s]"
 msgstr ""
-"Bağlı bir modelde '%(name)s' alanı için gerekli değer eksik [%"
-"(linked_model)s]"
+"Bağlı bir modelde '%(name)s' alanı için gerekli değer eksik [%(linked_model)"
+"s]"
 
 #. module: base
 #. odoo-python
@@ -35310,6 +35434,7 @@ msgstr "Şu anda hiçbir grup bu işleme izin vermiyor."
 #: code:addons/fields.py:0
 msgid "No inverse field \"%(inverse_field)s\" found for \"%(comodel)s\""
 msgstr ""
+"\"%(comodel)s\" modelinde \"%(inverse_field)s\" için ters alan bulunamadı"
 
 #. module: base
 #. odoo-python
@@ -35371,8 +35496,8 @@ msgid ""
 "Non-relational field name \"%(field_name)s\" in related field \"%"
 "(related_field)s\""
 msgstr ""
-"İlgili alan \"%(related_field)s\" içinde ilişkisiz alan adı \"%"
-"(field_name)s\""
+"İlgili alan \"%(related_field)s\" içinde ilişkisiz alan adı \"%(field_name)"
+"s\""
 
 #. module: base
 #. odoo-python
@@ -35778,8 +35903,8 @@ msgstr ""
 "\n"
 "Diğer erişim hakları ise iş nesneleriyle (ürünler, kişiler, etkinlikler vb.) "
 "ilgilidir\n"
-"ve doğrudan Odoo’nun standart erişim hakları yönetimini takip eder, "
-"böylece \n"
+"ve doğrudan Odoo’nun standart erişim hakları yönetimini takip eder, böylece "
+"\n"
 "aynı ayarları iki kez yapmanıza gerek kalmaz.\n"
 
 #. module: base
@@ -35979,8 +36104,8 @@ msgstr ""
 "Odoo <a href=\"https://www.odoo.com/app/crm\">CRM</a> ile görevleri "
 "otomatikleştirerek performansı artırın.\n"
 "\n"
-"Müşteri adayı edinme, takip ve promosyonları otomatikleştirmek için "
-"pazarlama \n"
+"Müşteri adayı edinme, takip ve promosyonları otomatikleştirmek için pazarlama"
+" \n"
 "kampanyalarımızı kullanın. Tetikleyicilere göre otomasyon kuralları \n"
 "tanımlayın (örneğin, bir satış elemanından aramasını isteyin, bir e-posta "
 "gönderin, ...) \n"
@@ -36186,8 +36311,8 @@ msgstr ""
 "-------------------------\n"
 "\n"
 "Bilgi silolarını yıkın. Bilgiler ve örnek uygulamaları tüm çalışanlar ile \n"
-"paylaşın. Belirli kişi veya belgeleri takip edin ve bilgi ve belge "
-"paylaşmak \n"
+"paylaşın. Belirli kişi veya belgeleri takip edin ve bilgi ve belge paylaşmak "
+"\n"
 "için ilginizi çeken gruplara katılın.\n"
 "\n"
 "Web sitesi canlı sohbeti ile iş arkadaşlarınızla gerçek zamanlı etkileşim "
@@ -36391,8 +36516,8 @@ msgstr ""
 "Üretken Bir Kullanıcı Arayüzü\n"
 "---------------------------\n"
 "\n"
-"Üretim siparişlerini ve iş emirlerini istediğiniz şekilde düzenleyin. "
-"Liste \n"
+"Üretim siparişlerini ve iş emirlerini istediğiniz şekilde düzenleyin. Liste "
+"\n"
 "görünümünden sonraki siparişleri işleyin, takvim görünümünden kontrol edin "
 "ve\n"
 "Gantt görünümünden önerilen programı düzenleyin.\n"
@@ -36932,8 +37057,8 @@ msgstr ""
 "Tüm Mağazalarda Birleştirilmiş Veriler\n"
 "------------------------------\n"
 "\n"
-"Seçilen mağazalara yeni ürünler, fiyatlandırma stratejileri ve "
-"promosyonlar \n"
+"Seçilen mağazalara yeni ürünler, fiyatlandırma stratejileri ve promosyonlar "
+"\n"
 "otomatik olarak uygulanır. Tek bir müşteri tabanında çalışın. Tüm "
 "mağazalarınızda \n"
 "küresel bir stratejiyi uygulamak için karmaşık bir arayüz gerekmez.\n"
@@ -37044,8 +37169,8 @@ msgstr ""
 "\n"
 "Odoo ile talep-ödeme sürecini otomatikleştirin, faturalandırmayı kontrol "
 "edin\n"
-"<a href=\"https://www.odoo.com/app/purchase\">Açık Kaynak Tedarik Zinciri</"
-"a>.\n"
+"<a href=\"https://www.odoo.com/app/purchase\">Açık Kaynak Tedarik Zinciri</a>"
+".\n"
 "\n"
 "Satın alma önerilerini otomatikleştirin, teklif taleplerini başlatın, \n"
 "satın alma siparişlerini takip edin, tedarikçi bilgilerini yönetin, ürün "
@@ -37069,8 +37194,8 @@ msgstr ""
 "Satın Alma İhaleleri\n"
 "----------------\n"
 "\n"
-"Satın alma ihaleleri başlatın, tedarikçi yanıtlarını sürece entegre edin "
-"ve \n"
+"Satın alma ihaleleri başlatın, tedarikçi yanıtlarını sürece entegre edin ve "
+"\n"
 "teklifleri karşılaştırın. En iyi teklifi seçin ve satın alma siparişini "
 "kolayca gönderin.\n"
 "Tedarikçi kalitesini analiz etmek için raporlama araçlarını kullanın.\n"
@@ -38739,8 +38864,7 @@ msgstr "PO Dosyası"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid "PO(T) format: you should edit it with a PO editor such as"
-msgstr ""
-"PO(T) biçimi: PO düzenleyici ile düzenlemeniz gerekebilir, örnek olarak"
+msgstr "PO(T) biçimi: PO düzenleyici ile düzenlemeniz gerekebilir, örnek olarak"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
@@ -39739,7 +39863,7 @@ msgstr "Peru - Muhasebe Raporları"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pe_reports_lib
 msgid "Peru - Inventory and Balance Reports"
-msgstr ""
+msgstr "Peru - Envanter ve Bilanço Raporları"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pe_reports_stock
@@ -40090,7 +40214,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pl_edi
 msgid "Polish E-Invoicing FA(3)"
-msgstr ""
+msgstr "Polonya E-Fatura FA(3)"
 
 #. module: base
 #: model:res.groups,name:base.group_portal
@@ -40859,8 +40983,7 @@ msgstr "Web sitesi kullanıcıları için kapıda ödeme seçeneği sunun"
 #. module: base
 #: model:ir.module.module,summary:base.module_mail_mobile
 msgid "Provides push notification and redirection to the mobile app."
-msgstr ""
-"Mobil uygulamaya anında iletme bildirimi ve yeniden yönlendirme sağlar."
+msgstr "Mobil uygulamaya anında iletme bildirimi ve yeniden yönlendirme sağlar."
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_edi_proxy_client
@@ -41278,7 +41401,7 @@ msgstr "Qweb alanı many2many"
 #. module: base
 #: model:ir.model,name:base.model_ir_qweb_field_one2many
 msgid "Qweb field one2many"
-msgstr ""
+msgstr "Qweb one2many alanı"
 
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_R
@@ -43197,8 +43320,8 @@ msgid ""
 msgstr ""
 "Gönderilerinizi DHL aracılığıyla gönderin ve çevrimiçi olarak takip edin. "
 "DHL bağlayıcısının bu sürümü, https://developer.dhl.com/ adresinde bulunan "
-"DHL REST API ile uyumludur. Artık eski DHL SOAP API'leriyle "
-"(kendi kimlik bilgileri olan) uyumlu değildir."
+"DHL REST API ile uyumludur. Artık eski DHL SOAP API'leriyle (kendi kimlik "
+"bilgileri olan) uyumlu değildir."
 
 #. module: base
 #: model:ir.module.module,description:base.module_delivery_fedex_rest
@@ -43210,8 +43333,8 @@ msgid ""
 msgstr ""
 "Gönderilerinizi Fedex aracılığıyla gönderin ve çevrimiçi olarak takip edin. "
 "FedEx bağlayıcısının bu sürümü, https://developer.fedex.com/ adresinde "
-"bulunan FedEx REST API ile uyumludur. Artık eski FedEx SOAP API'leri "
-"(kendi kimlik bilgileri olan) ile uyumlu değildir."
+"bulunan FedEx REST API ile uyumludur. Artık eski FedEx SOAP API'leri (kendi "
+"kimlik bilgileri olan) ile uyumlu değildir."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_delivery_ups_rest
@@ -43757,9 +43880,9 @@ msgid ""
 "(field_names)s are set as company-dependent, but the model doesn't have a "
 "`company_id` or `company_ids` field!"
 msgstr ""
-"%(model_name)s modeli için şirket kontrolü atlanıyor. Alanları %"
-"(field_names)s şirket bağımlı olarak ayarlanmış, ancak modelin company_id "
-"veya company_ids alanı yok!"
+"%(model_name)s modeli için şirket kontrolü atlanıyor. Alanları %(field_names)"
+"s şirket bağımlı olarak ayarlanmış, ancak modelin company_id veya "
+"company_ids alanı yok!"
 
 #. module: base
 #. odoo-python
@@ -44688,7 +44811,7 @@ msgstr "Tedarik Zinciri"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_pl_edi
 msgid "Support for FA(3) electronic invoices in Poland via KSeF"
-msgstr ""
+msgstr "Polonya'da KSeF üzerinden FA(3) e-fatura desteği"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_website_event_track_live
@@ -44775,7 +44898,7 @@ msgstr "Swissdec Sertifikalı Bordro (ELM 5.0)"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_ch_hr_payroll_elm_transmission_5_3
 msgid "Swissdec Certified Payroll ELM 5.3"
-msgstr ""
+msgstr "Swissdec Sertifikalı Bordro ELM 5.3"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.language_install_view_form_lang_switch
@@ -44946,7 +45069,7 @@ msgstr "Tayvan - E-fatura"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_tw_edi_ecpay_website_sale
 msgid "Taiwan - E-invoicing Ecommerce"
-msgstr ""
+msgstr "Tayvan - E-Fatura e-Ticaret"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_company__font__tajawal
@@ -45679,8 +45802,8 @@ msgstr ""
 "Alan <strong>Hesaplama</strong> bir kayıt kümesindeki alanın değerini "
 "hesaplayan \n"
 "Python kodudur. Alanın değeri,\n"
-"                                                         sözlük benzeri "
-"bir \n"
+"                                                         sözlük benzeri bir "
+"\n"
 "atama ile her kayda \n"
 "atanmalıdır."
 
@@ -45713,11 +45836,11 @@ msgid ""
 "code>."
 msgstr ""
 "Alan <strong>Bağımlılıklar</strong> geçerli alanın bağlı olduğu \n"
-"alanları listeler.Bu, alan adlarının virgül ile ayrıldığı bir liste, "
-"<code>isim, beden</code>gibi. Ayrıca, diğer ilişkisel alanlardan "
-"erişilebilen alanlara da bakabilirsiniz, örneğin\n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"alanları listeler.Bu, alan adlarının virgül ile ayrıldığı bir liste, <code>"
+"isim, beden</code>gibi. Ayrıca, diğer ilişkisel alanlardan erişilebilen "
+"alanlara da bakabilirsiniz, örneğin\n"
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -45732,11 +45855,11 @@ msgid ""
 "                                    <code>partner_id.company_id.name</code>."
 msgstr ""
 "Alan <strong>Bağımlılıklar</strong> geçerli alanın bağlı olduğu \n"
-"alanları listeler.Bu, alan adlarının virgül ile ayrıldığı bir liste, "
-"<code>isim, beden</code>gibi. Ayrıca, diğer ilişkisel alanlardan "
-"erişilebilen alanlara da bakabilirsiniz, örneğin\n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"alanları listeler.Bu, alan adlarının virgül ile ayrıldığı bir liste, <code>"
+"isim, beden</code>gibi. Ayrıca, diğer ilişkisel alanlardan erişilebilen "
+"alanlara da bakabilirsiniz, örneğin\n"
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #. odoo-python
@@ -46298,8 +46421,8 @@ msgid ""
 "The values for the fields '%(fields)s' already exist (they are probably '%"
 "(other_fields)s' in the current model)."
 msgstr ""
-"Alanların değeri '%(fields)s' çoktan var (onlar muhtemelen '%"
-"(other_fields)s' güncel modellerde)."
+"Alanların değeri '%(fields)s' çoktan var (onlar muhtemelen '%(other_fields)"
+"s' güncel modellerde)."
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.BWP
@@ -46412,8 +46535,8 @@ msgid ""
 "to (soft) reset a broken view."
 msgstr ""
 "Bu alan, üzerine yazmadan önce geçerli \"arch_db\" yi kaydeder.\n"
-"                                                                        Kırık "
-"bir görünümü (yumuşak) sıfırlamak için kullanışlıdır."
+"                                                                        "
+"Kırık bir görünümü (yumuşak) sıfırlamak için kullanışlıdır."
 
 #. module: base
 #. odoo-python
@@ -47258,9 +47381,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "CRON çağrısı için ilerleme bildirmek ve kalan görevler varsa tekrar "
-"tetiklemek için şunu kullanın: "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
-"remaining=task_remaining_count)</code>"
+"tetiklemek için şunu kullanın: <code>env['ir.cron']._notify_progress"
+"(done=task_done_count, remaining=task_remaining_count)</code>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -47608,8 +47730,8 @@ msgstr ""
 "bir kayda takipçi ekle veya çıkar (Sohbet)\n"
 "- 'Kayıt Oluştur': yeni değerlerle yeni bir kayıt oluştur\n"
 "- 'Kod Çalıştır': çalıştırılacak bir Python kod bloğu\n"
-"- 'Webhook Bildirimi Gönder': harici bir sisteme POST isteği gönder "
-"(Webhook)\n"
+"- 'Webhook Bildirimi Gönder': harici bir sisteme POST isteği gönder (Webhook)"
+"\n"
 "- 'Mevcut Eylemleri Çalıştır': birden fazla sunucu eylemini tetikleyen bir "
 "eylem tanımla\n"
 
@@ -47737,7 +47859,7 @@ msgstr "URL Kodu"
 #. odoo-python
 #: code:addons/base/models/ir_attachment.py:0
 msgid "URL attachment (%s) shouldn't be migrated to local."
-msgstr ""
+msgstr "URL eki (%s) yerel sürüme taşınmamalıdır."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_actions_server__webhook_url
@@ -48090,8 +48212,8 @@ msgstr "%(use)s içinde bilinmeyen alan \"%(model)s.%(field)s\""
 msgid ""
 "Unknown field name \"%(field_name)s\" in related field \"%(related_field)s\""
 msgstr ""
-"İlgili alan \"%(related_field)s\" içinde bilinmeyen alan adı \"%"
-"(field_name)s\""
+"İlgili alan \"%(related_field)s\" içinde bilinmeyen alan adı \"%(field_name)"
+"s\""
 
 #. module: base
 #. odoo-python
@@ -48243,7 +48365,7 @@ msgstr "Uruguay - Muhasebe"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_uy_edi_stock
 msgid "Uruguay - E-Remitos"
-msgstr ""
+msgstr "Uruguay - E-İrsaliye"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_uy_edi
@@ -48618,8 +48740,7 @@ msgstr "Bu gruba eklenen kullanıcılar otomatikman aşağıdaki gruplara ekleni
 #. module: base
 #: model:ir.model.fields,help:base.field_res_groups__implied_ids
 msgid "Users of this group automatically inherit those groups"
-msgstr ""
-"Bu grubun kullanıcılar otomatik olarak bu grup özelliklerinini devralır"
+msgstr "Bu grubun kullanıcılar otomatik olarak bu grup özelliklerinini devralır"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__uses_default_logo
@@ -49252,7 +49373,7 @@ msgstr "Web Sitesi Ödeme"
 #. module: base
 #: model:ir.module.category,name:base.module_category_website_sale
 msgid "Website Sale"
-msgstr ""
+msgstr "Websitesi Satışı"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_test_website_sale_full
@@ -49751,8 +49872,7 @@ msgstr ""
 msgid ""
 "You are not allowed to delete '%(document_kind)s' (%(document_model)s) "
 "records."
-msgstr ""
-"'%(document_kind)s' (%(document_model)s) kayıtlarını silme izniniz yok."
+msgstr "'%(document_kind)s' (%(document_model)s) kayıtlarını silme izniniz yok."
 
 #. module: base
 #. odoo-python
@@ -50124,8 +50244,8 @@ msgid ""
 "(dependency)s\".\n"
 "But the latter module is not available in your system."
 msgstr ""
-"\"%(module)s\" modülünü yüklemeye çalışıyorsunuz; bu modül, \"%"
-"(dependency)s\" modülüne bağlı. \n"
+"\"%(module)s\" modülünü yüklemeye çalışıyorsunuz; bu modül, \"%(dependency)"
+"s\" modülüne bağlı. \n"
 "Ancak bu bağlı modül sisteminizde mevcut değil."
 
 #. module: base

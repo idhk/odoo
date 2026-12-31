@@ -72,6 +72,8 @@ export class Thread extends Record {
     uuid;
     /** @type {string} */
     model;
+    /** @type {boolean} */
+    active;
     allMessages = Record.many("Message", {
         inverse: "thread",
     });
@@ -385,6 +387,14 @@ export class Thread extends Record {
         );
         attachments.sort((a1, a2) => a2.id - a1.id);
         return attachments;
+    }
+
+    isArchived() {
+        return this.active === false;
+    }
+
+    showArchivedBadge() {
+        return this.isArchived();
     }
 
     get isUnread() {
@@ -886,7 +896,12 @@ export class Thread extends Record {
         try {
             this.isLoaded = false;
             this.scrollTop = undefined;
-            this.messages = await this.fetchMessages({ around: messageId });
+            const knownMessages = [...this.messages];
+            const fetched = await this.fetchMessages({ around: messageId });
+            const receivedMessages = this.messages.filter((message) =>
+                message.notIn(knownMessages)
+            );
+            this.messages = fetched;
             this.isLoaded = true;
             this.loadNewer = messageId !== undefined ? true : false;
             this.loadOlder = true;
@@ -903,6 +918,13 @@ export class Thread extends Record {
                 }
             }
             this._enrichMessagesWithTransient();
+            if (!this.loadNewer) {
+                const missingMessages = receivedMessages.filter((message) =>
+                    message.notIn(this.messages)
+                );
+                this.messages.push(...missingMessages);
+                this.messages.sort((m1, m2) => m1.id - m2.id);
+            }
         } catch {
             // handled in fetchMessages
         }

@@ -87,10 +87,24 @@ class AccountEdiXmlUBLDE(models.AbstractModel):
     def _ubl_add_buyer_reference_node(self, vals):
         # EXTENDS account.edi.xml.ubl_bis3
         super()._ubl_add_buyer_reference_node(vals)
-
         node = vals['document_node']['cbc:BuyerReference']
+
+        customer = vals['customer'].commercial_partner_id
+        if customer.peppol_eas == "0204":
+            node['_text'] = customer.peppol_endpoint
+
         if not node['_text']:
             node['_text'] = 'N/A'
+
+    def _ubl_add_payment_means_nodes(self, vals):
+        # EXTENDS account.edi.xml.ubl_bis3
+        """ Remove the PayeeFinancialAccount when the invoice is collected by SEPA Direct Debit (code 59).
+        [BR-DE-25-b] With a direct debit payment means code, BG-17 (credit transfer) and BG-18 (payment card) must not be provided.
+        """
+        super()._ubl_add_payment_means_nodes(vals)
+        if vals.get('sdd_mandate'):
+            for node in vals['document_node']['cac:PaymentMeans']:
+                node['cac:PayeeFinancialAccount'] = None
 
     def _ubl_add_party_endpoint_id_node(self, vals):
         # EXTENDS

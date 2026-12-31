@@ -1,25 +1,28 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* im_livechat
+# * im_livechat
 #
 # Translators:
 # Wil Odoo, 2024
 # Manon Rondou, 2025
 # Erwin van der Ploeg <erwin@odooexperts.nl>, 2025
-#
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Bren Driesen <brdri@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-06 18:37+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Erwin van der Ploeg <erwin@odooexperts.nl>, 2025\n"
-"Language-Team: Dutch (https://app.transifex.com/odoo/teams/41243/nl/)\n"
+"POT-Creation-Date: 2026-12-25 17:36+0000\n"
+"PO-Revision-Date: 2026-12-18 15:33+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
+"Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
+"im_livechat/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: im_livechat
 #. odoo-python
@@ -80,14 +83,16 @@ msgid ""
 "* 'Show with notification' is 'Show' in addition to a floating text just "
 "next to the button.\n"
 "* 'Open automatically' displays the button and automatically opens the "
-"conversation pane.\n"
+"conversation pane on larger screens. On small screens, this behaves like "
+"'Show'.\n"
 "* 'Hide' hides the chat button on the pages.\n"
 msgstr ""
-"* 'Weergeven' toont de chatknop op de pagina's.\n"
-"* 'Weergeven met melding' is 'Weergeven' en een zwevende tekst net naast de "
-"knop.\n"
+"* 'Weergeven' geeft de chatknop op de pagina's weer.\n"
+"* 'Weergeven met melding' is 'Weergeven' plus een zwevende tekst direct "
+"naast de knop.\n"
 "* 'Automatisch openen' geeft de knop weer en opent automatisch het "
-"gespreksvenster.\n"
+"gespreksvenster op grotere schermen. Op kleine schermen gedraagt dit zich "
+"als 'Weergeven'.\n"
 "* 'Verbergen' verbergt de chatknop op de pagina's.\n"
 
 #. module: im_livechat
@@ -216,7 +221,7 @@ msgstr "Actief"
 #. module: im_livechat
 #: model_terms:ir.ui.view,arch_db:im_livechat.im_livechat_channel_view_form
 msgid "Add the following code to the &lt;head&gt; section of your website:"
-msgstr "Voeg de volgende code toe aan de <head>-sectie van je website:"
+msgstr "Voeg de volgende code toe aan de sectie &lt;head&gt; van je website:"
 
 #. module: im_livechat
 #: model:res.groups,name:im_livechat.im_livechat_group_manager
@@ -472,7 +477,7 @@ msgstr "Kies het live chat-kanaal dat je op je website wilt weergeven."
 #. module: im_livechat
 #: model_terms:ir.ui.view,arch_db:im_livechat.chatbot_test_script_page
 msgid "Close"
-msgstr "Afsluiten"
+msgstr "Sluiten"
 
 #. module: im_livechat
 #. odoo-javascript
@@ -648,9 +653,9 @@ msgid ""
 "selected action must be 'Open automatically' otherwise this parameter will "
 "not be taken into account."
 msgstr ""
-"Vertraging (in seconden) om automatisch het gespreksvenster te openen. "
-"Opmerking: de geselecteerde actie moet 'Automatisch openen' zijn, anders zal "
-"deze parameter niet mee in rekening worden genomen."
+"Wachttijd (in seconden) tot het gespreksvenster automatisch wordt geopend. "
+"Opmerking: de geselecteerde actie moet 'Automatisch openen' zijn, anders "
+"wordt er geen rekening gehouden met deze parameter."
 
 #. module: im_livechat
 #. odoo-javascript
@@ -737,6 +742,11 @@ msgid "Enabled only if no operator"
 msgstr "Alleen ingeschakeld als er geen operator is"
 
 #. module: im_livechat
+#: model_terms:ir.ui.view,arch_db:im_livechat.im_livechat_report_channel_view_search
+msgid "Exclude Archived"
+msgstr ""
+
+#. module: im_livechat
 #. odoo-javascript
 #: code:addons/im_livechat/static/src/embed/common/feedback_panel/feedback_panel.xml:0
 msgid "Explain your note"
@@ -798,9 +808,9 @@ msgid ""
 "Given the order to find a matching rule. If 2 rules are matching for the "
 "given url/country, the one with the lowest sequence will be chosen."
 msgstr ""
-"Gezien de volgorde om een overeenstemmende regel te vinden. Indien 2 regels "
-"overeenkomen voor de opgegeven URL/land, wordt de regel met de laagste reeks "
-"gekozen."
+"Geef de volgorde waarin een overeenkomende regel gezocht moet worden. Als er "
+"twee regels overeenkomen voor de opgegeven url/het opgegeven land, wordt de "
+"regel met de laagste sequentie gekozen."
 
 #. module: im_livechat
 #: model_terms:ir.ui.view,arch_db:im_livechat.im_livechat_channel_view_form
@@ -884,7 +894,7 @@ msgstr "Hoe kan ik je helpen?"
 #. module: im_livechat
 #: model:chatbot.script.step,message:im_livechat.chatbot_script_welcome_step_pricing_noone_available
 msgid "Hu-ho, it looks like none of our operators are available 🙁"
-msgstr "Hu-ho, het lijkt erop dat geen van onze operatoren beschikbaar is 🙁"
+msgstr "O-oh, het lijkt erop dat geen van onze operatoren beschikbaar is 🙁"
 
 #. module: im_livechat
 #: model:chatbot.script.answer,name:im_livechat.chatbot_script_welcome_step_dispatch_answer_just_looking
@@ -1438,6 +1448,11 @@ msgid "Question"
 msgstr "Vraag"
 
 #. module: im_livechat
+#: model:ir.model,name:im_livechat.model_ir_qweb
+msgid "Qweb"
+msgstr "Qweb"
+
+#. module: im_livechat
 #. odoo-python
 #: code:addons/im_livechat/controllers/main.py:0
 #: model:ir.model,name:im_livechat.model_rating_rating
@@ -1822,7 +1837,7 @@ msgstr "Deze week"
 #. odoo-javascript
 #: code:addons/im_livechat/static/src/embed/common/chatbot/chatbot_service.js:0
 msgid "This conversation has ended."
-msgstr ""
+msgstr "Dit gesprek is beëindigd."
 
 #. module: im_livechat
 #: model:ir.model.fields,help:im_livechat.field_im_livechat_channel__default_message
@@ -2007,8 +2022,7 @@ msgstr "Widget"
 #: model:chatbot.script.step,message:im_livechat.chatbot_script_welcome_step_pricing_email
 msgid ""
 "Would you mind leaving your email address so that we can reach you back?"
-msgstr ""
-"Zou je je e-mailadres willen achterlaten zodat we je terug kunnen bereiken?"
+msgstr "Zou je je e-mailadres willen achterlaten zodat we je kunnen bereiken?"
 
 #. module: im_livechat
 #. odoo-javascript
@@ -2096,12 +2110,12 @@ msgstr "bijv. /contactus"
 #. module: im_livechat
 #: model_terms:ir.ui.view,arch_db:im_livechat.im_livechat_channel_view_form
 msgid "e.g. Hello, how may I help you?"
-msgstr "Bijv.. Hallo, hoe kan ik je helpen?"
+msgstr "bv. Hallo, hoe kan ik je helpen?"
 
 #. module: im_livechat
 #: model_terms:ir.ui.view,arch_db:im_livechat.im_livechat_channel_view_form
 msgid "e.g. YourWebsite.com"
-msgstr "Bijv.. Jouwwebsite.nl"
+msgstr "bv. Jouwwebsite.com"
 
 #. module: im_livechat
 #. odoo-javascript
@@ -2118,6 +2132,21 @@ msgstr "seconden"
 #: model_terms:ir.ui.view,arch_db:im_livechat.livechat_email_template
 msgid "{{author_name}}"
 msgstr "{{author_name}}"
+
+#~ msgid ""
+#~ "* 'Show' displays the chat button on the pages.\n"
+#~ "* 'Show with notification' is 'Show' in addition to a floating text just "
+#~ "next to the button.\n"
+#~ "* 'Open automatically' displays the button and automatically opens the "
+#~ "conversation pane.\n"
+#~ "* 'Hide' hides the chat button on the pages.\n"
+#~ msgstr ""
+#~ "* 'Weergeven' toont de chatknop op de pagina's.\n"
+#~ "* 'Weergeven met melding' is 'Weergeven' en een zwevende tekst net naast "
+#~ "de knop.\n"
+#~ "* 'Automatisch openen' geeft de knop weer en opent automatisch het "
+#~ "gespreksvenster.\n"
+#~ "* 'Verbergen' verbergt de chatknop op de pagina's.\n"
 
 #~ msgid "Conversation ended..."
 #~ msgstr "Gesprek beëindigd..."

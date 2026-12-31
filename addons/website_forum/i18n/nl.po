@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:38+0000\n"
-"PO-Revision-Date: 2026-01-28 12:52+0000\n"
+"PO-Revision-Date: 2026-12-18 15:34+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
 "website_forum/nl/>\n"
@@ -21,19 +21,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_forum
 #. odoo-javascript
 #: code:addons/website_forum/static/src/js/website_forum.js:0
 msgid " Flag"
-msgstr "Rapporteer"
+msgstr " Rapporteer"
 
 #. module: website_forum
 #. odoo-javascript
 #: code:addons/website_forum/static/src/js/website_forum.js:0
 msgid " Flagged"
-msgstr "Gerapporteerd"
+msgstr " Gerapporteerd"
 
 #. module: website_forum
 #: model:ir.model.fields,field_description:website_forum.field_forum_forum__total_answers
@@ -310,9 +310,9 @@ msgid ""
 "information."
 msgstr ""
 "<b>Antwoorden moeten niet gewoon verwijzen naar andere vragen</b>. Voeg in "
-"plaats daarvan een vraag reactie indicatie toe \"Mogelijk duplicaat van..."
-"\". Hoewel het wel ok is om links naar andere vragen of antwoorden bij te "
-"voegen die extra relevante informatie toevoegen."
+"plaats daarvan een vraag reactie indicatie toe \"Mogelijk duplicaat "
+"van...\". Hoewel het wel ok is om links naar andere vragen of antwoorden bij "
+"te voegen die extra relevante informatie toevoegen."
 
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
@@ -351,9 +351,9 @@ msgid ""
 "You can search questions by their title or tags. It’s also OK to answer your "
 "own question."
 msgstr ""
-"<b>Controleer of er al een gelijkaardige vraag bestaat - voordat je ze stelt."
-"</b> Je kunt vragen zoeken op hun titel of labels. Het is tevens OK om je "
-"eigen vraag te beantwoorden."
+"<b>Controleer of er al een gelijkaardige vraag bestaat - voordat je ze "
+"stelt.</b> Je kunt vragen zoeken op hun titel of labels. Het is tevens OK om "
+"je eigen vraag te beantwoorden."
 
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
@@ -696,8 +696,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.default_faq
 msgid ""
 "<span class=\"flex-grow-1\">What kind of questions can I ask here?</span>"
-msgstr ""
-"<span class=\"flex-grow-1\">Wat voor vragen kan ik hier stellen?</span>"
+msgstr "<span class=\"flex-grow-1\">Wat voor vragen kan ik hier stellen?</span>"
 
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
@@ -814,8 +813,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_forum.user_sidebar_header
 msgid "<span>You need to be registered to interact with the community.</span>"
 msgstr ""
-"<span>Je moet geregistreerd zijn om te kunnen communiceren met de community."
-"</span>"
+"<span>Je moet geregistreerd zijn om te kunnen communiceren met de "
+"community.</span>"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.forum_post_template_new_answer
@@ -1301,13 +1300,13 @@ msgstr "Klik hier om dit antwoord te aanvaarden."
 #. odoo-javascript
 #: code:addons/website_forum/static/src/js/tours/website_forum.js:0
 msgid "Click to post your answer."
-msgstr "Klik om je antwoord te plaatsen."
+msgstr "Klik om je antwoord te posten."
 
 #. module: website_forum
 #. odoo-javascript
 #: code:addons/website_forum/static/src/js/tours/website_forum.js:0
 msgid "Click to post your question."
-msgstr "Klik om je antwoord te plaatsen."
+msgstr "Klik om je vraag te posten."
 
 #. module: website_forum
 #. odoo-javascript
@@ -2085,7 +2084,7 @@ msgstr "Geweldige vraag"
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.snippet_options
 msgid "Grid"
-msgstr "Matrix"
+msgstr "Raster"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.forum_post_view_search
@@ -2385,7 +2384,7 @@ msgstr "Laatste activiteit op"
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.snippet_options
 msgid "Layout"
-msgstr "Layout"
+msgstr "Lay-out"
 
 #. module: website_forum
 #: model_terms:gamification.badge,description:website_forum.badge_25
@@ -3146,7 +3145,7 @@ msgstr "Tweede relevante parameter"
 #. odoo-python
 #: code:addons/website_forum/models/res_users.py:0
 msgid "See our Forum"
-msgstr "Zie ons Forum"
+msgstr "Bekijk ons Forum"
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.forum_post_template_new_answer
@@ -3422,8 +3421,7 @@ msgstr "Er zijn geen labels die overeenkomen met de geselecteerde filter"
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.forum_index_tags
 msgid "There are no tags matching the selected search."
-msgstr ""
-"Er zijn geen labels die overeenkomen met de geselecteerde zoekopdracht."
+msgstr "Er zijn geen labels die overeenkomen met de geselecteerde zoekopdracht."
 
 #. module: website_forum
 #: model_terms:forum.forum,faq:website_forum.forum_help
@@ -3563,7 +3561,7 @@ msgid ""
 "asking subjective questions where …"
 msgstr ""
 "Om te voorkomen dat je vraag wordt gerapporteerd en mogelijk verwijderd, "
-"vermijd subjectieve vragen waar ..."
+"vermijd subjectieve vragen waar …"
 
 #. module: website_forum
 #: model:forum.post.reason,name:website_forum.reason_9
@@ -3848,11 +3846,11 @@ msgid ""
 "rough measure of the community trust to him/her. Various moderation tasks "
 "are gradually assigned to the users based on those points."
 msgstr ""
-"Wanneer een vraag of antwoord omhoog wordt gestemd zal de gebruiker die deze "
-"heeft aangemaakt wat punten krijgen, genaamd  \"Karma punten\". Deze punten "
-"dienen als een ruwe betrouwheid graadmeter binnen de community. "
-"Verschillende moderator taken zijn gradueel toegewezen aan de gebruiker "
-"gebaseerd op deze punten."
+"Wanneer een vraag of antwoord omhoog wordt gestemd, krijgt de gebruiker die "
+"deze heeft gemaakt wat punten, zogenaamde \"Karmapunten\". Deze punten geven "
+"een globale indicatie van betrouwbaarheid binnen de community. Op basis van "
+"die punten worden geleidelijk verschillende moderatietaken aan gebruikers "
+"toegekend."
 
 #. module: website_forum
 #: model_terms:ir.ui.view,arch_db:website_forum.new_question

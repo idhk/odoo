@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-20 18:37+0000\n"
-"PO-Revision-Date: 2026-03-04 15:43+0000\n"
+"POT-Creation-Date: 2026-10-24 17:37+0000\n"
+"PO-Revision-Date: 2026-12-18 15:34+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
 "website_sale/nl/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
@@ -77,29 +77,14 @@ msgid "'. Showing results for '"
 msgstr "'. Resultaten weergeven voor '"
 
 #. module: website_sale
-#: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_image_width__100_pc
-msgid "100 %"
-msgstr "100 %"
-
-#. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
 msgid "100 percent"
 msgstr "100 procent"
 
 #. module: website_sale
-#: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_image_width__50_pc
-msgid "50 %"
-msgstr "50 %"
-
-#. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
 msgid "50 percent"
 msgstr "50 procent"
-
-#. module: website_sale
-#: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_image_width__66_pc
-msgid "66 %"
-msgstr "66 %"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
@@ -735,7 +720,7 @@ msgstr "Achtergelaten winkelmandjes"
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__cart_abandoned_delay
 #: model:ir.model.fields,field_description:website_sale.field_website__cart_abandoned_delay
 msgid "Abandoned Delay"
-msgstr "Vertraging voor achterlaten"
+msgstr "Wachttijd tot Achtergelaten"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__send_abandoned_cart_email
@@ -1139,18 +1124,18 @@ msgstr "Beide"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
 msgid "Bottom"
-msgstr "Onder"
+msgstr "Onderaan"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/models/website_snippet_filter.py:0
 msgid "Box"
-msgstr "Doos"
+msgstr "Kader"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_boxes
 msgid "Boxes"
-msgstr "Dozen"
+msgstr "Kaders"
 
 #. module: website_sale
 #: model:product.attribute,name:website_sale.product_attribute_brand
@@ -1672,7 +1657,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_sale/models/website.py:0
 msgid "Continue shopping"
-msgstr "Verder winkelen"
+msgstr "Doorgaan met winkelen"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_furnitures_couches
@@ -1821,7 +1806,7 @@ msgstr "Klanten"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_products_preview_data
 msgid "Customizable Desk"
-msgstr "Verstelbaar bureau"
+msgstr "Personaliseerbaar bureau"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
@@ -1980,7 +1965,7 @@ msgstr "Bureaus"
 #: model:ir.model.fields,help:website_sale.field_product_product__website_sequence
 #: model:ir.model.fields,help:website_sale.field_product_template__website_sequence
 msgid "Determine the display order in the Website E-commerce"
-msgstr "Bepaald de weergave volgorde  in de E-commerce website"
+msgstr "Bepaalt de weergavevolgorde op de E-commerce van de website"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_digest_digest
@@ -2422,7 +2407,7 @@ msgstr "Ga naar winkelmandje"
 #: model_terms:ir.ui.view,arch_db:website_sale.products
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
 msgid "Grid"
-msgstr "Matrix"
+msgstr "Raster"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__shop_gap
@@ -2671,8 +2656,8 @@ msgid ""
 "It seems that a delivery method is not compatible with your address. Please "
 "refresh the page and try again."
 msgstr ""
-"Het lijkt erop dat een verzendwijze niet klopt met je adres. Vernieuw de "
-"pagina en probeer het opnieuw."
+"Het lijkt erop dat een leveringsmethoden niet klopt met je adres. Vernieuw "
+"de pagina en probeer het opnieuw."
 
 #. module: website_sale
 #. odoo-python
@@ -2682,7 +2667,7 @@ msgid ""
 "change the delivery method anymore."
 msgstr ""
 "Het lijkt erop dat er al een transactie voor je order is, je kunt de "
-"bezorgmethode niet meer wijzigen."
+"leveringsmethode niet meer wijzigen."
 
 #. module: website_sale
 #. odoo-javascript
@@ -2779,7 +2764,7 @@ msgstr "Wasbakken"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
 msgid "Layout"
-msgstr "Layout"
+msgstr "Lay-out"
 
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__product_ribbon__position__left
@@ -3034,7 +3019,7 @@ msgstr "Nieuw!"
 #. odoo-python
 #: code:addons/website_sale/models/website.py:0
 msgid "Newest Arrivals"
-msgstr "Nieuw binnen"
+msgstr "Nieuw"
 
 #. module: website_sale
 #: model:website.snippet.filter,name:website_sale.dynamic_filter_newest_products
@@ -3163,7 +3148,7 @@ msgstr "Aantal fouten"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__shop_ppr
 msgid "Number of grid columns on the shop"
-msgstr "Aantal matrix kolommen op de webshop"
+msgstr "Aantal rasterkolommen op de webshop"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_template__message_needaction_counter
@@ -3178,7 +3163,7 @@ msgstr "Aantal berichten met leveringsfout"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__shop_ppg
 msgid "Number of products in the grid on the shop"
-msgstr "Aantal producten in de matrix van de shop"
+msgstr "Aantal producten in het raster van de shop"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
@@ -3482,7 +3467,7 @@ msgstr "Prijslijsten zijn beschikbaar voor deze e-commerce/website"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.total
 msgid "Price will be updated after choosing a delivery method"
-msgstr "De prijs wordt bijgewerkt nadat je een bezorgmethode hebt gekozen."
+msgstr "De prijs wordt bijgewerkt nadat je een leveringsmethode hebt gekozen."
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_product_pricelist
@@ -3640,7 +3625,7 @@ msgstr "Productreferentieprijs"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_ribbon_view_tree
 msgid "Product Ribbon"
-msgstr "Productenlint"
+msgstr "Productlint"
 
 #. module: website_sale
 #: model:ir.actions.act_window,name:website_sale.product_ribbon_action
@@ -3805,7 +3790,7 @@ msgstr "Naar boven duwen"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
 msgid "Quantity"
-msgstr "Hoeveelheid"
+msgstr "Aantal"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
@@ -4012,7 +3997,7 @@ msgstr "SMS fout bij versturen"
 #. module: website_sale
 #: model:product.ribbon,name:website_sale.sale_ribbon
 msgid "Sale"
-msgstr "Verkoop"
+msgstr "Uitverkoop"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.sale_report_view_graph_website
@@ -4129,7 +4114,7 @@ msgstr "Selecteer een website"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_pricelist__selectable
 msgid "Selectable"
-msgstr "Kiesbaar"
+msgstr "Selecteerbaar"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.sale_order_view_form_cart_recovery
@@ -4279,7 +4264,7 @@ msgstr "Inloggen"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.confirmation
 msgid "Sign Up"
-msgstr "Aanmelden"
+msgstr "Registreren"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.address
@@ -4328,6 +4313,16 @@ msgstr "Banken"
 #: model:product.ribbon,name:website_sale.sold_out_ribbon
 msgid "Sold out"
 msgstr "Uitverkocht"
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid ""
+"Some products in your cart are not available for purchase in your country. "
+"Please remove them or contact us."
+msgstr ""
+"Sommige producten in je winkelmandje zijn niet beschikbaar in je land. "
+"Verwijder ze of neem contact met ons op."
 
 #. module: website_sale
 #. odoo-python
@@ -4463,6 +4458,14 @@ msgid "Taxes"
 msgstr "Btw"
 
 #. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid ""
+"Taxes have been updated based on your address. Your payment method has not "
+"been charged."
+msgstr ""
+
+#. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options
 msgid "Text"
 msgstr "Tekst"
@@ -4519,7 +4522,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_sale/models/sale_order.py:0
 msgid "The delivery method is not compatible with your delivery address."
-msgstr "De leveringsmethode is niet compatibel met je leveringsadres."
+msgstr "De leveringsmethode is niet compatibel met je afleveradres."
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_delivery_carrier__website_url
@@ -4564,6 +4567,16 @@ msgid ""
 msgstr ""
 "De mode hier geselecteerd geld als factuurbeleid voor ieder nieuw aangemaakt "
 "product, maar niet voor bestaande producten."
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/combo_configurator.py:0
+msgid ""
+"The number of selected combo items must match the number of available combo "
+"choices."
+msgstr ""
+"Het aantal geselecteerde combinatieproducten moet overeenkomen met het "
+"aantal beschikbare combinatiekeuzes."
 
 #. module: website_sale
 #. odoo-python
@@ -4670,10 +4683,24 @@ msgid "This product is no longer available."
 msgstr "Dit product is niet meer beschikbaar."
 
 #. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "This product is not available for purchase in your country."
+msgstr "Dit product is niet beschikbaar voor aankoop in je land."
+
+#. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/website_sale_reorder.js:0
 msgid "This product is not available for purchase."
 msgstr "Dit product is niet beschikbaar voor inkoop."
+
+#. module: website_sale
+#. odoo-python
+#: code:addons/website_sale/controllers/main.py:0
+msgid "This product is part of a combo and can't be updated individually."
+msgstr ""
+"Dit product maakt deel uit van een combo en kan niet afzonderlijk worden "
+"bijgewerkt."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products_item
@@ -4828,7 +4855,7 @@ msgstr "Btw"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Values set here are website-specific."
-msgstr ""
+msgstr "De hier ingestelde waarden zijn websitespecifiek."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_add_to_cart_options
@@ -5127,6 +5154,11 @@ msgid "With three feet"
 msgstr "Met drie voeten"
 
 #. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_share_buttons
+msgid "X"
+msgstr "X"
+
+#. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
 msgid "Yes"
@@ -5184,6 +5216,9 @@ msgid ""
 "                                This message is displayed because you did "
 "not provide both a filter and a template to use."
 msgstr ""
+"Je dynamische snippet wordt hier weergegeven...\n"
+"                                Dit bericht wordt weergegeven omdat je niet "
+"zowel een filter als een sjabloon hebt opgegeven om te gebruiken."
 
 #. module: website_sale
 #. odoo-javascript
@@ -5282,7 +5317,7 @@ msgstr "E-commerce categorieën"
 #: model:ir.model.fields,field_description:website_sale.field_product_product__description_ecommerce
 #: model:ir.model.fields,field_description:website_sale.field_product_template__description_ecommerce
 msgid "eCommerce Description"
-msgstr "E-commerce omschrijving "
+msgstr "E-commerce omschrijving"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_attribute_view_form
@@ -5307,7 +5342,7 @@ msgstr "E-commerce verkopen"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.header_cart_link
 msgid "eCommerce cart"
-msgstr "eCommerce winkelmandje"
+msgstr "E-commerce winkelmandje"
 
 #. module: website_sale
 #: model:ir.actions.server,name:website_sale.ir_cron_send_availability_email_ir_actions_server
@@ -5354,6 +5389,23 @@ msgstr "algemene voorwaarden"
 #: model_terms:ir.ui.view,arch_db:website_sale.confirmation
 msgid "to follow your order."
 msgstr "om je order te volgen."
+
+#. module: website_sale
+#. odoo-javascript
+#: code:addons/website_sale/static/src/xml/website_sale_reorder_modal.xml:0
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_combo_item_line
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
+msgid "x"
+msgstr "x"
+
+#~ msgid "100 %"
+#~ msgstr "100 %"
+
+#~ msgid "50 %"
+#~ msgstr "50 %"
+
+#~ msgid "66 %"
+#~ msgstr "66 %"
 
 #~ msgid ""
 #~ "<span class=\"fa fa-lg fa-globe\" title=\"Values set here are website-"

@@ -907,6 +907,9 @@ class expression(object):
                 while records:
                     child_ids.update(records._ids)
                     records = records.search([(parent_name, 'in', records.ids)], order='id') - records.browse(child_ids)
+                if prefix:
+                    # a subquery inside an OR prevents PostgreSQL from combining indexes
+                    return [(left, 'in', [id_ for id_ in child_ids if id_])]
                 domain = [('id', 'in', list(child_ids))]
             if prefix:
                 return [(left, 'in', left_model_sudo._search(domain))]
@@ -1190,6 +1193,17 @@ class expression(object):
                     if len(path) > 1:
                         right = comodel._search([(path[1], operator, right)])
                         operator = 'in'
+                    if (
+                        operator in ('any', 'not any')
+                        and comodel is not None  # we have a comodel
+                        and isinstance(right, (list, tuple))  # the value is a domain
+                        and not field.related  # related fields handle any properly
+                    ):
+                        if field.type in ('many2many', 'one2many'):
+                            right = comodel.with_context(**field.context)._search(right)
+                        else:
+                            right = comodel.with_context(active_test=False)._search(right)
+                        operator = 'in' if operator == 'any' else 'not in'
                     domain = field.determine_domain(model, operator, right)
 
                 for elem in domain_combine_anies(domain, model):

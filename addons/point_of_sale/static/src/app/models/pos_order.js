@@ -1008,11 +1008,10 @@ export class PosOrder extends Base {
         );
 
         if (newPartner) {
-            newPartnerFiscalPosition = newPartner.property_account_position_id
-                ? this.models["account.fiscal.position"].find(
-                      (position) => position.id === newPartner.property_account_position_id?.id
-                  )
-                : defaultFiscalPosition;
+            const partnerFiscalPosition = this.config.fiscal_position_ids.find(
+                (position) => position.id === newPartner.property_account_position_id?.id
+            );
+            newPartnerFiscalPosition = partnerFiscalPosition || defaultFiscalPosition;
             newPartnerPricelist =
                 this.config.available_pricelist_ids.find(
                     (pricelist) => pricelist.id === newPartner.property_product_pricelist?.id
@@ -1095,7 +1094,7 @@ export class PosOrder extends Base {
                 name: pl.payment_method_id.name,
                 amount: formatCurrency(pl.get_amount(), this.currency),
             })),
-            change: this.get_change() && formatCurrency(this.get_change(), this.currency),
+            change: this.get_change() && formatCurrency(-this.get_change(), this.currency),
             generalNote: this.general_note || "",
             qrPaymentData: toRaw(this.get_selected_paymentline()?.qrPaymentData),
         };

@@ -772,6 +772,19 @@ class TestUi(odoo.tests.HttpCase):
     def test_website_font_family(self):
         self.start_tour("/", "website_font_family", login="admin")
 
+    def test_website_delete_uploaded_font(self):
+        font_css = self.env['ir.attachment'].create({
+            'name': "demo,font",
+            'mimetype': 'text/css',
+            'res_model': 'ir.attachment',
+            'public': True,
+        })
+        self.env['web_editor.assets'].with_context(website_id=self.ref('website.default_website')).make_scss_customization(
+            '/website/static/src/scss/options/user_values.scss',
+            {'uploaded-local-fonts': f"('demo,font': {font_css.id})"},
+        )
+        self.start_tour("/", "website_delete_uploaded_font", login="admin")
+
     def test_website_seo_notification(self):
         self.start_tour(self.env['website'].get_client_action_url("/"), "website_seo_notification", login="admin")
 
@@ -786,6 +799,19 @@ class TestUi(odoo.tests.HttpCase):
 
     def test_header_color_and_undo_redo_issue(self):
         self.start_tour("/", "undo_redo_header_oriented_issue", login="admin")
+
+    def test_header_text_element_reset(self):
+        self.start_tour("/", "header_text_element_reset", login="admin")
+        views = self.env['ir.ui.view'].with_context(active_test=False).search([
+            ('key', '=', 'website.header_text_element'),
+        ])
+        specific_view = views.filtered('website_id')
+        self.assertTrue(specific_view, "Hiding the element should create a website-specific view")
+        self.assertFalse(specific_view.active, "The header text element should be hidden")
+        self.assertFalse(
+            any('EDITED' in arch for arch in views.mapped('arch_db')),
+            "The pending changes should not be saved on the reset view",
+        )
 
     def test_website_edit_megamenu_visibility(self):
         self.start_tour("/", 'edit_megamenu_visibility', login='admin')
@@ -806,3 +832,6 @@ class TestUi(odoo.tests.HttpCase):
             snippet_key='s_button',
             template_key='website.snippets')
         self.start_tour('/', 'adapt_custom_button_on_drop', login='admin')
+
+    def test_cta_mockups_shape_color_option(self):
+        self.start_tour('/', 'cta_mockups_shape_color_option', login='admin')

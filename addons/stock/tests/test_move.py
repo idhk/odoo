@@ -6923,16 +6923,17 @@ class StockMove(TransactionCase):
         """
         self.env['stock.quant']._update_available_quantity(self.product, self.stock_location, 5)
         # Create two moves using the all available quantity and reserve them
-        move_1, move_2 = self.env['stock.move'].create([{
-            'name': 'New move',
-            'product_id': self.product.id,
-            'product_uom_qty': qty,
-            'product_uom': self.product.uom_id.id,
-            'location_id': self.stock_location.id,
-            'location_dest_id': self.customer_location.id,
-        } for qty in [2, 3]])
-        (move_1 | move_2)._action_confirm()
-        (move_1 | move_2)._action_assign()
+        with freeze_time(fields.Datetime.now()):
+            move_1, move_2 = self.env['stock.move'].create([{
+                'name': 'New move',
+                'product_id': self.product.id,
+                'product_uom_qty': qty,
+                'product_uom': self.product.uom_id.id,
+                'location_id': self.stock_location.id,
+                'location_dest_id': self.customer_location.id,
+            } for qty in [2, 3]])
+            (move_1 | move_2)._action_confirm()
+            (move_1 | move_2)._action_assign()
 
         self.assertEqual(move_1.date, move_2.date)
         self.assertEqual(move_1.state, 'assigned')
@@ -7008,14 +7009,15 @@ class StockMove(TransactionCase):
     def test_autocomplete_sml_location_based_on_sm_lot_ids(self):
         """
         When the user sets the lots on the SM, we will create the related SML. But in
-        case of serial number, we can also guess the source location
+        case of serial number, we can also guess the source location, also when the lots
+        are set on several SM at once.
         """
         subloc = self.stock_location.child_ids[0]
 
         lots = self.env['stock.lot'].create([{
             'name': name,
             'product_id': self.product_serial.id,
-        } for name in ['sn01', 'sn02', 'sn03']])
+        } for name in ['sn01', 'sn02', 'sn03', 'sn04', 'sn05']])
 
         pack = self.env['stock.quant.package'].create({
             'name': 'Pack A',
@@ -7025,22 +7027,32 @@ class StockMove(TransactionCase):
         self.env['stock.quant']._update_available_quantity(self.product_serial, subloc, 1, lot_id=lots[1], package_id=pack)
         # Third SN is at a wrong location -> we will fallback on SM loc
         self.env['stock.quant']._update_available_quantity(self.product_serial, self.pack_location, 1, lot_id=lots[2])
-        sm = self.env['stock.move'].create({
+        self.env['stock.quant']._update_available_quantity(self.product_serial, subloc, 1, lot_id=lots[3])
+        stock_moves = self.env['stock.move'].create([{
             'name': self.product_serial.name,
-            'location_id': self.stock_location.id,
+            'location_id': location.id,
             'location_dest_id': self.customer_location.id,
             'product_id': self.product_serial.id,
             'product_uom': self.uom_unit.id,
-            'product_uom_qty': 3.0,
-        })
-        sm._action_confirm()
+            'product_uom_qty': qty,
+        } for location, qty in [(self.stock_location, 3.0), (self.stock_location, 2.0), (self.pack_location, 2.0)]])
+        stock_moves._action_confirm()
 
-        sm.lot_ids = [(6, 0, lots.ids)]
+        stock_moves[0].lot_ids = [Command.set(lots[:3].ids)]
+        stock_moves[1:].lot_ids = [Command.set(lots[3:].ids)]
 
-        self.assertRecordValues(sm.move_line_ids, [
+        self.assertRecordValues(stock_moves[0].move_line_ids, [
             {'location_id': self.stock_location.id, 'lot_id': lots[0].id, 'package_id': False},
             {'location_id': subloc.id, 'lot_id': lots[1].id, 'package_id': pack.id},
             {'location_id': self.stock_location.id, 'lot_id': lots[2].id, 'package_id': False},
+        ])
+        self.assertRecordValues(stock_moves[1].move_line_ids, [
+            {'location_id': subloc.id, 'lot_id': lots[3].id, 'package_id': False},
+            {'location_id': self.stock_location.id, 'lot_id': lots[4].id, 'package_id': False},
+        ])
+        self.assertRecordValues(stock_moves[2].move_line_ids, [
+            {'location_id': self.pack_location.id, 'lot_id': lots[3].id, 'package_id': False},
+            {'location_id': self.pack_location.id, 'lot_id': lots[4].id, 'package_id': False},
         ])
 
     def test_change_dest_loc_after_sm_creation(self):
@@ -7105,6 +7117,64 @@ class StockMove(TransactionCase):
             {'quantity': 0.03, 'quantity_product_uom': 0},
         ])
 
+    def test_tracked_move_quantity_lot_ids_combined_write(self):
+        """ Writing both `quantity` and `lot_ids` on a tracked move in the
+        same call must keep `move.quantity` in sync with the resulting
+        `move.move_line_ids`. Otherwise the picking can be validated to
+        'done' with a positive `quantity` but no move line and no serial
+        number recorded (phantom delivery, broken traceability).
+        - Writing `quantity` and `lot_ids` on several moves at once must keep the
+          `quantity` of every move in sync with its own move lines.
+        """
+        picking_type_out = self.env.ref('stock.picking_type_out')
+        picking_type_out.use_existing_lots = True
+        picking_type_out.use_create_lots = False
+        product_serial_2 = self.env['product.product'].create({
+            'name': 'Product Serial 2',
+            'is_storable': True,
+            'tracking': 'serial',
+        })
+        lots = self.env['stock.lot'].create([
+            {'name': 'SN-PHANTOM-%d' % i, 'product_id': product.id}
+            for product, count in ((self.product_serial, 6), (product_serial_2, 2))
+            for i in range(1, count + 1)
+        ])
+        for lot in lots:
+            self.env['stock.quant']._update_available_quantity(
+                lot.product_id, self.stock_location, 1.0, lot_id=lot,
+            )
+        picking = self.env['stock.picking'].create({
+            'picking_type_id': picking_type_out.id,
+            'location_id': self.stock_location.id,
+            'location_dest_id': self.customer_location.id,
+            'move_ids': [Command.create({
+                'name': product.name,
+                'product_id': product.id,
+                'product_uom_qty': qty,
+                'product_uom': product.uom_id.id,
+                'location_id': self.stock_location.id,
+                'location_dest_id': self.customer_location.id,
+            }) for product, qty in ((self.product_serial, 6.0), (product_serial_2, 2.0))],
+        })
+        picking.action_confirm()
+        picking.action_assign()
+        moves = picking.move_ids
+        self.assertRecordValues(moves, [
+            {'state': 'assigned', 'quantity': 6.0},
+            {'state': 'assigned', 'quantity': 2.0},
+        ])
+        self.assertEqual(len(moves[0].move_line_ids), 6)
+        self.assertEqual(len(moves[1].move_line_ids), 2)
+        # The exact write the form sends when the user typed "1" in the
+        # Quantity column AND cleared every lot in the Serial Numbers
+        # widget on the same form save
+        moves.write({
+            'quantity': 1.0,
+            'lot_ids': [Command.set([])],
+        })
+        self.assertFalse(moves.move_line_ids)
+        self.assertRecordValues(moves, [{'quantity': 0.0}, {'quantity': 0.0}])
+
     def test_move_is_picked_when_quantity_set_after_empty_pick(self):
         """
         Verify that a stock move remains marked as picked when the quantity
@@ -7145,7 +7215,10 @@ class StockMove(TransactionCase):
                 'location_dest_id': self.supplier_location.id,
             })]
         })
+        self.assertEqual(picking.move_ids.forecast_availability, -10)
         self.env['stock.quant']._update_available_quantity(self.product, self.stock_location, 10)
+        self.env.invalidate_all()
+        self.assertEqual(picking.move_ids.forecast_availability, 10)
         picking.action_confirm()
         self.assertEqual(picking.move_ids.state, 'assigned')
         picking.move_ids.quantity = 4
@@ -7204,3 +7277,99 @@ class StockMove(TransactionCase):
         tracked_move = picking.move_ids.filtered(lambda m: m.product_id == self.product_serial)
         self.assertEqual(tracked_move.lot_ids, sn_2)
         self.assertEqual(tracked_move.quantity, 1.00)
+
+    def test_modifying_lots_id_in_outgoing_picking(self):
+        """ Ensure that after setting the quantity of the move to zero, manually add serial
+        number will not add unexpected serial number to the lots_id field and cause a mismatch
+        of quantity and the number of the serial number. This test also ensures that if we change
+        the quantity back to another number, the lot_ids will be autopopulated as usual with no issue.
+        """
+        lot_1 = self.env['stock.lot'].create({
+            'name': 'SN-001',
+            'product_id': self.product_serial.id,
+        })
+        lot_2 = self.env['stock.lot'].create({
+            'name': 'SN-002',
+            'product_id': self.product_serial.id,
+        })
+        lot_3 = self.env['stock.lot'].create({
+            'name': 'SN-003',
+            'product_id': self.product_serial.id,
+        })
+        self.env['stock.quant']._update_available_quantity(self.product_serial, self.stock_location, 1.0, lot_id=lot_1)
+        self.env['stock.quant']._update_available_quantity(self.product_serial, self.stock_location, 1.0, lot_id=lot_2)
+        self.env['stock.quant']._update_available_quantity(self.product_serial, self.stock_location, 1.0, lot_id=lot_3)
+
+        form = Form(self.env['stock.picking'].with_context(restricted_picking_type_code="outgoing"))
+        with form.move_ids_without_package.new() as move:
+            move.product_id = self.product_serial
+            move.product_uom_qty = 3.0
+            move.quantity = 0
+        picking = form.save()
+        self.assertEqual(len(picking.move_ids_without_package[0].lot_ids), 0)
+
+        form = Form(picking)
+        with form.move_ids_without_package.edit(0) as move:
+            move.quantity = 2
+            move.lot_ids = lot_2 | lot_3
+        picking = form.save()
+        self.assertNotIn(lot_1, picking.move_ids_without_package[0].lot_ids)
+        self.assertEqual(len(picking.move_ids_without_package[0].lot_ids), 2)
+        self.assertIn(lot_2, picking.move_ids_without_package[0].lot_ids)
+        self.assertIn(lot_3, picking.move_ids_without_package[0].lot_ids)
+
+        form = Form(picking)
+        with form.move_ids_without_package.edit(0) as move:
+            move.quantity = 3
+        picking = form.save()
+        self.assertEqual(len(picking.move_ids_without_package[0].lot_ids), 3)
+        self.assertIn(lot_1, picking.move_ids_without_package[0].lot_ids)
+        self.assertIn(lot_2, picking.move_ids_without_package[0].lot_ids)
+        self.assertIn(lot_3, picking.move_ids_without_package[0].lot_ids)
+
+    def test_picking_deadline_excludes_cancelled_move(self):
+        """ Picking deadline must recompute on move cancellation and must not include cancelled moves. """
+        today = fields.Datetime.now()
+        picking = self.env['stock.picking'].create({
+            'picking_type_id': self.env.ref('stock.picking_type_in').id,
+            'location_id': self.supplier_location.id,
+            'location_dest_id': self.stock_location.id,
+            'move_ids': [
+                Command.create({
+                    'name': 'move1',
+                    'product_id': self.product_consu.id,
+                    'product_uom_qty': 1,
+                    'date_deadline': today,
+                }),
+                Command.create({
+                    'name': 'move2',
+                    'product_id': self.product_consu.id,
+                    'product_uom_qty': 1,
+                    'date_deadline': today + relativedelta(days=2),
+                }),
+            ],
+        })
+        move1, move2 = picking.move_ids
+        self.assertEqual(picking.date_deadline, move1.date_deadline, 'Picking deadline should be the earliest move deadline')
+        move1._action_cancel()
+        self.assertEqual(picking.date_deadline, move2.date_deadline, 'Picking deadline should update to the remaining move after cancellation')
+
+    def test_show_quant_create_lots_only(self):
+        """
+        On a create-lots-only delivery, `show_quant` is False for a
+        lot-tracked product and True for a non-tracked one.
+        """
+        picking_type_out = self.env.ref('stock.picking_type_out')
+        picking_type_out.use_create_lots = True
+        picking_type_out.use_existing_lots = False
+        untracked_move, tracked_move = self.env['stock.move'].create([{
+            'name': 'test_show_quant',
+            'location_id': self.stock_location.id,
+            'location_dest_id': self.customer_location.id,
+            'product_id': product.id,
+            'product_uom': self.uom_unit.id,
+            'product_uom_qty': 1.0,
+            'picking_type_id': picking_type_out.id,
+        } for product in (self.product, self.product_lot)])
+        self.assertTrue(untracked_move.show_quant)
+        self.assertFalse(tracked_move.show_quant)

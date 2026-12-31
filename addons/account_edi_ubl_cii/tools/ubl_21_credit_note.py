@@ -2,6 +2,7 @@
 # It can be passed as the `template` argument to `dict_to_xml` to enforce the order of nodes.
 
 import odoo.addons.account_edi_ubl_cii.tools.ubl_21_common as cac
+import odoo.addons.account_edi_ubl_cii.tools.ubl_21_extensions as ext
 
 CreditNoteLine = {
     'cbc:ID': {},
@@ -25,7 +26,7 @@ CreditNoteLine = {
 
 CreditNote = {
     '_tag': 'CreditNote',
-    'ext:UBLExtensions': {},
+    'ext:UBLExtensions': ext.UBLExtensions,
     'cbc:UBLVersionID': {},
     'cbc:CustomizationID': {},
     'cbc:ProfileID': {},
@@ -54,7 +55,9 @@ CreditNote = {
     'cac:Signature': cac.Signature,
     'cac:AccountingSupplierParty': cac.SupplierParty,
     'cac:AccountingCustomerParty': cac.CustomerParty,
+    'cac:BuyerCustomerParty': cac.CustomerParty,
     'cac:SellerSupplierParty': cac.SupplierParty,
+    'cac:TaxRepresentativeParty': cac.Party,
     'cac:PrepaidPayment': cac.PrepaidPayment,
     'cac:Delivery': cac.Delivery,
     'cac:PaymentMeans': cac.PaymentMeans,

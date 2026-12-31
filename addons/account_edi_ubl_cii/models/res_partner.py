@@ -4,7 +4,7 @@ from stdnum.fr import siret
 
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
-from odoo.addons.account_edi_ubl_cii.models.account_edi_common import EAS_MAPPING
+from odoo.addons.account_edi_ubl_cii.models.account_edi_common import EAS_MAPPING, DEPRECATED_PEPPOL_EAS
 from odoo.addons.account.models.company import PEPPOL_DEFAULT_COUNTRIES
 
 
@@ -65,7 +65,7 @@ class ResPartner(models.Model):
             ('0009', "France SIRET"),
             ('9957', "France VAT"),
             ('0225', "France FRCTC Electronic Address"),
-            ('0240', "France Register of legal persons"),
+            ('0246', "German Electronic Business Address"),
             ('0204', "Germany Leitweg-ID"),
             ('9930', "Germany VAT"),
             ('9933', "Greece VAT"),
@@ -82,6 +82,7 @@ class ResPartner(models.Model):
             ('0200', "Lithuania JAK"),
             ('9937', "Lithuania VAT"),
             ('9938', "Luxembourg VAT"),
+            ('0240', "Luxembourg Register of legal persons"),
             ('9942', "Macedonia VAT"),
             ('0230', "Malaysia"),
             ('9943', "Malta VAT"),
@@ -90,13 +91,16 @@ class ResPartner(models.Model):
             ('0106', "Netherlands KvK"),
             ('0190', "Netherlands OIN"),
             ('9944', "Netherlands VAT"),
+            ('0244', "Nigeria Tax Identification"),
             ('0192', "Norway Org.nr."),
+            ('0248', "Oman VAT Identification Number (VATIN)"),
             ('9945', "Poland VAT"),
             ('9946', "Portugal VAT"),
             ('9947', "Romania VAT"),
             ('9948', "Serbia VAT"),
             ('0195', "Singapore UEN"),
             ('9949', "Slovenia VAT"),
+            ('0245', "Slovakia DIČ (Tax identification number)"),
             ('9950', "Slovakia VAT"),
             ('9920', "Spain VAT"),
             ('0007', "Sweden Org.nr."),
@@ -222,6 +226,10 @@ class ResPartner(models.Model):
 
     def _get_peppol_endpoint_value(self, country_code, field):
         self.ensure_one()
+        # Field `peppol_endpoint` can be used as placeholer for custom logic (by extending this function)
+        if field == 'peppol_endpoint':
+            return None
+
         value = field in self._fields and self[field]
 
         if (
@@ -233,6 +241,10 @@ class ResPartner(models.Model):
             value = self.vat
             if value.isalnum():
                 value = value.removeprefix(country_code)
+
+        # The UAE Peppol participant identifier is the TIN: the first 10 digits of the 15-digit TRN.
+        if country_code == 'AE' and field == 'vat' and value:
+            value = value[:10]
 
         return value
 
@@ -259,10 +271,15 @@ class ResPartner(models.Model):
             country_code = partner._deduce_country_code()
             if country_code in EAS_MAPPING:
                 eas_to_field = EAS_MAPPING[country_code]
-                if partner.peppol_eas not in eas_to_field.keys():
-                    new_eas = next(iter(EAS_MAPPING[country_code].keys()))
+                if partner.peppol_eas not in eas_to_field:
+                    candidates = {
+                        eas: field
+                        for eas, field in eas_to_field.items()
+                        if eas not in DEPRECATED_PEPPOL_EAS
+                    } or eas_to_field
+                    new_eas = next(iter(candidates))
                     # Iterate on the possible EAS until a valid one is found
-                    for eas, field in eas_to_field.items():
+                    for eas, field in candidates.items():
                         if field and field in partner._fields:
                             value = partner._get_peppol_endpoint_value(country_code, field)
                             if value and not partner._build_error_peppol_endpoint(eas, value):
@@ -271,14 +288,18 @@ class ResPartner(models.Model):
                     partner.peppol_eas = new_eas
 
     @api.depends_context('company')
-    @api.depends('company_id')
+    @api.depends('company_id', 'peppol_eas')
     def _compute_available_peppol_eas(self):
         # TO OVERRIDE
-        self.available_peppol_eas = list(dict(self._fields['peppol_eas'].selection))
+        for partner in self:
+            partner.available_peppol_eas = [
+                eas for eas in dict(partner._fields['peppol_eas'].selection)
+                if eas not in DEPRECATED_PEPPOL_EAS or eas == partner.peppol_eas
+            ]
 
     def _build_error_peppol_endpoint(self, eas, endpoint):
         """ This function contains all the rules regarding the peppol_endpoint."""
-        if eas == '0208' and not re.match(r"^\d{10}$", endpoint):
+        if eas == '0208' and not re.match(r"^[01]\d{9}$", endpoint):
             return _("The Peppol endpoint is not valid. The expected format is: 0239843188")
         if eas == '0009' and not siret.is_valid(endpoint):
             return _("The Peppol endpoint is not valid. The expected format is: 73282932000074")
@@ -286,6 +307,11 @@ class ResPartner(models.Model):
             return _("The Peppol endpoint is not valid. "
                      "It should contain exactly 10 digits (Company Registry number)."
                      "The expected format is: 1234567890")
+        if eas == '0235' and not re.match(r"^\d{10}$", endpoint):
+            return self.env._("The Peppol endpoint is not valid. "
+                              "Please enter a valid 10-digit Tax Identification Number (TIN). "
+                              "If your business is VAT-registered, this is the first 10 digits of your 15-digit TRN. "
+                              "Expected format: 1001234567.")
 
     @api.model
     def _get_edi_builder(self, invoice_edi_format):
@@ -302,3 +328,16 @@ class ResPartner(models.Model):
             return self.env['account.edi.xml.ubl_bis3']
         if invoice_edi_format == 'ubl_sg':
             return self.env['account.edi.xml.ubl_sg']
+
+    @api.model
+    def _import_retrieve_customer_from_eas_endpoint(self, customer_values):
+        peppol_eas = customer_values.get('peppol_eas')
+        peppol_endpoint = customer_values.get('peppol_endpoint')
+        if not peppol_eas or not peppol_endpoint:
+            return
+
+        return {
+            'criteria': [{
+                'domain': [('peppol_eas', '=', peppol_eas), ('peppol_endpoint', '=', peppol_endpoint)],
+            }],
+        }

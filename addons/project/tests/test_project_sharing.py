@@ -128,6 +128,41 @@ class TestProjectSharing(TestProjectSharingCommon):
             'access_mode': 'edit',
         })
 
+    def test_project_user_can_open_share_wizard_on_task_of_restricted_project(self):
+        """ A project user without the access rights group can share a task of a project
+            that is not open to the portal: the wizard opens with the access warning.
+        """
+        restricted_project = self.env['project.project'].create({
+            'name': 'Restricted project',
+            'privacy_visibility': 'followers',
+        })
+        restricted_task = self.env['project.task'].create({
+            'name': 'Restricted task',
+            'project_id': restricted_project.id,
+            'user_ids': self.user_projectuser,
+        })
+        # The share wizard is created only by the Contact Creation group. This user is created
+        # with explicit groups, so it does not inherit that group from the default user.
+        # The project is readable only to its followers.
+        self.user_projectuser.write({'groups_id': [Command.link(self.env.ref('base.group_partner_manager').id)]})
+        restricted_project.message_subscribe(partner_ids=self.user_projectuser.partner_id.ids)
+        self.assertTrue(
+            restricted_task.with_user(self.user_projectuser).access_warning,
+            'A task of a project that is not open to the portal should carry an access warning.',
+        )
+        self.assertFalse(
+            self.task_portal.with_user(self.user_projectuser).access_warning,
+            'A task of a project open to the portal should carry no access warning.',
+        )
+        share_wizard = self.env['portal.share'].with_user(self.user_projectuser).create({
+            'res_model': 'project.task',
+            'res_id': restricted_task.id,
+        })
+        self.assertTrue(
+            share_wizard.access_warning,
+            'The share wizard should show the access warning of the task.',
+        )
+
     def test_project_share_wizard_add_collaborator_with_limited_access(self):
         ProjectShare = self.env['project.share.wizard'].with_context(active_model="project.project", active_id=self.project_portal.id)
         self.project_portal.write({
@@ -336,6 +371,11 @@ class TestProjectSharing(TestProjectSharingCommon):
         with self.assertRaisesRegex(AccessError, "top-secret records"):
             Task.with_context(default_child_ids=[Command.update(self.task_no_collabo.id, {'name': 'Foo'})]).create({'name': 'foo'})
         with self.assertRaisesRegex(AccessError, "top-secret records"):
+            self.task_no_collabo.parent_id = self.task_no_collabo.create({'name': 'parent collabo'})
+            task = Task.with_context(default_child_ids=[Command.unlink(self.task_no_collabo.id)]).create({'name': 'foo'})
+            task.env.invalidate_all()
+            self.assertTrue(self.task_no_collabo.parent_id, "Task should still be there, no delete is sent")
+        with self.assertRaisesRegex(AccessError, "top-secret records"):
             Task.with_context(default_child_ids=[Command.delete(self.task_no_collabo.id)]).create({'name': 'foo'})
         with self.assertRaisesRegex(AccessError, "top-secret records"):
             Task.with_context(default_child_ids=[Command.unlink(self.task_no_collabo.id)]).create({'name': 'foo'})
@@ -356,9 +396,13 @@ class TestProjectSharing(TestProjectSharingCommon):
         with self.assertRaisesRegex(AccessError, "not allowed to create 'Project Tags'"):
             Task.with_context(default_tag_ids=[Command.create({'name': 'Bar'})]).create({'name': 'foo'})
         with self.assertRaisesRegex(AccessError, "not allowed to modify 'Project Tags'"):
-            Task.with_context(default_tag_ids=[Command.update(self.task_tag.id, {'name': 'Bar'})]).create({'name': 'foo'})
+            task = Task.with_context(default_tag_ids=[Command.update(self.task_tag.id, {'name': 'Bar'})]).create({'name': 'foo'})
+            task.env.invalidate_all()
+            self.assertNotEqual(self.task_tag.name, 'Bar')
         with self.assertRaisesRegex(AccessError, "not allowed to delete 'Project Tags'"):
             Task.with_context(default_tag_ids=[Command.delete(self.task_tag.id)]).create({'name': 'foo'})
+            task.env.invalidate_all()
+            self.assertTrue(self.task_tag.exists())
 
         task = Task.create({'name': 'foo', 'tag_ids': [Command.link(self.task_tag.id)]})
         self.assertEqual(task.tag_ids, self.task_tag)

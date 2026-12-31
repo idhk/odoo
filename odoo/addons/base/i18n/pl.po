@@ -9,12 +9,13 @@
 # Marta Wacławek, 2025
 # "Marta (wacm)" <wacm@odoo.com>, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Harkot <kharkot@trilab.pl>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-16 16:38+0000\n"
-"PO-Revision-Date: 2026-03-03 15:54+0000\n"
+"PO-Revision-Date: 2026-11-12 13:38+0000\n"
 "Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
 "Language-Team: Polish <https://translate.odoo.com/projects/odoo-18/base/pl/>"
 "\n"
@@ -25,7 +26,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_at_reports
@@ -189,7 +190,8 @@ msgstr ""
 "szyfrowanego połączenia SSL/TLS.\n"
 "Wykorzystaj to do tworzenia przepływów pracy opartych na e-mailu dla wielu "
 "dokumentów Odoo obsługujących pocztę elektroniczną, takich jak:\n"
-"----------------------------------------------------------------------------------------------------------\n"
+"----------------------------------------------------------------------------------------------------------"
+"\n"
 "* CRM Leady/Okazje\n"
 "* Reklamacje CRM\n"
 "* Kwestie projektowe\n"
@@ -1322,7 +1324,8 @@ msgstr ""
 "\n"
 "Ten moduł jest oparty na nieobsługiwanym module francuskim. Należy wziąć pod "
 "uwagę, że nie będziemy wspierać tego modułu.\n"
-"--------------------------------------------------------------------------------------------------------\n"
+"--------------------------------------------------------------------------------------------------------"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_hk_hr_payroll_account
@@ -3465,8 +3468,8 @@ msgstr ""
 "ONSS (.pem). W systemie UNIX,\n"
 "  możesz użyć następujących komend:\n"
 "\n"
-"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys "
-"-clcerts\n"
+"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys -"
+"clcerts\n"
 "\n"
 "  - CRT -> CER: openssl x509 -inform pem -in my_cert.crt -outform der -out "
 "my_cert.cer\n"
@@ -3912,8 +3915,8 @@ msgstr ""
 "ONSS (.pem). W systemie UNIX\n"
 "  możesz użyć następujących komend:\n"
 "\n"
-"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys "
-"-clcerts\n"
+"  - PFX -> CRT: openssl pkcs12 -in my_cert.pfx -out my_cert.crt -nokeys -"
+"clcerts\n"
 "\n"
 "  - CRT -> CER: openssl x509 -inform pem -in my_cert.crt -outform der -out "
 "my_cert.cer\n"
@@ -4455,8 +4458,8 @@ msgstr ""
 "* Pozycje fiskalne,\n"
 "* Listę łotewskich banków.\n"
 "\n"
-"autorem jest Allegro IT (więcej informacji na stronie https://"
-"www.allegro.lv)\n"
+"autorem jest Allegro IT (więcej informacji na stronie https://www.allegro.lv)"
+"\n"
 "współautorem jest Chick.Farm (więcej informacji na stronie https://"
 "www.myacc.cloud)\n"
 
@@ -4720,7 +4723,7 @@ msgid ""
 "Create Credit Notes from Helpdesk tickets\n"
 msgstr ""
 "\n"
-"Tworzenie not kredytowych ze zgłoszeń Helpdesk\n"
+"Tworzenie faktur korygujących ze zgłoszeń Helpdesk\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_slides
@@ -5516,8 +5519,8 @@ msgstr ""
 "Dodaje dokumenty elektroniczne za pomocą XML, RIDE, z podpisem "
 "elektronicznym i bezpośrednim połączeniem z organem podatkowym SRI,\n"
 "\n"
-"Obsługiwane dokumenty to faktury, noty kredytowe, noty debetowe, likwidacje "
-"zakupów, potrącenia i zwroty kosztów zakupów.\n"
+"Obsługiwane dokumenty to faktury, faktury korygujące, noty debetowe, "
+"likwidacje zakupów, potrącenia i zwroty kosztów zakupów.\n"
 "\n"
 "Zawiera automatyzacje do łatwego przewidywania podatku u źródła, który "
 "zostanie zastosowany do każdej faktury zakupu\n"
@@ -5787,7 +5790,7 @@ msgstr ""
 "\n"
 "Jest to moduł bazowy do importowania i eksportowania faktur w różnych "
 "formatach EDI oraz do\n"
-"przesyłania wspomnianych dokumentów różnym stronpm zaangażowanym w wymianę "
+"przesyłania wspomnianych dokumentów różnym stronom zaangażowanym w wymianę "
 "(inne firmy,\n"
 "rządy itp.)\n"
 
@@ -6128,6 +6131,10 @@ msgid ""
 "Extension for Poland - Accounting to add support for taxable supply date\n"
 "========================================================================\n"
 msgstr ""
+"\n"
+"Rozszerzenie dla księgowości w Polsce o obsługę daty dostawy podlegającej "
+"opodatkowaniu\n"
+"========================================================================\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_generator_sale
@@ -6702,8 +6709,8 @@ msgstr ""
 "Ten moduł dodaje funkcje księgowe dla lokalizacji ekwadorskiej, które\n"
 "stanowią minimalne wymagania do prowadzenia działalności gospodarczej w "
 "Ekwadorze zgodnie\n"
-"z lokalnymi organami regulacyjnymi, takimi jak ekwadorski organ podatkowy "
-"-SRI- i\n"
+"z lokalnymi organami regulacyjnymi, takimi jak ekwadorski organ podatkowy -"
+"SRI- i\n"
 "Nadzór nad spółkami -Super Intendencia de Compañías-.\n"
 "\n"
 "Wykonaj kolejne kroki konfiguracji:\n"
@@ -7320,10 +7327,10 @@ msgstr ""
 "\n"
 "W wielu krajach nota debetowa jest wykorzystywana do zwiększenia kwoty "
 "istniejącej faktury \n"
-"lub w niektórych przypadkach do anulowania noty kredytowej. \n"
+"lub w niektórych przypadkach do anulowania faktury korygującej. \n"
 "Przypomina to zwykłą fakturę, ale wymaga śledzenia powiązania z oryginalną "
 "fakturą. \n"
-"Używany kreator jest podobny do tego dla noty kredytowej.\n"
+"Używany kreator jest podobny do tego dla faktury korygującej.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_cn
@@ -7685,7 +7692,7 @@ msgid ""
 "\n"
 msgstr ""
 "\n"
-"Prawa dostępu do fakturowania\n"
+"Uprawnienia dostępu do fakturowania\n"
 "========================\n"
 "Daje to administratorowi dostęp do ważnych funkcji fakturowania, takich jak "
 "uzgodnienie bankowe i monitorowanie płatności.\n"
@@ -8921,7 +8928,8 @@ msgstr ""
 "\n"
 "Po zdefiniowaniu można automatycznie drukować przypomnienia każdego dnia, "
 "klikając menu:\n"
-"------------------------------------------------------------------------------------------------------\n"
+"------------------------------------------------------------------------------------------------------"
+"\n"
 "Monitorowanie płatności / Wysyłanie wiadomości e-mail i listów\n"
 "\n"
 "Wygeneruje plik PDF / wyśle e-maile / ustawi aktywności zgodnie z różnymi "
@@ -10533,8 +10541,8 @@ msgstr ""
 "* Definiuje raporty podatkowe mod 111, 115 i 303\n"
 "\n"
 "5.3: Aktualizacja podatków od IV kwartału 2024 r. zgodnie z BOE-A-2024-12944 "
-"(dekret królewski 4/2024) https://www.boe.es/buscar/act.php?id=BOE-"
-"A-2024-12944\n"
+"(dekret królewski 4/2024) https://www.boe.es/buscar/act.php?id=BOE-A-2024-"
+"12944\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_sale_renting
@@ -10568,19 +10576,19 @@ msgid ""
 "Note: Only the admin user is allowed to make those customizations.\n"
 msgstr ""
 "\n"
-"Studio dostosowywania Odoo\n"
+"Studio - dostosuj Odoo\n"
 "=======================\n"
 "\n"
 "Ten dodatek pozwala użytkownikowi w prosty i graficzny sposób dostosować "
 "większość\n"
 "elementów interfejsu użytkownika. Ma dwie główne cechy:\n"
 "\n"
-"* utwórz nową aplikację (dodaj moduł, element menu najwyższego poziomu i "
-"domyślną akcję)\n"
-"* dostosuj istniejącą aplikację (edytuj menu, akcje, widoki, "
+"* tworzenie nowych aplikacji (dodaj moduł, element menu najwyższego poziomu "
+"i domyślną akcję)\n"
+"* dostosowywanie istniejących aplikacji (edytuj menu, akcje, widoki, "
 "tłumaczenia, ...)\n"
 "\n"
-"Uwaga: tylko administrator może dokonywać tych dostosowań.\n"
+"Uwaga: tylko administrator może dokonywać tych zmian.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_studio
@@ -10763,7 +10771,8 @@ msgstr ""
 "\n"
 "Uwzględnianie harmonogramu pracy (zwolnienia lekarskie, niepełny wymiar "
 "czasu pracy, ...) pracowników podczas planowania spotkań.\n"
-"--------------------------------------------------------------------------------------------------------------\n"
+"--------------------------------------------------------------------------------------------------------------"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_tz_account
@@ -11098,7 +11107,8 @@ msgstr ""
 "3 ° bis, która określa pewne kryteria dotyczące niezmienności, "
 "bezpieczeństwa, przechowywania i archiwizacji danych dotyczących sprzedaży "
 "osobom prywatnym (B2C).\n"
-"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n"
+"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+"\n"
 "\n"
 "Zainstaluj go, jeśli korzystasz z aplikacji Point of Sale do sprzedaży "
 "osobom prywatnym.\n"
@@ -11165,6 +11175,9 @@ msgid ""
 "This bridge module allows the user to input Ecpay information in ecommerce "
 "for sending their invoices to the Ecpay system\n"
 msgstr ""
+"\n"
+"Ten moduł pomostowy pozwala użytkownikowi na wprowadzenie informacji Ecpay w "
+"eCommerce w celu wysyłania swoich faktur do systemu Ecpay\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_mrp_subcontracting_dropshipping
@@ -12484,7 +12497,7 @@ msgid ""
 "==================================================================\n"
 msgstr ""
 "\n"
-"Ten moduł dodaje opcję przenoszenia partii w zarządzaniu magazynem\n"
+"Ten moduł dodaje opcję pobrania zbiorczego w zarządzaniu magazynem\n"
 "==================================================================\n"
 
 #. module: base
@@ -12517,8 +12530,8 @@ msgstr ""
 "popis_struktury_detail.faces?zkratka=DPHSHV\n"
 "\n"
 "3. Raport podatkowy (eksport XML). Więcej informacji znajdziesz na https://"
-"adisspr.mfcr.cz/dpr/adis/idpr_pub/epo2_info/popis_struktury_detail.faces?"
-"zkratka=DPHDP3\n"
+"adisspr.mfcr.cz/dpr/adis/idpr_pub/epo2_info/"
+"popis_struktury_detail.faces?zkratka=DPHDP3\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_approvals_purchase
@@ -12660,8 +12673,8 @@ msgid ""
 "This module allows to configure commissions for resellers.\n"
 msgstr ""
 "\n"
-"Ten moduł pozwala na skonfigurowanie prowizji dla partnerów "
-"(odsprzedawców).\n"
+"Ten moduł pozwala na skonfigurowanie prowizji dla partnerów (odsprzedawców)"
+".\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_purchase_product_matrix
@@ -12793,9 +12806,8 @@ msgstr ""
 "\n"
 "Ten moduł umożliwia drukowanie płatności na wstępnie wydrukowanym papierze "
 "czekowym.\n"
-"Możesz skonfigurować dane wyjściowe "
-"(układ, odcinki, informacje dodatkowe itp.) w ustawieniach firmy i "
-"zarządzać\n"
+"Możesz skonfigurować dane wyjściowe (układ, odcinki, informacje dodatkowe "
+"itp.) w ustawieniach firmy i zarządzać\n"
 "numeracją czeków (jeśli używasz wydrukowanych czeków bez numerów) w "
 "ustawieniach dziennika.\n"
 "\n"
@@ -13137,6 +13149,8 @@ msgid ""
 "This module also provides the possibility to generate the JPK_KR_PD in xml, "
 "for Poland.\n"
 msgstr ""
+"\n"
+"Ten moduł zapewnia także możliwość generowania JPK_KR_PD w xml dla Polski.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_hr_hourly_cost
@@ -13258,8 +13272,8 @@ msgid ""
 "can be verified to make sure the code has not been tampered with.\n"
 msgstr ""
 "\n"
-"Moduł ten certyfikuje punkt sprzedaży zgodnie z wymogami LNE "
-"(Laboratoire national de métrologie et d'essais),\n"
+"Moduł ten certyfikuje punkt sprzedaży zgodnie z wymogami LNE (Laboratoire "
+"national de métrologie et d'essais),\n"
 "co jest wymagane przez prawo w niektórych krajach UE. Wymusza on określone "
 "ustawienia i zapewnia sumę kontrolną, którą\n"
 "można zweryfikować, aby upewnić się, że kod nie został zmieniony.\n"
@@ -13476,6 +13490,18 @@ msgid ""
 "    3.Configuration of withholding reasons and exemption reasons\n"
 "    4.Addition of Tax Offices.\n"
 msgstr ""
+"\n"
+"Moduł ten rozszerza podstawową integrację z Nilvera, dodając dodatkowe "
+"scenariusze i typy faktur wymagane do zgodności z tureckimi przepisami "
+"dotyczącymi e-fakturowania.\n"
+"\n"
+"Funkcje obejmują:\n"
+"    1. Obsługa scenariuszy faktur: podstawowy, eksportowy i sektor "
+"publiczny\n"
+"    2. Obsługa typów faktur: sprzedaż, potrącenie, zwolnienie z podatku i "
+"zarejestrowane do eksportu\n"
+"    3. Konfiguracja przyczyn potrącenia i zwolnienia z podatku\n"
+"    4. Dodanie urzędów skarbowych.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_ch_hr_payroll_elm_transmission_5_3
@@ -14045,7 +14071,7 @@ msgstr ""
 "\n"
 "Ten moduł integruje Odoo, dzięki czemu można wystawiać dokumenty "
 "elektroniczne (CFE) do DGI. Przykład: e-bilet, e-faktura i powiązane noty "
-"debetowe i kredytowe.\n"
+"debetowe i faktury korygujące.\n"
 "\n"
 "Ponieważ walidacja faktury jest asynchroniczna, po wystawieniu CFE Odoo "
 "uruchomi zaplanowaną akcję, która połączy się z DGI w celu sprawdzenia/"
@@ -14067,8 +14093,8 @@ msgstr ""
 "DGI Main House or Branch Code, all your Address related  fields.\n"
 "4. Przejdź do Faktur i zatwierdź je. Następnie użyj Wyślij i Drukuj, aby "
 "wysłać do rządu i wygenerować CFE. Zobaczysz nowe pole „Status CFE”, które "
-"pokaże Ci status dokumentu elektronicznego: początkowo będzie on w "
-"„Oczekiwaniu na odpowiedź DGI”, a po pewnym czasie zostanie automatycznie "
+"pokaże Ci status dokumentu elektronicznego: początkowo będzie on w „"
+"Oczekiwaniu na odpowiedź DGI”, a po pewnym czasie zostanie automatycznie "
 "zaktualizowany do Zatwierdzony/Odrzucony. Otrzymasz również prawne pliki PDF "
 "i XML związane z CFE jako załączniki do dokumentu.\n"
 "\n"
@@ -14442,8 +14468,8 @@ msgstr ""
 "Ten moduł wysyła informacje o podatkach (głównie VAT) z rachunków \n"
 "rachunków sprzedawców i faktur klientów do SII. Nazywa się \n"
 "Procedimiento G417 - IVA. Llevanza de libros registro. Jest ona \n"
-"wymagana dla każdej firmy z obrotem +6M€, a inne mogą już z niej "
-"korzystać. \n"
+"wymagana dla każdej firmy z obrotem +6M€, a inne mogą już z niej korzystać. "
+"\n"
 "już z niego korzystać. Faktury są automatycznie \n"
 "wysyłane automatycznie po zatwierdzeniu. \n"
 "\n"
@@ -14501,8 +14527,8 @@ msgstr ""
 "\n"
 "* factur-x doc (z FNFE)\n"
 "* dokument peppol-bis-invoice-3 (repozytorium github: https://github.com/"
-"OpenPEPPOL/peppol-bis-invoice-3/tree/master/rules/examples zawiera "
-"przykłady)\n"
+"OpenPEPPOL/peppol-bis-invoice-3/tree/master/rules/examples zawiera przykłady)"
+"\n"
 "* odoo, pliki te przechodzą wszystkie testy walidacyjne (przy użyciu ecosio "
 "lub walidatora FNFE).\n"
 "\n"
@@ -15249,6 +15275,8 @@ msgid ""
 "\n"
 "e-invoicing for Croatia\n"
 msgstr ""
+"\n"
+"eFakturowanie dla Chorwacji\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_rs_edi
@@ -15494,7 +15522,7 @@ msgstr "%s(Dedykowany serwer poczty wychodzącej):"
 #: code:addons/base/models/res_partner.py:0
 #: code:addons/base/models/res_users.py:0
 msgid "%s (copy)"
-msgstr "%s (kopiuj)"
+msgstr "%s (kopia)"
 
 #. module: base
 #. odoo-python
@@ -15544,8 +15572,8 @@ msgid ""
 "'%(value)s' does not seem to be a valid Tag value for '%(label_property)s' "
 "(subfield of '%%(field)s' field)."
 msgstr ""
-"'%(value)s' nie wydaje się być właściwą wartością Tagu dla '%"
-"(label_property)s' (pole podrzędne dla pola '%%(field)s')."
+"'%(value)s' nie wydaje się być właściwą wartością Tagu dla '%(label_property)"
+"s' (pole podrzędne dla pola '%%(field)s')."
 
 #. module: base
 #. odoo-python
@@ -15554,8 +15582,8 @@ msgid ""
 "'%(value)s' does not seem to be an float for field '%(label_property)s' "
 "property (subfield of '%%(field)s' field)."
 msgstr ""
-"'%(value)s' nie wydaje się być zmienną dla wartości pola '%"
-"(label_property)s' (pole podrzędne dla pola '%%(field)s')."
+"'%(value)s' nie wydaje się być zmienną dla wartości pola '%(label_property)"
+"s' (pole podrzędne dla pola '%%(field)s')."
 
 #. module: base
 #. odoo-python
@@ -15811,6 +15839,8 @@ msgid ""
 "5th and 6th Set Financial Reports. Inventory and Balance 3.1-3.7, 3.11-3.18, "
 "3.20,3.24 and 3.25"
 msgstr ""
+"5. i 6. zestaw raportów finansowych. Magazyn i saldo 3.1-3.7, 3.11-3.18, "
+"3.20, 3.24 i 3.25"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_lang_form
@@ -15946,8 +15976,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: przydatne biblioteki Pythona"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: przydatne biblioteki Pythona"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_company_kanban
@@ -15970,8 +16000,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_users_kanban
 msgid "<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
-msgstr ""
-"<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
+msgstr "<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_users_kanban
@@ -16044,8 +16073,8 @@ msgid ""
 "<span class=\"o_form_label\">We suggest to reload the menu tab to see the "
 "new menus (Ctrl+T then Ctrl+R).\"</span>"
 msgstr ""
-"<span class=\"o_form_label\">Sugerujemy przeładowanie menu (Ctrl+T i "
-"Ctrl+R), aby zobaczyć zmiany.</span>"
+"<span class=\"o_form_label\">Sugerujemy przeładowanie menu (Ctrl+T i Ctrl+R)"
+", aby zobaczyć zmiany.</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_lang_form
@@ -16089,8 +16118,8 @@ msgstr ""
 "<span colspan=\"2\">Obecny rok z wiekiem: %(year)s</span>\n"
 "                                <span colspan=\"2\">Obecny rok bez wieku: %"
 "(y)s</span>\n"
-"                                <span colspan=\"2\">Miesiąc: %(month)s</"
-"span>\n"
+"                                <span colspan=\"2\">Miesiąc: %(month)s</span>"
+"\n"
 "                                <span colspan=\"2\">Dzień: %(day)s</span>"
 
 #. module: base
@@ -16118,8 +16147,8 @@ msgid ""
 "                                <span colspan=\"2\">Second: %(sec)s</span>"
 msgstr ""
 "<span colspan=\"2\">Godzina 00-&gt;24: %(h24)s</span>\n"
-"                                <span colspan=\"2\">Godzina 00-&gt;12: %"
-"(h12)s</span>\n"
+"                                <span colspan=\"2\">Godzina 00-&gt;12: %(h12)"
+"s</span>\n"
 "                                <span colspan=\"2\">Minuta: %(min)s</span>\n"
 "                                <span colspan=\"2\">Sekunda: %(sec)s</span>"
 
@@ -16156,8 +16185,8 @@ msgid ""
 "                        <span invisible=\"reset_mode != 'other_view'\">You "
 "need two views to compare.</span>"
 msgstr ""
-"<span invisible=\"reset_mode != 'soft'\">Ten widok nie ma poprzedniej wersji."
-"</span>\n"
+"<span invisible=\"reset_mode != 'soft'\">Ten widok nie ma poprzedniej "
+"wersji.</span>\n"
 "                        <span invisible=\"reset_mode != 'hard'\">Ten widok "
 "nie pochodzi z pliku.</span>\n"
 "                        <span invisible=\"reset_mode != 'other_view'\">Do "
@@ -17094,7 +17123,7 @@ msgstr "Konto Wyciąg z faktury Zakup"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_no_followup
 msgid "Account No Followup"
-msgstr ""
+msgstr "Brak działań następczych na koncie"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner_bank__acc_number
@@ -17446,7 +17475,7 @@ msgstr "Dodaj"
 #. module: base
 #: model:ir.module.module,summary:base.module_account_no_followup
 msgid "Add \"no followup\" field to journal items."
-msgstr ""
+msgstr "Dodaj pole \"brak działań następczych\" do pozycji dziennika."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_avatax
@@ -17664,7 +17693,7 @@ msgstr "Dodaj wsparcie dla modułu podatku u źródła w PoS."
 #. module: base
 #: model:ir.module.module,summary:base.module_stock_barcode_picking_batch
 msgid "Add the support of batch transfers into the barcode view"
-msgstr "Dodaj obsługę przelewów partiami do widoku kodów kreskowych"
+msgstr "Dodaj obsługę pobrania zbiorczego do widoku kodów kreskowych"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_product_matrix
@@ -19551,6 +19580,8 @@ msgid ""
 "An error occurred while evaluating the domain:\n"
 "%(error)s"
 msgstr ""
+"Wystąpił błąd podczas oceny domeny:\n"
+"%(error)s"
 
 #. module: base
 #. odoo-python
@@ -19603,7 +19634,7 @@ msgstr "Andora"
 #. module: base
 #: model:ir.module.module,description:base.module_theme_anelusia
 msgid "Anelusia Fashion Theme"
-msgstr "Motyw mody Anelusia"
+msgstr "Motyw Anelusia Fashion"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_theme_anelusia
@@ -21272,7 +21303,7 @@ msgstr "Moduł pomostowy jakości kodów kreskowych"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_stock_barcode_picking_batch
 msgid "Barcode for Batch Transfer"
-msgstr "Kod kreskowy dla transferu partii"
+msgstr "Kod kreskowy pobrania zbiorczego"
 
 #. module: base
 #. odoo-python
@@ -21289,7 +21320,7 @@ msgstr "Typ kodu kreskowego, np.: UPCA, EAN13, Code128"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_stock_barcode_quality_control_picking_batch
 msgid "Barcode/Quality/Batch Transfer bridge module"
-msgstr "Moduł pomostowy kodów kreskowych/jakości/transferu partii"
+msgstr "Moduł pomostowy kodów kreskowych/jakości/pobrania zbiorczego"
 
 #. module: base
 #: model:ir.model,name:base.model_base
@@ -21404,7 +21435,7 @@ msgstr "Płatność zbiorcza"
 #. module: base
 #: model:ir.module.module,summary:base.module_delivery_stock_picking_batch
 msgid "Batch Transfer, Carrier"
-msgstr "Transfer partii, przewoźnik"
+msgstr "Pobranie zbiorcze, przewoźnik"
 
 #. module: base
 #: model:ir.module.module,description:base.module_theme_bewise
@@ -22649,8 +22680,7 @@ msgstr "Centralizuj swoją książkę adresową"
 #: model:ir.module.module,description:base.module_knowledge
 #: model:ir.module.module,summary:base.module_knowledge
 msgid "Centralize, manage, share and grow your knowledge library"
-msgstr ""
-"Scentralizuj, zarządzaj, udostępniaj i rozwijaj swoją bibliotekę wiedzy"
+msgstr "Scentralizuj, zarządzaj, udostępniaj i rozwijaj swoją bibliotekę wiedzy"
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.ANG
@@ -23084,7 +23114,7 @@ msgstr "Przechowywanie w chmurze Google"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_cloud_storage_migration
 msgid "Cloud Storage Migration"
-msgstr ""
+msgstr "Migracja do pamięci w chmurze"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_website_cf_turnstile
@@ -23520,8 +23550,8 @@ msgid ""
 "<strong>Compute</strong>."
 msgstr ""
 "Obliczone pola są definiowane za pomocą pól\n"
-"                                    <strong>Zależności</strong> i "
-"<strong>Obliczenia</strong>."
+"                                    <strong>Zależności</strong> i <strong>"
+"Obliczenia</strong>."
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_device__device_type__computer
@@ -23934,6 +23964,8 @@ msgid ""
 "have a 'company_id' or 'company_ids' field, and isn't company-dependent "
 "either."
 msgstr ""
+"Nie można wygenerować domeny zależnej od firmy dla pola %s. Model nie ma "
+"pola „company_id” ani „company_ids” i nie jest zależny od firmy."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model__count
@@ -24463,7 +24495,7 @@ msgstr "Chorwacja - Raporty księgowe"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_hr_edi
 msgid "Croatia - e-invoicing"
-msgstr ""
+msgstr "Chorwacja – e-fakturowanie"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_cron_progress__cron_id
@@ -24789,7 +24821,7 @@ msgstr "DIN 5008"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_din5008_expense
 msgid "DIN 5008 - Expenses"
-msgstr ""
+msgstr "DIN 5008 - Wydatki"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_din5008_industry_fsm
@@ -25487,8 +25519,8 @@ msgid ""
 "Disabling this option will also uninstall the following modules \n"
 "%s"
 msgstr ""
-"Wyłączenie tej opcji spowoduje również odinstalowanie następujących "
-"modułów \n"
+"Wyłączenie tej opcji spowoduje również odinstalowanie następujących modułów "
+"\n"
 "%s"
 
 #. module: base
@@ -26022,7 +26054,7 @@ msgstr "Dram"
 #: model:ir.module.module,shortdesc:base.module_stock_dropshipping
 #: model:ir.module.module,summary:base.module_stock_dropshipping
 msgid "Drop Shipping"
-msgstr "Porzuć dostawę"
+msgstr "Dostawa bezpośrednia (dropshipping)"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_mrp_subcontracting_dropshipping
@@ -26058,6 +26090,12 @@ msgid ""
 "back in 19.0.\n"
 "    This module ports the feature back in 18.0"
 msgstr ""
+"Podczas reformowania raportu uzupełniającego w wersji 18.0\n"
+"    usunięto pole „Brak działań następczych” z pozycji dziennika, "
+"uniemożliwiając wykluczenie\n"
+"    poszczególnych pozycji dziennika z wyzwalania uzupełnienia. Funkcja ta "
+"została ponownie dodana w wersji 19.0.\n"
+"    Moduł ten przenosi tę funkcję z powrotem do wersji 18.0"
 
 #. module: base
 #: model:ir.module.module,description:base.module_pos_no_followup
@@ -26069,6 +26107,13 @@ msgid ""
 "back in 19.0.\n"
 "    This module ports the feature back in 18.0 for point of sale."
 msgstr ""
+"Podczas reformowania raportu uzupełniającego w wersji 18.0\n"
+"    usunięto pole „Brak działań następczych” z pozycji dziennika, "
+"uniemożliwiając wykluczenie\n"
+"    poszczególnych pozycji dziennika z wyzwalania uzupełnienia. Funkcja ta "
+"została ponownie dodana w wersji 19.0.\n"
+"    Moduł ten przenosi tę funkcję z powrotem do wersji 18.0 dla Punktu "
+"Sprzedaży."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_nl_reports_sbr
@@ -26104,8 +26149,7 @@ msgstr "Implementacja e-faktury dla Serbii"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_dk_oioubl
 msgid "E-Invoicing, Offentlig Information Online Universal Business Language"
-msgstr ""
-"E-fakturowanie, informacje handlowe online, uniwersalny język biznesowy"
+msgstr "E-fakturowanie, informacje handlowe online, uniwersalny język biznesowy"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_tw_edi_ecpay
@@ -26130,7 +26174,7 @@ msgstr "Sprzedaż EC (ICP) SBR dla holenderskiej lokalizacji"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_tw_edi_ecpay_website_sale
 msgid "ECpay E-invoice bridge module for Ecommerce"
-msgstr ""
+msgstr "Moduł pomostowy ECpay E-faktura dla e-commerce"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_edi
@@ -26615,6 +26659,10 @@ msgid ""
 "(e-Remitos) for Uruguay. This module integrates with the EDI system to "
 "generate e-Remitos according to Uruguayan fiscal requirements."
 msgstr ""
+"Usprawnia operacje związane z kompletacją akcji dzięki zgodnym z przepisami "
+"elektronicznym przewodnikom dostaw (e-Remitos) dla Urugwaju. Moduł ten "
+"integruje się z systemem EDI w celu generowania e-Remitos zgodnie z wymogami "
+"podatkowymi obowiązującymi w Urugwaju."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_crm_iap_enrich
@@ -27641,6 +27689,7 @@ msgstr "Eksport zakończony"
 msgid ""
 "Export FA(3) compliant XML invoices and prepare for integration with KSeF."
 msgstr ""
+"Eksportuj faktury XML zgodne z FA(3) i przygotuj się do integracji z KSeF."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_exports__export_fields
@@ -28099,7 +28148,7 @@ msgstr "Serwis terenowy - Subskrypcja sprzedaży"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_industry_fsm_repair
 msgid "Field Service Repair"
-msgstr "Naprawa serwis terenowt"
+msgstr "Serwis Terenowy naprawa"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_industry_fsm_report
@@ -28242,8 +28291,8 @@ msgid ""
 "%(error_message)s"
 msgstr ""
 "Plik \"%(file_name)s\" nie został zaimportowany z powodu niezgodności "
-"formatu lub nieprawidłowo sformatowanego pliku. (Prawidłowe formaty "
-"to .csv, .po)\n"
+"formatu lub nieprawidłowo sformatowanego pliku. (Prawidłowe formaty to .csv, "
+".po)\n"
 "\n"
 "Szczegóły techniczne:\n"
 "%(error_message)s"
@@ -28750,7 +28799,7 @@ msgstr "Francja - wynagrodzenia z księgowością"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_fr_facturx_chorus_pro
 msgid "France - Peppol integration with Chorus Pro"
-msgstr ""
+msgstr "Francja – integracja Peppol z Chorus Pro"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_fr_hr_holidays
@@ -29182,8 +29231,7 @@ msgstr "Uzyskaj wygląd i styl korporacyjny"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_in_purchase_stock
 msgid "Get warehouse address if the bill is created from Purchase Order"
-msgstr ""
-"Pobierz adres magazynu jeśli rachunek jest tworzony z Zamówienia Zakupu"
+msgstr "Pobierz adres magazynu jeśli rachunek jest tworzony z Zamówienia Zakupu"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_in_sale_stock
@@ -29874,8 +29922,8 @@ msgstr ""
 "        Fakturowanie: Faktury, płatności i podstawowe raportowanie faktur.\n"
 "        Fakturowanie & Banki: dodaje konsolę księgową, zarządzanie bankiem i "
 "raporty z działań następczych.\n"
-"        Księgowy: dostęp do wszystkich funkcji Księgowości, włącznie "
-"z raportowaniem, zarządzaniem aktywami, księgowością analityczną bez praw "
+"        Księgowy: dostęp do wszystkich funkcji Księgowości, włącznie z "
+"raportowaniem, zarządzaniem aktywami, księgowością analityczną bez praw "
 "konfiguracji.\n"
 "        Administrator: pełen dostęp włącznie z prawami konfiguracji i "
 "zarządzaniem danymi księgowości.\n"
@@ -30970,7 +31018,7 @@ msgstr "Indie - raport sprzedaży (GST)"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_in_ewaybill_port
 msgid "Indian - Shipping Ports for E-waybill"
-msgstr ""
+msgstr "Indie - Porty wysyłkowe dla E-waybill"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_in_stock
@@ -31371,8 +31419,7 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_account_inter_company_rules
 #: model:ir.module.module,shortdesc:base.module_sale_purchase_inter_company_rules
 msgid "Inter Company Module for Sale/Purchase Orders and Invoices"
-msgstr ""
-"Moduł wymiany wewnątrz firm w odoo sprzedaży / zamówień zakupu i faktur"
+msgstr "Moduł wymiany wewnątrz firm w odoo sprzedaży / zamówień zakupu i faktur"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_service
@@ -31695,8 +31742,8 @@ msgid ""
 "Allowed types are: %(valid_types)s"
 msgstr ""
 "Nieprawidłowy typ widoku: '%(view_type)s'.\n"
-"Prawdopodobnie użyłeś nieprawidłowego tagu rozpoczynającego w architekturze."
-"\n"
+"Prawdopodobnie użyłeś nieprawidłowego tagu rozpoczynającego w "
+"architekturze.\n"
 "Dozwolone typy to: %(valid_types)s"
 
 #. module: base
@@ -31984,6 +32031,8 @@ msgstr ""
 msgid ""
 "Italy - E-invoicing - Bridge module between Italy NDD and Account Debit Note"
 msgstr ""
+"Włochy - e-fakturowanie - moduł pomostowy pomiędzy Włoskim NDD i Notą "
+"debetową konta"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_it_pos
@@ -34398,7 +34447,7 @@ msgstr "Użytkownicy Microsoft"
 #. module: base
 #: model:ir.module.module,summary:base.module_cloud_storage_migration
 msgid "Migrate local attachments to cloud storage"
-msgstr ""
+msgstr "Przenieś lokalne załączniki do pamięci w chmurze"
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.TND
@@ -34617,7 +34666,7 @@ msgstr "Panna"
 #. odoo-python
 #: code:addons/template_inheritance.py:0
 msgid "Missing 'expr' attribute in xpath specification"
-msgstr ""
+msgstr "Brakujący atrybut „expr” w specyfikacji xpath"
 
 #. module: base
 #. odoo-python
@@ -34932,7 +34981,7 @@ msgstr ""
 "automatyczne utworzenie zamówienia sprzedaży po zatwierdzeniu zamówienia "
 "zakupu z inną firmą w systemie jako sprzedawca i odwrotnie.\n"
 "\n"
-"Obsługiwane dokumenty to faktury/noty kredytowe.\n"
+"Obsługiwane dokumenty to faktury/faktury korygujące.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_sale_purchase_stock_inter_company_rules
@@ -34969,8 +35018,7 @@ msgstr "Moduły"
 #: code:addons/base/models/ir_module.py:0
 msgid ""
 "Modules \"%(module)s\" and \"%(incompatible_module)s\" are incompatible."
-msgstr ""
-"Moduły \"%(module)s\" i \"%(incompatible_module)s\" są niekompatybilne."
+msgstr "Moduły \"%(module)s\" i \"%(incompatible_module)s\" są niekompatybilne."
 
 #. module: base
 #: model:res.country,name:base.md
@@ -35547,7 +35595,7 @@ msgstr "Obecnie żadna grupa nie zezwala na tę operację."
 #. odoo-python
 #: code:addons/fields.py:0
 msgid "No inverse field \"%(inverse_field)s\" found for \"%(comodel)s\""
-msgstr ""
+msgstr "Nie znaleziono odwrotnego pola „%(inverse_field)s ” dla „%(comodel)s ”"
 
 #. module: base
 #. odoo-python
@@ -35621,8 +35669,7 @@ msgstr "Nierelacyjne pole \"%(field)s\" w zależności \"%(dependency)s\""
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "Non-relational field “%(field)s” in path “%(field_path)s” in %(use)s)"
-msgstr ""
-"Pole nierelacyjne \"%(field)s\" w ścieżce \"%(field_path)s\" w %(use)s)"
+msgstr "Pole nierelacyjne \"%(field)s\" w ścieżce \"%(field_path)s\" w %(use)s)"
 
 #. module: base
 #: model:ir.module.module,description:base.module_test_testing_utilities
@@ -36591,8 +36638,8 @@ msgstr ""
 "\n"
 "Zarządzaj zestawieniami materiałów, planuj zlecenia produkcyjne, śledź "
 "zlecenia pracy za pomocą aplikacji Odoo\n"
-"<a href=\"https://www.odoo.com/app/manufacturing\">Odoo Open Source MRP</"
-"a>.\n"
+"<a href=\"https://www.odoo.com/app/manufacturing\">Odoo Open Source MRP</a>"
+".\n"
 "\n"
 "Zarządzaj wszystkimi operacjami montażowymi lub produkcyjnymi za pomocą "
 "Odoo. Automatyczne planowanie\n"
@@ -37293,8 +37340,8 @@ msgstr ""
 "\n"
 "Zautomatyzuj proces od zapotrzebowania do zapłaty, kontroluj fakturowanie "
 "dzięki Odoo\n"
-"Open Source <a href=\"https://www.odoo.com/app/purchase\">Łańcuch dostaw</"
-"a>.\n"
+"Open Source <a href=\"https://www.odoo.com/app/purchase\">Łańcuch dostaw</a>"
+".\n"
 "\n"
 "Zautomatyzuj propozycje zamówień, uruchamiaj zapytania ofertowe, śledź\n"
 "zamówień zakupu, zarządzaj informacjami o dostawcach, kontroluj odbiór "
@@ -37507,8 +37554,8 @@ msgstr ""
 "\n"
 "Uzyskaj niesamowitą i <a href=\"https://www.odoo.com/app/website\">bezpłatną "
 "stronę internetową</a>,\n"
-"łatwą w konfiguracji dzięki <a href=\"https://www.odoo.com/app/"
-"website\">kreatorowi stron Odoo</a>.\n"
+"łatwą w konfiguracji dzięki <a href=\"https://www.odoo.com/app/website\">"
+"kreatorowi stron Odoo</a>.\n"
 "\n"
 "Stwórz witrynę profesjonalnej jakości za pomocą naszego super łatwego w "
 "użyciu kreatora. Użyj precyzyjnie\n"
@@ -38141,8 +38188,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_res_users_settings_unique_user_id
 msgid "One user should only have one user settings."
-msgstr ""
-"Jeden użytkownik powinien mieć tylko jeden zestaw ustawień użytkownika."
+msgstr "Jeden użytkownik powinien mieć tylko jeden zestaw ustawień użytkownika."
 
 #. module: base
 #. odoo-python
@@ -39001,7 +39047,7 @@ msgstr "POEdit"
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_no_followup
 msgid "POS \"no followup\" handeling."
-msgstr ""
+msgstr "Obsługa „brak działań następczych” PoS."
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_pos_barcodelookup
@@ -39086,7 +39132,7 @@ msgstr "POS Mercado Pago"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_pos_no_followup
 msgid "POS No Followup"
-msgstr ""
+msgstr "Brak działań następczych POS"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_pos_paytm
@@ -39954,7 +40000,7 @@ msgstr "Peppol"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_peppol_selfbilling
 msgid "Peppol Self Billing"
-msgstr ""
+msgstr "Samofakturowanie Peppol"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_theme_personal
@@ -39990,7 +40036,7 @@ msgstr "Peru - Raporty księgowe"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pe_reports_lib
 msgid "Peru - Inventory and Balance Reports"
-msgstr ""
+msgstr "Peru - Magazyn i Raporty bilansu"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pe_reports_stock
@@ -40329,17 +40375,17 @@ msgstr "Polska - Wynagrodzenie z księgowością"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pl_reports_account_saft
 msgid "Poland - SAFT Income Tax Report (JPK KR PD)"
-msgstr ""
+msgstr "Polska – Sprawozdanie z podatku dochodowego SAFT (JPK KR PD)"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pl_taxable_supply_date
 msgid "Poland - Taxable Supply Date"
-msgstr ""
+msgstr "Polska – data dostawy podlegającej opodatkowaniu"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pl_edi
 msgid "Polish E-Invoicing FA(3)"
-msgstr ""
+msgstr "Polska e-faktura FA(3)"
 
 #. module: base
 #: model:res.groups,name:base.group_portal
@@ -41339,7 +41385,7 @@ msgstr "Jakość"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_quality_control_picking_batch
 msgid "Quality - Batch Transfer"
-msgstr "Jakość - transfer partii"
+msgstr "Jakość - Pobranie zbiorcze"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_quality
@@ -42650,8 +42696,7 @@ msgstr "Sprzedaż"
 #. module: base
 #: model:ir.module.module,summary:base.module_test_sale_purchase_edi_ubl
 msgid "Sale & Purchase Order EDI Tests: Ensure Flow Robustness"
-msgstr ""
-"Testy EDI zamówień sprzedaży i zakupu: Zapewnienie solidności przepływu"
+msgstr "Testy EDI zamówień sprzedaży i zakupu: Zapewnienie solidności przepływu"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_sale_sms
@@ -42903,7 +42948,7 @@ msgstr "Zarządzanie sprzedażą i magazynem"
 #. module: base
 #: model:ir.module.module,summary:base.module_sale
 msgid "Sales internal machinery"
-msgstr "Sprzedaż maszyn wewnętrznych"
+msgstr "Wewnętrzne mechanizmy sprzedaży"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__user_id
@@ -43368,7 +43413,7 @@ msgstr "Wysyłaj powiadomienia Webhook"
 #. module: base
 #: model:ir.module.module,summary:base.module_account_peppol_selfbilling
 msgid "Send and receive self-billing invoices on PEPPOL"
-msgstr ""
+msgstr "Wysyłaj i odbieraj faktury samofakturowane w PEPPOL"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_sign
@@ -43734,8 +43779,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_users.py:0
 msgid "Setting empty passwords is not allowed for security reasons!"
-msgstr ""
-"Wprowadzanie pustych haseł jest niedozwolone z powodów bezpieczeństwa !"
+msgstr "Wprowadzanie pustych haseł jest niedozwolone z powodów bezpieczeństwa !"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_server__update_m2m_operation__set
@@ -44947,7 +44991,7 @@ msgstr "Łańcuch dostaw"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_pl_edi
 msgid "Support for FA(3) electronic invoices in Poland via KSeF"
-msgstr ""
+msgstr "Obsługa elektronicznych faktur FA(3) w Polsce za pośrednictwem KSeF"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_website_event_track_live
@@ -44957,7 +45001,7 @@ msgstr "Obsługa ścieżek na żywo: streaming, uczestnictwo, youtube"
 #. module: base
 #: model:ir.module.module,summary:base.module_quality_control_picking_batch
 msgid "Support of quality control into batch transfers"
-msgstr "Wspieraj kontrolę jakości w transferach partii"
+msgstr "Wspieraj kontrolę jakości w pobraniach zbiorczych"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_online_payment_self_order
@@ -45034,7 +45078,7 @@ msgstr "Lista płac certyfikowana Swissdec (ELM 5.0)"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_ch_hr_payroll_elm_transmission_5_3
 msgid "Swissdec Certified Payroll ELM 5.3"
-msgstr ""
+msgstr "Lista płac certyfikowana przez Swissdec ELM 5.3"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.language_install_view_form_lang_switch
@@ -45203,7 +45247,7 @@ msgstr "Tajwan - e-Fakturowanie"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_tw_edi_ecpay_website_sale
 msgid "Taiwan - E-invoicing Ecommerce"
-msgstr ""
+msgstr "Tajwan - e-fakturowanie eCommerce"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__res_company__font__tajawal
@@ -45980,12 +46024,12 @@ msgstr ""
 "Pole <strong>Zależności</strong> zawiera listę pól, od których\n"
 "                                                zależy bieżące pole. Jest to "
 "rozdzielana przecinkami lista\n"
-"                                                nazw pól, takich jak "
-"<code>nazwa, rozmiar</code>. Możesz także odwoływać się do\n"
+"                                                nazw pól, takich jak <code>"
+"nazwa, rozmiar</code>. Możesz także odwoływać się do\n"
 "                                                pól dostępnych przez inne "
 "pola relacyjne, na przykład\n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -46308,8 +46352,8 @@ msgid ""
 "[('color','=','red')]"
 msgstr ""
 "Opcjonalna domena do ograniczenia wartości dla pól relacyjnych określana "
-"jako wyrażenie Python definiująca listę triple. Na przykład: "
-"[('color','=','red')]"
+"jako wyrażenie Python definiująca listę triple. Na przykład: ["
+"('color','=','red')]"
 
 #. module: base
 #. odoo-python
@@ -46507,8 +46551,8 @@ msgstr "Kod regionu."
 #: code:addons/base/models/ir_model.py:0
 msgid "The table “%s” is used by another, possibly incompatible field(s)."
 msgstr ""
-"Tabela \"%s\" jest używana przez inne, prawdopodobnie niekompatybilne "
-"pole(pola)."
+"Tabela \"%s\" jest używana przez inne, prawdopodobnie niekompatybilne pole"
+"(pola)."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_fields__model
@@ -46648,8 +46692,7 @@ msgstr "Ta kolumna zawiera dane modułu i nie może zostać usunięta!"
 #. odoo-python
 #: code:addons/base/models/res_currency.py:0
 msgid "This currency is set on a company and therefore cannot be deactivated."
-msgstr ""
-"Ta waluta jest ustawiona na firmę i dlatego nie można jej dezaktywować."
+msgstr "Ta waluta jest ustawiona na firmę i dlatego nie można jej dezaktywować."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_ui_view__arch_base
@@ -46875,6 +46918,10 @@ msgid ""
 "UBL/CII eInvoices (but not only). The module is intended be merged with "
 "account, later on, in master"
 msgstr ""
+"Ten moduł dodaje Globalny Numer Lokacji do partnera. Wykorzystywany w "
+"adresach dostawy, do identyfikowania lokacji magazynowych i jest obowiązkowy "
+"na eFakturach UBL/CII (ale nie tylko). Moduł ma zostać scalony z kontem "
+"później w głównym systemie"
 
 #. module: base
 #: model:ir.module.module,description:base.module_mail_bot_hr
@@ -47538,9 +47585,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "Aby powiadomić o postępie wywołania CRON i ponownie wyzwolić wywołanie, "
-"jeśli pozostały zadania, użyj "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
-"remaining=task_remaining_count)</code>"
+"jeśli pozostały zadania, użyj <code>env['ir.cron']._notify_progress"
+"(done=task_done_count, remaining=task_remaining_count)</code>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -47902,8 +47948,7 @@ msgstr ""
 #: model:ir.model.fields,help:base.field_ir_model_constraint__type
 msgid ""
 "Type of the constraint: `f` for a foreign key, `u` for other constraints."
-msgstr ""
-"Rodzaj wymuszenia: 'f' dla klucza obcego, 'u' dla pozostałych wymuszeń."
+msgstr "Rodzaj wymuszenia: 'f' dla klucza obcego, 'u' dla pozostałych wymuszeń."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -47938,7 +47983,7 @@ msgstr "Turcja - E-faktura Nilvera"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_tr_nilvera_einvoice_extended
 msgid "Türkiye - Nilvera E-Invoice Extended"
-msgstr ""
+msgstr "Turcja - Rozszerzona e-faktura Nilvera"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_tr_hr_payroll
@@ -48023,7 +48068,7 @@ msgstr "Kod URL"
 #. odoo-python
 #: code:addons/base/models/ir_attachment.py:0
 msgid "URL attachment (%s) shouldn't be migrated to local."
-msgstr ""
+msgstr "Załącznik URL (%s) nie powinien migrować lokalnie."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_actions_server__webhook_url
@@ -48378,8 +48423,8 @@ msgstr "Nieznane pole \"%(model)s.%(field)s\" w %(use)s)"
 msgid ""
 "Unknown field name \"%(field_name)s\" in related field \"%(related_field)s\""
 msgstr ""
-"Nieznana nazwa pola \"%(field_name)s\" w powiązanym polu \"%"
-"(related_field)s\""
+"Nieznana nazwa pola \"%(field_name)s\" w powiązanym polu \"%(related_field)"
+"s\""
 
 #. module: base
 #. odoo-python
@@ -48435,16 +48480,16 @@ msgstr "Nieznana wartość '%s' dla pola boolean '%%(field)s'"
 msgid ""
 "Unrecognized extension: must be one of .csv, .po, or .tgz (received .%s)."
 msgstr ""
-"Nierozpoznane rozszerzenie: musi należeć do .csv, .po lub .tgz (odebrano ."
-"%s)."
+"Nierozpoznane rozszerzenie: musi należeć do .csv, .po lub .tgz (odebrano .%s)"
+"."
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "Unsearchable field “%(field)s” in path “%(field_path)s” in %(use)s)"
 msgstr ""
-"Pole niemożliwe do wyszukania “%(field)s” w ścieżce “%(field_path)s” w %"
-"(use)s)"
+"Pole niemożliwe do wyszukania “%(field)s” w ścieżce “%(field_path)s” w %(use)"
+"s)"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_web_unsplash
@@ -48534,7 +48579,7 @@ msgstr "Urugwaj - Księgowość"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_uy_edi_stock
 msgid "Uruguay - E-Remitos"
-msgstr ""
+msgstr "Urugway - E-Remitos"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_uy_edi
@@ -49265,7 +49310,7 @@ msgstr "Wallis i Futuna"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_stock_picking_batch
 msgid "Warehouse Management: Batch Transfer"
-msgstr "Zarządzanie magazynem: Transfer partii"
+msgstr "Zarządzanie magazynem: Pobranie zbiorcze"
 
 #. module: base
 #: model:ir.module.module,description:base.module_data_merge_stock_account
@@ -49547,7 +49592,7 @@ msgstr "Strona WWW Płatność"
 #. module: base
 #: model:ir.module.category,name:base.module_category_website_sale
 msgid "Website Sale"
-msgstr ""
+msgstr "Sprzedaż na stronie internetowej"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_test_website_sale_full
@@ -50126,8 +50171,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_users.py:0
 msgid "You can ony call user.has_group() with your current user."
-msgstr ""
-"Możesz wywołać jedynie  user.has_group() z Twoim obecnym użytkownikiem."
+msgstr "Możesz wywołać jedynie  user.has_group() z Twoim obecnym użytkownikiem."
 
 #. module: base
 #. odoo-python

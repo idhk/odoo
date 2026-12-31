@@ -5,14 +5,14 @@
 # Translators:
 # Wil Odoo, 2024
 #
-# "Anastasiia Koroleva (koan)" <koan@odoo.com>, 2025.
+# "Anastasiia Koroleva (koan)" <koan@odoo.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:37+0000\n"
-"PO-Revision-Date: 2025-10-22 07:20+0000\n"
-"Last-Translator: \"Anastasiia Koroleva (koan)\" <koan@odoo.com>\n"
+"POT-Creation-Date: 2026-12-04 17:52+0000\n"
+"PO-Revision-Date: 2026-10-20 12:18+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Russian <https://translate.odoo.com/projects/odoo-18/"
 "sale_edi_ubl/ru/>\n"
 "Language: ru\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: sale_edi_ubl
 #. odoo-python
@@ -52,12 +52,6 @@ msgstr "Не удалось получить адрес доставки. Дет
 #: code:addons/sale_edi_ubl/models/sale_edi_common.py:0
 msgid "Could not retrieve product for line '%s'"
 msgstr "Не удалось получить товар для строки '%s'"
-
-#. module: sale_edi_ubl
-#. odoo-python
-#: code:addons/sale_edi_ubl/models/sale_edi_common.py:0
-msgid "Could not retrive Customer with Details: { %s }"
-msgstr "Не удалось получить информацию о клиенте. Детали: { %s }"
 
 #. module: sale_edi_ubl
 #. odoo-python
@@ -92,3 +86,6 @@ msgstr "Часть информации не удалось импортиров
 #: model:ir.model,name:sale_edi_ubl.model_sale_edi_xml_ubl_bis3
 msgid "UBL BIS Ordering 3.0"
 msgstr "UBL BIS Заказ 3.0"
+
+#~ msgid "Could not retrive Customer with Details: { %s }"
+#~ msgstr "Не удалось получить информацию о клиенте. Детали: { %s }"

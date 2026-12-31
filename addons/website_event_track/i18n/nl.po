@@ -7,14 +7,15 @@
 # Martin Trigaux, 2024
 # Manon Rondou, 2025
 # Erwin van der Ploeg <erwin@odooexperts.nl>, 2025
-# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025.
+# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025, 2026.
 # Bren Driesen <brdri@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-20 18:39+0000\n"
-"PO-Revision-Date: 2026-02-07 10:40+0000\n"
+"POT-Creation-Date: 2026-04-10 18:39+0000\n"
+"PO-Revision-Date: 2026-12-18 15:34+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
 "website_event_track/nl/>\n"
@@ -23,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_event_track
 #: model:mail.template,body_html:website_event_track.mail_template_data_track_confirmation
@@ -54,8 +55,8 @@ msgid ""
 "    </t>\n"
 msgstr ""
 "\n"
-"    Beste <t t-out=\"object.partner_id.name or object.partner_name or "
-"''\">Brandon Freeman</t><br/>\n"
+"    Beste <t t-out=\"object.partner_id.name or object.partner_name or ''\">"
+"Brandon Freeman</t><br/>\n"
 "    We zijn verheugd je te informeren dat je voorstel <t t-out=\"object.name "
 "or ''\">What This Event Is All About</t> is geaccepteerd en bevestigd voor "
 "het evenement <t t-out=\"object.event_id.name or ''\">OpenWood Collection "
@@ -63,9 +64,9 @@ msgstr ""
 "    <br/>\n"
 "    Je vindt meer details hier:\n"
 "    <div style=\"margin: 16px 0px 16px 0px;\">\n"
-"        <a t-attf-href=\"/event/{{ object.event_id.id }}/track/"
-"{{ object.id }}\" style=\"padding: 8px 16px 8px 16px; font-size: 14px; "
-"color: #FFFFFF; text-decoration: none !important; background-color: #875A7B; "
+"        <a t-attf-href=\"/event/{{ object.event_id.id }}/track/{{ "
+"object.id }}\" style=\"padding: 8px 16px 8px 16px; font-size: 14px; color: "
+"#FFFFFF; text-decoration: none !important; background-color: #875A7B; "
 "border: 0px solid #875A7B; border-radius:3px\">\n"
 "            Bekijk presentatie\n"
 "        </a>\n"
@@ -301,7 +302,7 @@ msgstr "Activiteitsfase"
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Activiteitensoort icoon"
+msgstr "Activiteitstype icoon"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_stage_view_form
@@ -508,7 +509,7 @@ msgstr "Knop titel"
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track__is_website_cta_live
 msgid "CTA button is available"
-msgstr "Call-to-action knop is beschikbaar"
+msgstr "Call-to-action-knop is beschikbaar"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
@@ -794,7 +795,7 @@ msgstr ""
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_aside_other_track
 msgid "Done"
-msgstr "Gereed"
+msgstr "Voltooid"
 
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_18
@@ -993,7 +994,7 @@ msgstr "Font awesome icoon bijv. fa-tasks"
 #. module: website_event_track
 #: model:event.track.tag.category,name:website_event_track.event_track_tag_category_2
 msgid "Format"
-msgstr "Formatteer"
+msgstr "Formaat"
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track_stage__is_fully_accessible
@@ -2014,13 +2015,13 @@ msgstr "Presentatietypes"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_stage_view_form
 msgid "Task in progress. Click to block or set as done."
-msgstr "Taak in behandeling. Klik op blokkeer of zet op gereed."
+msgstr "Taak in behandeling. Klik op blokkeer of zet op voltooid."
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_stage_view_form
 msgid "Task is blocked. Click to unblock or set as done."
 msgstr ""
-"Taak is geblokkeerd. Klik om blokkering ongedaan te maken of zet op gereed."
+"Taak is geblokkeerd. Klik om blokkering ongedaan te maken of zet op voltooid."
 
 #. module: website_event_track
 #. odoo-javascript
@@ -2031,8 +2032,7 @@ msgstr "Hartelijk dank voor je voorstel."
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track__website_url
 msgid "The full URL to access the document through the website."
-msgstr ""
-"De volledige URL om toegang tot het document te krijgen via de website."
+msgstr "De volledige URL om toegang tot het document te krijgen via de website."
 
 #. module: website_event_track
 #: model:event.track,name:website_event_track.event_track17
@@ -2125,7 +2125,7 @@ msgstr ""
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_stage_view_form
 msgid "This step is done. Click to block or set in progress."
-msgstr "Deze stap is gedaan. Klik op blokkeer of zet op gereed."
+msgstr "Deze stap is gedaan. Klik op blokkeer of zet op voltooid."
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_content
@@ -2389,7 +2389,7 @@ msgstr ""
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.res_config_settings_view_form
 msgid "Values set here are website-specific."
-msgstr ""
+msgstr "De hier ingestelde waarden zijn websitespecifiek."
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_kanban
@@ -2464,13 +2464,13 @@ msgid ""
 "                                inclusion in the programme."
 msgstr ""
 "We zullen een breed scala van \n"
-"                                presentaties, rapportages met academische "
-"en \n"
-"                                commerciële projecten tot aan uitleg en "
-"case \n"
+"                                presentaties, rapportages met academische en "
+"\n"
+"                                commerciële projecten tot aan uitleg en case "
+"\n"
 "                                studies accepteren. Zolang de presentatie \n"
-"                                interessant en potentieel nuttig is voor "
-"het \n"
+"                                interessant en potentieel nuttig is voor het "
+"\n"
 "                                publiek, zal worden overwogen om deze \n"
 "                                op te nemen in het programma."
 
@@ -2666,7 +2666,7 @@ msgstr "Bijv. http://www.voorbeeld.nl"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_kanban
 msgid "hours"
-msgstr "uren"
+msgstr "uur"
 
 #. module: website_event_track
 #. odoo-javascript
@@ -2694,6 +2694,12 @@ msgstr "Begint in"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_content
 msgid "starts on"
 msgstr "begint om"
+
+#. module: website_event_track
+#. odoo-javascript
+#: code:addons/website_event_track/static/src/xml/website_event_pwa.xml:0
+msgid "x"
+msgstr "x"
 
 #~ msgid ""
 #~ "<span class=\"fa fa-lg fa-globe\" title=\"Values set here are website-"

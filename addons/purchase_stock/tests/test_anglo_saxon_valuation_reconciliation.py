@@ -280,7 +280,7 @@ class TestValuationReconciliation(ValuationReconciliationTestCommon):
 
         price_diff_line = invoice.line_ids.filtered(lambda l: l.account_id == self.stock_account_product_categ.property_account_creditor_price_difference_categ)
         self.assertTrue(len(price_diff_line) == 1, "A price difference line should be created")
-        self.assertAlmostEqual(price_diff_line.balance, 192.31)
+        self.assertAlmostEqual(price_diff_line.balance, 166.67)
         self.assertAlmostEqual(price_diff_line.price_subtotal, 5000.0)
 
         picking = self.env['stock.picking'].search([('purchase_id', '=', purchase_order.id)])
@@ -288,6 +288,48 @@ class TestValuationReconciliation(ValuationReconciliationTestCommon):
 
         valuation_line = picking.move_ids.mapped('account_move_ids.line_ids').filtered(lambda x: x.account_id.id == interim_account_id)
         self.assertTrue(valuation_line.full_reconcile_id, "The reconciliation should be total at that point.")
+
+    def test_price_difference_bill_rate_after_reset_to_draft(self):
+        """The price difference lines of a bill are valued at the rate of the
+        bill, also when the bill is posted again after a newer rate exists."""
+        self.stock_account_product_categ.property_account_creditor_price_difference_categ = self.company_data['default_account_stock_price_diff']
+        test_product = self.test_product_delivery
+        test_product.categ_id.property_cost_method = 'standard'
+        test_product.standard_price = 10.0
+        date_bill = '2021-01-01'
+        date_new_rate = '2021-01-10'
+        self.env['res.currency.rate'].create({
+            'name': date_bill,
+            'rate': 2.0,
+            'currency_id': self.other_currency.id,
+            'company_id': self.env.company.id,
+        })
+
+        purchase_order = self._create_purchase(test_product, date_bill, price_unit=30.0)
+        with freeze_time(date_bill):
+            self._process_pickings(purchase_order.picking_ids)
+            invoice = self._create_invoice_for_po(purchase_order, date_bill)
+            invoice.action_post()
+        price_diff_account = self.company_data['default_account_stock_price_diff']
+        price_diff_line = invoice.line_ids.filtered(lambda l: l.account_id == price_diff_account)
+        self.assertRecordValues(price_diff_line, [{'amount_currency': 10.0, 'balance': 5.0}])
+
+        invoice.button_draft()
+        self.env['res.currency.rate'].create({
+            'name': date_new_rate,
+            'rate': 4.0,
+            'currency_id': self.other_currency.id,
+            'company_id': self.env.company.id,
+        })
+        with freeze_time(date_new_rate):
+            invoice.action_post()
+        self.assertEqual(invoice.invoice_currency_rate, 2.0)
+        price_diff_line = invoice.line_ids.filtered(lambda l: l.account_id == price_diff_account)
+        self.assertRecordValues(price_diff_line, [{'amount_currency': 10.0, 'balance': 5.0}])
+        interim_account = self.company_data['default_account_stock_in']
+        interim_lines = invoice.line_ids.filtered(lambda l: l.account_id == interim_account)
+        self.assertTrue(interim_lines.full_reconcile_id)
+        self.assertFalse(interim_lines.full_reconcile_id.exchange_move_id)
 
     def test_reconcile_cash_basis_bill(self):
         ''' Test the generation of the CABA move after bill payment
@@ -746,3 +788,68 @@ class TestValuationReconciliation(ValuationReconciliationTestCommon):
         svls = self.env['stock.valuation.layer'].search([])
         self.assertRecordValues(svls, [{'value': 4809.92, 'remaining_value': 4809.92}])
         self.assertAlmostEqual(svls.unit_cost, 0.87452999)
+
+    def _check_return_exchange_difference(self, rate_receipt, rate_return):
+        categ = self.test_product_order.categ_id
+        stock_journal_id = categ.property_stock_journal.id
+        exchange_journal_id = self.env.company.currency_exchange_journal_id.id
+        stock_val_account = categ.property_stock_valuation_account_id
+        stock_in_account = categ.property_stock_account_input_categ_id
+        # The fixture makes the valuation account reconcilable, which real charts of
+        # accounts do not; leaving it on routes the flow through another reconciliation.
+        stock_val_account.reconcile = False
+
+        date_receipt = '2024-01-01'
+        date_return = '2024-02-01'
+        foreign_currency = self.env.ref('base.EUR')
+        foreign_currency.active = True
+        self.env['res.currency.rate'].create([
+            {
+                'name': date_receipt,
+                'rate': rate_receipt,
+                'currency_id': foreign_currency.id,
+                'company_id': self.env.company.id,
+            },
+            {
+                'name': date_return,
+                'rate': rate_return,
+                'currency_id': foreign_currency.id,
+                'company_id': self.env.company.id,
+            },
+        ])
+
+        purchase_order = self._create_purchase(
+            self.test_product_order, date_receipt, quantity=10, price_unit=100, currency=foreign_currency)
+        receipt = purchase_order.picking_ids
+        self._process_pickings(receipt, date=date_receipt)
+
+        with freeze_time(date_return):
+            return_form = Form(self.env['stock.return.picking'].with_context(
+                active_ids=receipt.ids, active_id=receipt.id, active_model='stock.picking'))
+            return_wizard = return_form.save()
+            return_wizard.product_return_moves.quantity = 10.0
+            return_pick = self.env['stock.picking'].browse(return_wizard.action_create_returns()['res_id'])
+            self._process_pickings(return_pick, date=date_return)
+
+        relevant_amls = self.env['account.move.line'].search([
+            ('journal_id', 'in', (stock_journal_id, exchange_journal_id)),
+            ('date', '>=', date_receipt),
+        ], order='id asc')
+        exchange_move = relevant_amls.move_id.filtered(lambda m: m.journal_id.id == exchange_journal_id)
+
+        self.assertEqual(len(relevant_amls.move_id), 3)
+        self.assertEqual(len(exchange_move), 1)
+        self.assertFalse(exchange_move.line_ids.filtered(lambda l: l.account_id == stock_val_account))
+        self.assertTrue(exchange_move.line_ids.filtered(lambda l: l.account_id == stock_in_account))
+
+    @freeze_time('2024-01-01')
+    def test_exchange_rate_return_after_reception(self):
+        """Check that returning goods bought in a foreign currency after the rate rose books
+        the exchange difference as a realized gain/loss instead of against inventory value."""
+        self._check_return_exchange_difference(rate_receipt=2.0, rate_return=3.0)
+
+    @freeze_time('2024-01-01')
+    def test_exchange_rate_return_after_reception_rate_drop(self):
+        """Check that returning goods bought in a foreign currency after the rate dropped books
+        the exchange difference as a realized gain/loss instead of against inventory value."""
+        self._check_return_exchange_difference(rate_receipt=3.0, rate_return=2.0)

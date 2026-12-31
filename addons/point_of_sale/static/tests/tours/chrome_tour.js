@@ -74,7 +74,7 @@ registry.category("web_tour.tours").add("ChromeTour", {
             ProductScreen.isShown(),
             ProductScreen.clickPayButton(),
             PaymentScreen.clickPaymentMethod("Cash"),
-            PaymentScreen.enterPaymentLineAmount("Cash", "20", true, { change: "18.0" }),
+            PaymentScreen.enterPaymentLineAmount("Cash", "20", true, { change: "-18.0" }),
             PaymentScreen.validateButtonIsHighlighted(true),
             PaymentScreen.clickValidate(),
             ReceiptScreen.totalAmountContains("2.0"),
@@ -147,6 +147,21 @@ registry.category("web_tour.tours").add("SearchMoreCustomer", {
             Utils.selectButton("Search more"),
             ProductScreen.clickCustomer("BPartner"),
             ProductScreen.isShown(),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("test_search_more_customer_fiscal_position_not_allowed", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickDisplayedProduct("Taxed Product"),
+            ProductScreen.totalAmountIs("110.00"),
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.inputCustomerSearchbar("1111"),
+            Utils.selectButton("Search more"),
+            ProductScreen.clickCustomer("BPartner"),
+            ProductScreen.totalAmountIs("110.00"),
         ].flat(),
 });
 
@@ -241,6 +256,11 @@ registry.category("web_tour.tours").add("CustomerNoteIsPresentAfterRefresh", {
                     customerNote: "Test customer note",
                 }),
             ]),
+            {
+                content: "Wait for the debouncedSync to be complete",
+                trigger: "body",
+                run: async () => await new Promise((resolve) => setTimeout(resolve, 250)),
+            },
             Utils.refresh(),
             inLeftSide([
                 { ...ProductScreen.clickLine("Desk Organizer")[0], isActive: ["mobile"] },

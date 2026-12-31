@@ -130,7 +130,12 @@ class Department(models.Model):
             self.message_unsubscribe(partner_ids=list(manager_to_unsubscribe))
             # set the employees's parent to the new manager
             self._update_employee_manager(manager_id)
-        return super(Department, self).write(vals)
+        res = super().write(vals)
+        if vals.get("parent_id"):
+            self.env["discuss.channel"].sudo().search([
+                ("subscription_department_ids", "parent_of", vals["parent_id"])
+            ])._subscribe_users_automatically()
+        return res
 
     def _update_employee_manager(self, manager_id):
         employees = self.env['hr.employee']
@@ -176,7 +181,7 @@ class Department(models.Model):
         return action
 
     def action_employee_from_department(self):
-        if self.env['hr.employee'].has_access('read'):
+        if self.env['hr.employee'].has_access('read') and self.env.user.has_group('hr.group_hr_user'):
             res_model = "hr.employee"
             search_view_id = self.env.ref('hr.view_employee_filter').id
         else:

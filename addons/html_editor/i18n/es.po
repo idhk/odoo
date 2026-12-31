@@ -9,14 +9,14 @@
 # Wil Odoo, 2025
 # Larissa Manderfeld, 2025
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # "Noemi Pla Garcia (nopl)" <nopl@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-20 18:38+0000\n"
-"PO-Revision-Date: 2026-02-14 09:10+0000\n"
+"POT-Creation-Date: 2026-12-18 17:55+0000\n"
+"PO-Revision-Date: 2026-12-15 12:51+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18/"
 "html_editor/es/>\n"
@@ -26,7 +26,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: html_editor
 #. odoo-javascript
@@ -220,7 +220,7 @@ msgstr "Todas las imágenes han sido cargadas"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_dialog/file_selector.js:0
 msgid "An error occurred while fetching the entered URL."
-msgstr "Ocurrió un error al recuperar la URL introducida. "
+msgstr "Ocurrió un error al recuperar la URL introducida."
 
 #. module: html_editor
 #. odoo-javascript
@@ -246,7 +246,7 @@ msgstr "Aplicar"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_dialog/file_selector.js:0
 msgid "Are you sure you want to delete this file?"
-msgstr "¿Está seguro de que desea elimianr este archivo? "
+msgstr "¿Está seguro de que desea elimianr este archivo?"
 
 #. module: html_editor
 #. odoo-javascript
@@ -269,12 +269,6 @@ msgstr "URL del archivo adjunto"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Autoplay"
 msgstr "Reproducción automática"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Back to one column"
-msgstr "Volver a una columna"
 
 #. module: html_editor
 #. odoo-javascript
@@ -301,21 +295,21 @@ msgstr "Banner de peligro"
 #: code:addons/html_editor/static/src/html_migrations/migration-1.2.js:0
 #: code:addons/html_editor/static/src/main/banner_plugin.js:0
 msgid "Banner Info"
-msgstr "Banner de información "
+msgstr "Banner de información"
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/html_migrations/migration-1.2.js:0
 #: code:addons/html_editor/static/src/main/banner_plugin.js:0
 msgid "Banner Success"
-msgstr "Banner de éxito "
+msgstr "Banner de éxito"
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/html_migrations/migration-1.2.js:0
 #: code:addons/html_editor/static/src/main/banner_plugin.js:0
 msgid "Banner Warning"
-msgstr "Banner de advertencia "
+msgstr "Banner de advertencia"
 
 #. module: html_editor
 #. odoo-javascript
@@ -431,6 +425,12 @@ msgstr "Contenido generado"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
+msgid "Convert columns to regular content"
+msgstr ""
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/column_plugin.js:0
 msgid "Convert into 2 columns"
 msgstr "Convertir en 2 columnas"
 
@@ -474,7 +474,7 @@ msgstr "Correcto"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_dialog/upload_progress_toast/upload_service.js:0
 msgid "Could not load the file \"%s\"."
-msgstr "No fue posible subir el archivo %s. "
+msgstr "No fue posible subir el archivo %s."
 
 #. module: html_editor
 #. odoo-javascript
@@ -492,7 +492,7 @@ msgstr "Crear una lista de viñetas sencilla"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_plugin.js:0
 msgid "Create an URL."
-msgstr "Crear una URL"
+msgstr "Crear una URL."
 
 #. module: html_editor
 #. odoo-javascript
@@ -1276,8 +1276,20 @@ msgstr "Lista numerada"
 #. module: html_editor
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can save media to the library."
+msgstr ""
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can use AI text generation."
+msgstr ""
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
 msgid "Oops, it looks like our AI is unreachable!"
-msgstr "¡Uy! parece ser que no podemos acceder a nuestra IA"
+msgstr "¡Vaya! Parece que la IA no está disponible"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1365,7 +1377,7 @@ msgstr "Vista previa"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/image_plugin.js:0
 msgid "Preview image"
-msgstr "Vista previa de la imagen "
+msgstr "Vista previa de la imagen"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1413,8 +1425,8 @@ msgstr "Eliminar enlace"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Remove columns"
-msgstr "Eliminar columnas"
+msgid "Remove column layout"
+msgstr ""
 
 #. module: html_editor
 #. odoo-javascript
@@ -1606,13 +1618,13 @@ msgstr "Sólido"
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid "Sorry, we could not generate a response. Please try again later."
-msgstr "No pudimos generar un respuesta. Inténtelo de nuevo mas tarde. "
+msgstr "No pudimos generar un respuesta. Inténtelo de nuevo mas tarde."
 
 #. module: html_editor
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid "Sorry, your prompt is too long. Try to say it in fewer words."
-msgstr "Su solicitud es muy larga. Intente resumirla. "
+msgstr "Su solicitud es muy larga. Intente resumirla."
 
 #. module: html_editor
 #. odoo-javascript
@@ -1648,7 +1660,7 @@ msgstr "Cambiar la dirección del texto"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/table/table_ui_plugin.js:0
 msgid "Table"
-msgstr "Mesa"
+msgstr "Tabla"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1721,7 +1733,7 @@ msgstr "Este archivo está adjunto al registro actual."
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/image_crop.js:0
 msgid "This image is an external image"
-msgstr "Esta imagen es una imagen externa."
+msgstr "Esta imagen es una imagen externa"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1872,7 +1884,7 @@ msgstr "El formato de la imagen subida no es compatible. Intente con:"
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid "Uploaded image's format is not supported. Try with: %s"
-msgstr "El formato de la imagen subida no es compatible. Intente con: %s"
+msgstr "El formato de la imagen subida no es compatible. Intenta con: %s"
 
 #. module: html_editor
 #. odoo-javascript
@@ -2026,7 +2038,7 @@ msgstr "documento"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/file_plugin.js:0
 msgid "file"
-msgstr "archivo "
+msgstr "archivo"
 
 #. module: html_editor
 #. odoo-javascript
@@ -2039,6 +2051,18 @@ msgstr "o"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
 msgid "videos"
 msgstr "vídeos"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/table/table_picker.xml:0
+msgid "x"
+msgstr "x"
+
+#~ msgid "Back to one column"
+#~ msgstr "Volver a una columna"
+
+#~ msgid "Remove columns"
+#~ msgstr "Eliminar columnas"
 
 #~ msgid "Hide Dailymotion logo"
 #~ msgstr "Ocultar logotipo de Dailymotion"

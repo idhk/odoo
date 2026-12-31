@@ -1814,6 +1814,39 @@ class TestSaleCouponProgramNumbers(TestSaleCouponNumbersCommon):
         self.assertEqual(len(order.order_line), 2, 'Promotion should add 1 line')
         self.assertEqual(order.amount_total, 75, '100$ + 15% tax + 10$ tax - 50$(discount) = 75$(total) ')
 
+    def test_custom_formula_tax_not_affected_by_discount(self):
+        if self.env['ir.module.module']._get('account_tax_python').state != 'installed':
+            self.skipTest("account_tax_python is required to use custom formula taxes")
+
+        program = self.env['loyalty.program'].create({
+            'name': "50% discount",
+            'program_type': 'promotion',
+            'trigger': 'auto',
+            'applies_on': 'current',
+            'rule_ids': [Command.create({})],
+            'reward_ids': [Command.create({
+                'reward_type': 'discount',
+                'discount_mode': 'percent',
+                'discount': 50,
+                'discount_applicability': 'order',
+                'required_points': 1,
+            })],
+        })
+        tax_15_percent, tax_10_per_unit = self.env['account.tax'].create([
+            {'name': "15% Tax excl", 'amount_type': 'percent', 'amount': 15},
+            {'name': "10$ per unit", 'amount_type': 'code', 'formula': 'quantity * 10'},
+        ])
+        self.product_A.write({
+            'list_price': 100,
+            'taxes_id': [Command.set((tax_15_percent + tax_10_per_unit).ids)],
+        })
+        order = self.empty_order
+        order.order_line = [Command.create({'product_id': self.product_A.id})]
+
+        self._auto_rewards(order, program)
+
+        self.assertEqual(order.amount_tax, 17.5)  # 100 * 15% + 10 - (50 * 15%)
+
     def test_loyalty_card_tax_total(self):
         loyalty_program = self.env['loyalty.program'].create({
             'name': 'Test loyalty card',
@@ -1900,6 +1933,52 @@ class TestSaleCouponProgramNumbers(TestSaleCouponNumbersCommon):
         self.assertEqual(len(order.order_line), 2, 'Promotion should add 1 line')
         used_points = coupon.history_ids[0].used
         self.assertEqual(used_points, coupon.currency_id.round(used_points))
+
+    def test_non_monetary_points_not_rounded_by_currency(self):
+        """Check that points from non-monetary programs are not rounded using the currency rounding factor.
+
+        When a loyalty program uses reward_point_mode='order' (dimensionless points, not money),
+        its currency's rounding factor must not be applied to point values. A currency with a
+        large rounding factor (e.g. 250) would otherwise collapse 1 point to 0, making rewards
+        with required_points=1 permanently unclaimable.
+        """
+        large_rounding_currency = self.env['res.currency'].create({
+            'name': 'TST',
+            'symbol': 'T',
+            'rounding': 250.0,
+            'active': True,
+        })
+        loyalty_program = self.env['loyalty.program'].create({
+            'name': 'Test 1 point per order',
+            'program_type': 'loyalty',
+            'trigger': 'auto',
+            'applies_on': 'both',
+            'currency_id': large_rounding_currency.id,
+            'rule_ids': [Command.create({
+                'reward_point_mode': 'order',
+                'reward_point_amount': 1,
+            })],
+            'reward_ids': [Command.create({
+                'reward_type': 'discount',
+                'discount_mode': 'per_order',
+                'discount': 10,
+                'discount_applicability': 'order',
+                'required_points': 1,
+            })],
+        })
+        order = self.empty_order
+        order.order_line = [Command.create({'product_id': self.largeCabinet.id})]
+        coupon = self.env['loyalty.card'].create({
+            'program_id': loyalty_program.id,
+            'partner_id': order.partner_id.id,
+            'points': 1,
+        })
+
+        points = order._get_real_points_for_coupon(coupon)
+        self.assertEqual(points, 1, "1 point from an order-based program must not be rounded to 0 by the currency's rounding factor")
+
+        claimable = order._get_claimable_rewards(forced_coupons=coupon)
+        self.assertIn(coupon, claimable, "The reward must be claimable with 1 point")
 
     def test_rounding_program_application(self):
         """Check that the loyalty program is applied with the currency settings of the order."""

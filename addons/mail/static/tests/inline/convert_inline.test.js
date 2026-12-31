@@ -10,9 +10,11 @@ import {
     normalizeColors,
     normalizeRem,
     splitSelectors,
+    toInline,
 } from "@mail/views/web/fields/html_mail_field/convert_inline";
 import { beforeEach, describe, expect, getFixture, test } from "@odoo/hoot";
 import { enableTransitions } from "@odoo/hoot-mock";
+import { patchWithCleanup } from "@web/../tests/web_test_helpers";
 import {
     getGridHtml,
     getRegularGridHtml,
@@ -889,6 +891,23 @@ describe("Convert classes to inline styles", () => {
         styleSheet.deleteRule(0);
     });
 
+    test("strip theme color classes after inlining their styles", async () => {
+        const bgColor = "rgb(17, 24, 39)";
+        const style = document.createElement("style");
+        style.textContent = `.bg-o-color-5 { background-color: ${bgColor} !important; }`;
+        const fixture = getFixture();
+        fixture.append(style);
+
+        editable.innerHTML = `<div class="bg-o-color-5 keep-me">Hello</div>`;
+        fixture.append(editable);
+
+        classToStyle(editable, getCSSRules(editable.ownerDocument));
+
+        const block = editable.querySelector(".keep-me");
+        expect(block).toHaveStyle({ backgroundColor: bgColor });
+        expect(block).not.toHaveClass("bg-o-color-5");
+    });
+
     test("simplify border/margin/padding styles", async () => {
         // border-radius
         styleSheet.insertRule(
@@ -1326,6 +1345,21 @@ describe("Convert classes to inline styles", () => {
             { message: "should have removed all specific flex styles" }
         );
         styleSheet.deleteRule(0);
+        styleSheet.insertRule(
+            `
+            .test-inline-flex {
+                display: inline-flex;
+            }
+        `,
+            0
+        );
+        editable.innerHTML = `<div class="test-inline-flex"></div>`;
+        classToStyle(editable, getCSSRules(editable.ownerDocument));
+        expect(editable).toHaveInnerHTML(
+            `<div class="test-inline-flex" style="box-sizing:border-box;display:inline-block;"></div>`,
+            { message: "should have replaced the inline-flex display with inline-block" }
+        );
+        styleSheet.deleteRule(0);
 
         // @todo to adapt when hoot has a better way to remove it
     });
@@ -1508,5 +1542,24 @@ describe("splitSelectors method", () => {
             "def",
             "ghi",
         ]);
+    });
+});
+
+describe("Convert svg and webp images to png", () => {
+    beforeEach(() => {
+        editable = document.createElement("div");
+        getFixture().append(editable);
+    });
+
+    test("keep the source of a cross-origin image (tainted canvas)", async () => {
+        patchWithCleanup(HTMLCanvasElement.prototype, {
+            toDataURL() {
+                throw new DOMException("Tainted canvases may not be exported.", "SecurityError");
+            },
+        });
+        const src = "/web/static/img/folder.svg";
+        editable.innerHTML = `<img src="${src}" width="10" height="10">`;
+        await toInline(editable, []);
+        expect(editable.querySelector("img").getAttribute("src")).toBe(src);
     });
 });

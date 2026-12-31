@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+from unittest.mock import patch
+
 from odoo import Command
 
+from odoo.addons.mail.models.mail_mail import MailMail
 from odoo.addons.sale_loyalty.tests.common import TestSaleCouponCommon
 from odoo.tests.common import tagged
 
@@ -37,9 +40,30 @@ class TestBuyGiftCard(TestSaleCouponCommon):
         order._update_programs_and_rewards()
         self.assertEqual(len(order._get_reward_coupons()), 1)
 
+    def test_buying_gift_card_in_foreign_currency(self):
+        """A gift card bought with a pricelist in another currency must get its value in the
+        currency of the program, not the amount paid in the currency of the order."""
+        self.immediate_promotion_program.active = False
+        foreign_currency = self.setup_other_currency('EUR', rates=[('2000-01-01', 2.0)])
+        pricelist = self.env['product.pricelist'].create({
+            'name': 'EUR pricelist',
+            'currency_id': foreign_currency.id,
+        })
+        order = self.empty_order
+        order.write({
+            'pricelist_id': pricelist.id,
+            'order_line': [Command.create({'product_id': self.product_gift_card.id})],
+        })
+        self.assertEqual(order.amount_total, 100.0, "50 USD are 100 EUR")
+        order._update_programs_and_rewards()
+        order.action_confirm()
+        gift_card = order._get_reward_coupons()
+        self.assertEqual(gift_card.currency_id, self.env.company.currency_id)
+        self.assertEqual(gift_card.points, 50.0)
+
     def test_gift_card_email_sender(self):
-        """Ensure that sending gift card emails have a sender.
-        Either the order's salesman if available, otherwise the order's company.
+        """Ensure that gift card emails have a sender and are only sent once the order is committed.
+        The sender is the order's salesman if available, otherwise the order's company.
         """
         mail_template = self.env['mail.template'].create({
             'name': "Gift Card Mail",
@@ -68,9 +92,15 @@ class TestBuyGiftCard(TestSaleCouponCommon):
 
         # Confirm order as Public User to trigger loyalty mail
         public_user = self.env.ref('base.public_user')
-        orders.with_user(public_user).with_company(order.company_id).sudo().action_confirm()
+        with (
+            patch.object(MailMail, 'send', autospec=True) as send,
+            patch.object(MailMail, 'send_after_commit', autospec=True) as send_after_commit,
+        ):
+            orders.with_user(public_user).with_company(order.company_id).sudo().action_confirm()
 
         mails = self.env['mail.mail'].search([])
+        send.assert_not_called()
+        self.assertEqual({call.args[0].id for call in send_after_commit.call_args_list}, set(mails.ids))
         self.assertEqual(len(mails), 2)
         salesman_mail = mails.filtered(lambda m: m.author_id == salesman).ensure_one()
         company_mail = mails.filtered(lambda m: m.author_id == company).ensure_one()

@@ -216,7 +216,7 @@ export class Message extends Record {
     }
 
     get editable() {
-        if (!this.allowsEdition) {
+        if (!this.allowsEdition || this.thread?.isArchived()) {
             return false;
         }
         return this.message_type === "comment";
@@ -352,7 +352,7 @@ export class Message extends Record {
     }
 
     get hasTextContent() {
-        return !this.isBodyEmpty;
+        return !this.isBodyEmpty || this.subject;
     }
 
     isEmpty = Record.attr(false, {
@@ -387,7 +387,8 @@ export class Message extends Record {
             this.isBodyEmpty &&
             this.attachment_ids.length === 0 &&
             this.trackingValues.length === 0 &&
-            !this.subtype_description
+            !this.subtype_description &&
+            !this.subject
         );
     }
 
@@ -447,12 +448,13 @@ export class Message extends Record {
 
     /** @param {import("models").Thread} thread the thread where the message is shown */
     canAddReaction(thread) {
-        return Boolean(!this.is_transient && this.thread?.can_react);
+        return Boolean(!this.is_transient && this.thread?.can_react && !this.thread.isArchived());
     }
 
     /** @param {import("models").Thread} thread the thread where the message is shown */
     canReplyTo(thread) {
         return (
+            !this.thread?.isArchived() &&
             ["discuss.channel", "mail.box"].includes(thread.model) &&
             this.message_type !== "user_notification"
         );
@@ -483,6 +485,7 @@ export class Message extends Record {
             mentionedChannels,
             mentionedPartners,
         });
+        const hadLink = this.hasLink;
         const data = await rpc("/mail/message/update_content", {
             attachment_ids: attachments
                 .concat(this.attachment_ids)
@@ -496,7 +499,7 @@ export class Message extends Record {
             ...this.thread.rpcParams,
         });
         this.store.insert(data, { html: true });
-        if (this.hasLink && this.store.hasLinkPreviewFeature) {
+        if ((hadLink || this.hasLink) && this.store.hasLinkPreviewFeature) {
             rpc("/mail/link_preview", { message_id: this.id }, { silent: true });
         }
         return data;
@@ -543,6 +546,7 @@ export class Message extends Record {
             attachment_ids: [],
             attachment_tokens: [],
             body: "",
+            subject: "",
             message_id: this.id,
             ...this.thread.rpcParams,
         };

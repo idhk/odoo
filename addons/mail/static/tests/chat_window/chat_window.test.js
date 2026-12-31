@@ -168,7 +168,7 @@ test("load messages from opening chat window from messaging menu", async () => {
 
 test("chat window: basic rendering", async () => {
     const pyEnv = await startServer();
-    pyEnv["discuss.channel"].create({ name: "General" });
+    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
     await start();
     await click(".o_menu_systray i[aria-label='Messages']");
     await click(".o-mail-NotificationItem");
@@ -194,6 +194,22 @@ test("chat window: basic rendering", async () => {
     await contains(".o-dropdown-item", { text: "Open in Discuss" });
     await contains(".o-dropdown-item", { text: "Notification Settings" });
     await contains(".o-dropdown-item", { text: "Call Settings" });
+    await click("[title='Open Actions Menu']");
+    await contains(".o-mail-ChatWindow-header .badge:contains(Archived)", { count: 0 });
+    pyEnv["discuss.channel"].write([channelId], { active: false });
+    await contains(".o-mail-ChatWindow-header .badge", { text: "Archived" });
+    await contains(".o-mail-ChatWindow-command", { count: 3 });
+    await contains("[title='Open Actions Menu']");
+    await contains("[title='Fold']");
+    await contains("[title*='Close Chat Window']");
+    await click("[title='Open Actions Menu']");
+    await contains(".o-mail-ChatWindow-command", { count: 9 });
+    await contains(".o-dropdown-item", { text: "Attachments" });
+    await contains(".o-dropdown-item", { text: "Pinned Messages" });
+    await contains(".o-dropdown-item", { text: "Members" });
+    await contains(".o-dropdown-item", { text: "Threads" });
+    await contains(".o-dropdown-item", { text: "Search Messages" });
+    await contains(".o-dropdown-item", { text: "Open in Discuss" });
 });
 
 test.skip("Fold state of chat window is sync among browser tabs", async () => {
@@ -272,6 +288,29 @@ test("chat window: open / close", async () => {
     await click(".o-mail-NotificationItem");
     await contains(".o-mail-ChatWindow");
     await assertSteps(["channel_fold/open"]);
+});
+
+test("chat window closed in a newer tab is closed in an older tab", async () => {
+    mockDate("2024-01-01 12:00:00");
+    const pyEnv = await startServer();
+    pyEnv["discuss.channel"].create({
+        channel_member_ids: [
+            Command.create({ fold_state: "open", partner_id: serverState.partnerId }),
+        ],
+    });
+    const env1 = await start({ asTab: true });
+    await contains(`${env1.selector} .o-mail-ChatWindow .o-mail-Thread`);
+    await click(`${env1.selector} .o-mail-ChatWindow-command[title='Fold']`);
+    await contains(`${env1.selector} .o-mail-ChatWindow`, { count: 0 });
+    await click(`${env1.selector} .o-mail-ChatBubble`);
+    await contains(`${env1.selector} .o-mail-ChatWindow .o-mail-Thread`);
+    mockDate("2024-01-01 12:01:00");
+    const env2 = await start({ asTab: true });
+    await contains(`${env2.selector} .o-mail-ChatWindow .o-mail-Thread`);
+    await click(`${env2.selector} .o-mail-ChatWindow-command[title*='Close Chat Window']`);
+    await contains(`${env2.selector} .o-mail-ChatWindow`, { count: 0 });
+    await contains(`${env1.selector} .o-mail-ChatWindow`, { count: 0 });
+    await contains(`${env1.selector} .o-mail-ChatBubble`, { count: 0 });
 });
 
 test("Open chatwindow as a non member", async () => {
@@ -418,6 +457,39 @@ test("Close emoji picker in chat window with ESCAPE does not also close the chat
     await click("button[aria-label='Emojis']");
     triggerHotkey("Escape");
     await contains(".o-EmojiPicker", { count: 0 });
+    await contains(".o-mail-ChatWindow");
+});
+
+test.tags("focus required");
+test("Closing seen-by dialog on ESCAPE should not close the chat window", async () => {
+    const pyEnv = await startServer();
+    const partnerId = pyEnv["res.partner"].create({ name: "Demo User" });
+    const channelId = pyEnv["discuss.channel"].create({
+        channel_type: "chat",
+        channel_member_ids: [
+            Command.create({ partner_id: serverState.partnerId, fold_state: "open" }),
+            Command.create({ partner_id: partnerId }),
+        ],
+    });
+    const messageId = pyEnv["mail.message"].create({
+        author_id: serverState.partnerId,
+        body: "Hello",
+        model: "discuss.channel",
+        res_id: channelId,
+    });
+    const [memberId] = pyEnv["discuss.channel.member"].search([
+        ["channel_id", "=", channelId],
+        ["partner_id", "=", partnerId],
+    ]);
+    pyEnv["discuss.channel.member"].write([memberId], {
+        seen_message_id: messageId,
+    });
+    await start();
+    await contains(".o-mail-ChatWindow");
+    await click(".o-mail-MessageSeenIndicator");
+    await contains(".o-mail-MessageSeenIndicatorDialog :focus");
+    triggerHotkey("Escape");
+    await contains(".o-mail-MessageSeenIndicatorDialog", { count: 0 });
     await contains(".o-mail-ChatWindow");
 });
 
@@ -1003,8 +1075,10 @@ test("mark as read when opening chat window", async () => {
     await contains(".o-mail-ChatWindow .o-mail-ChatWindow-header", { text: "bob" });
     // composer is focused by default, we remove that focus
     await contains(".o-mail-Composer-input:focus");
+    // focusing the composer marks the thread as read once it is loaded
+    await contains(".o-mail-Thread-empty", { text: "The conversation is empty." });
     document.querySelector(".o-mail-Composer-input").blur();
-    await contains(".o-mail-Composer-input:not(:focus");
+    await contains(".o-mail-Composer-input:not(:focus)");
     await withUser(bobUserId, () =>
         rpc("/mail/message/post", {
             post_data: {

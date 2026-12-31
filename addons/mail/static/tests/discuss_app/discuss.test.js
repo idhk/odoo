@@ -34,7 +34,7 @@ import {
 
 import { OutOfFocusService } from "@mail/core/common/out_of_focus_service";
 import { rpc } from "@web/core/network/rpc";
-import { runAllTimers } from "@odoo/hoot-dom";
+import { animationFrame, press, queryOne } from "@odoo/hoot-dom";
 
 describe.current.tags("desktop");
 defineMailModels();
@@ -87,6 +87,9 @@ test("can change the thread name of #general", async () => {
     await assertSteps(["/web/dataset/call_kw/discuss.channel/channel_rename"]);
     await contains(".o-mail-DiscussSidebarChannel:contains(special)");
     await contains("input.o-mail-Discuss-threadName:value(special)");
+    pyEnv["discuss.channel"].write([channelId], { active: false });
+    await contains(".o-mail-Composer-input", { count: 0 });
+    await contains("input.o-mail-Discuss-threadName:disabled");
 });
 
 test("can active change thread from messaging menu", async () => {
@@ -127,6 +130,8 @@ test("can change the thread description of #general", async () => {
     triggerHotkey("Enter");
     await assertSteps(["/web/dataset/call_kw/discuss.channel/channel_change_description"]);
     await contains("input.o-mail-Discuss-threadDescription:value(I want a burger today!)");
+    pyEnv["discuss.channel"].write([channelId], { active: false });
+    await contains("input.o-mail-Discuss-threadDescription:disabled");
 });
 
 test("Message following a notification should not be squashed", async () => {
@@ -580,7 +585,7 @@ test("sidebar: change active", async () => {
 
 test("sidebar: basic channel rendering", async () => {
     const pyEnv = await startServer();
-    pyEnv["discuss.channel"].create({ name: "General" });
+    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
     await start();
     await openDiscuss();
     await contains(".o-mail-DiscussSidebarChannel", { text: "General" });
@@ -592,6 +597,8 @@ test("sidebar: basic channel rendering", async () => {
     await contains(
         ".o-mail-DiscussSidebarChannel .o-mail-DiscussSidebarChannel-commands [title='Leave Channel']"
     );
+    pyEnv["discuss.channel"].write([channelId], { active: false });
+    await contains(".o-mail-DiscussSidebarChannel", { count: 0 });
 });
 
 test("channel become active", async () => {
@@ -694,7 +701,7 @@ test("default active id on mailbox", async () => {
 
 test("basic top bar rendering", async () => {
     const pyEnv = await startServer();
-    pyEnv["discuss.channel"].create({ name: "General" });
+    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
     await start();
     await openDiscuss();
     await contains("button:disabled", { text: "Mark all read" });
@@ -704,7 +711,13 @@ test("basic top bar rendering", async () => {
     await contains(".o-mail-Discuss-threadName", { value: "Starred" });
     await click(".o-mail-DiscussSidebarChannel", { text: "General" });
     await contains(".o-mail-Discuss-header button[title='Invite People']");
+    await contains(".o-mail-Discuss-header button[title='Notification Settings']");
     await contains(".o-mail-Discuss-threadName", { value: "General" });
+    await contains(".o-mail-Discuss-header .badge:contains(Archived)", { count: 0 });
+    pyEnv["discuss.channel"].write([channelId], { active: false });
+    await contains("[title='Invite People']", { count: 0 });
+    await contains("[title='Notification Settings']", { count: 0 });
+    await contains(".o-mail-Discuss-header .badge", { text: "Archived" });
 });
 
 test("rendering of inbox message", async () => {
@@ -1344,6 +1357,48 @@ test("out-of-focus notif takes new inbox messages into account", async () => {
     expect(titleService.current).toBe("(1) Inbox");
 });
 
+test("out-of-focus notif respects push subscription eligibility", async () => {
+    const pyEnv = await startServer();
+    pyEnv["res.users"].write(serverState.userId, { notification_type: "inbox" });
+    const partnerId = pyEnv["res.partner"].create({ name: "Hagrid" });
+    const userId = pyEnv["res.users"].create({ partner_id: partnerId });
+    patchWithCleanup(OutOfFocusService.prototype, {
+        async notify() {
+            expect.step("notification handled");
+            await super.notify(...arguments);
+        },
+        async hasServiceWorkInstalledAndPushSubscriptionActive() {
+            return true;
+        },
+        sendNotification() {
+            expect.step("send_notification");
+        },
+    });
+    onRpcBefore("/mail/data", async (args) => {
+        if (args.init_messaging) {
+            expect.step("init_messaging");
+        }
+    });
+    await start();
+    await openDiscuss();
+    await expect.waitForSteps(["init_messaging"]);
+    const adminId = serverState.partnerId;
+    const post = (author, message_type) =>
+        withUser(author, () =>
+            rpc("/mail/message/post", {
+                post_data: { body: "hello", partner_ids: [adminId], message_type },
+                thread_id: partnerId,
+                thread_model: "res.partner",
+            })
+        );
+    await post(userId, "comment");
+    await expect.waitForSteps(["notification handled"]);
+    await post(userId, "auto_comment");
+    await expect.waitForSteps(["notification handled", "send_notification"]);
+    await post(serverState.userId, "comment");
+    await expect.waitForSteps(["notification handled", "send_notification"]);
+});
+
 test("out-of-focus notif on needaction message in group chat contributes only once", async () => {
     const pyEnv = await startServer();
     pyEnv["res.users"].write(serverState.userId, { notification_type: "inbox" });
@@ -1541,7 +1596,10 @@ test("Thread avatar image is displayed in top bar of channels of type 'channel' 
     });
     await start();
     await openDiscuss(channelId);
-    await contains(".o-mail-Discuss-header .o-mail-Discuss-threadAvatar");
+    await contains(".o-mail-Discuss-header .o-mail-Discuss-threadAvatar .fa-pencil");
+    pyEnv["discuss.channel"].write([channelId], { active: false });
+    await contains(".o-mail-Discuss-threadAvatar");
+    await contains(".o-mail-Discuss-threadAvatar .fa-pencil", { count: 0 });
 });
 
 test("Partner IM status is displayed as thread icon in top bar of channels of type 'chat'", async () => {
@@ -2002,7 +2060,6 @@ test("restore thread scroll position", async () => {
 });
 
 test("Message shows up even if channel data is incomplete", async () => {
-    // Pass in only but not when bulk running tests
     const pyEnv = await startServer();
     await start();
     await openDiscuss();
@@ -2023,9 +2080,9 @@ test("Message shows up even if channel data is incomplete", async () => {
         ],
         channel_type: "chat",
     });
+    const subscribePromise = waitUntilSubscribe();
     getService("bus_service").forceUpdateChannels();
-    await runAllTimers();
-    await waitUntilSubscribe();
+    await subscribePromise;
     await withUser(correspondentUserId, () =>
         rpc("/discuss/channel/notify_typing", {
             is_typing: true,
@@ -2132,7 +2189,7 @@ test("Escape key should close the channel selector and focus the composer", asyn
     await contains(".o-mail-Composer-input:focus");
     await click("[title='Add or join a channel']");
     await contains(".o-discuss-ChannelSelector");
-    await triggerHotkey("escape");
+    await press("escape");
     await contains(".o-discuss-ChannelSelector", { count: 0 });
     await contains(".o-mail-Composer-input:focus");
 });
@@ -2146,6 +2203,52 @@ test("Escape key should focus the composer if it's not focused", async () => {
     await click("button[title='Pinned Messages']");
     triggerHotkey("escape");
     await contains(".o-mail-Composer-input:focus");
+});
+
+test("header fits a narrow content area", async () => {
+    const pyEnv = await startServer();
+    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
+    await start();
+    await openDiscuss(channelId);
+    await contains(".o-discuss-ChannelMemberList"); // wait for auto-open of this panel
+    await patchUiSize({ width: 800 });
+    await animationFrame();
+    const content = queryOne(".o-mail-Discuss-content");
+    expect(content.scrollWidth).toBe(content.clientWidth);
+    const description = queryOne(".o-mail-Discuss-threadDescription");
+    const actions = queryOne(".o-mail-Discuss-headerActions");
+    expect(description.getBoundingClientRect().right).toBeLessThan(
+        actions.getBoundingClientRect().left
+    );
+});
+
+test("long description does not truncate the parent channel name", async () => {
+    const pyEnv = await startServer();
+    const parentId = pyEnv["discuss.channel"].create({ name: "General" });
+    const subChannelId = pyEnv["discuss.channel"].create({
+        name: "Troubleshooting",
+        parent_channel_id: parentId,
+        description: "A description too long for the header. ".repeat(5),
+    });
+    await start();
+    await openDiscuss(subChannelId);
+    await contains(".o-discuss-ChannelMemberList"); // wait for auto-open of this panel
+    await patchUiSize({ width: 1400 });
+    await animationFrame();
+    const parentName = queryOne(".o-mail-Discuss-header span[title='General']");
+    expect(parentName.scrollWidth).toBe(parentName.clientWidth);
+});
+
+test("short description keeps the width of its text", async () => {
+    const pyEnv = await startServer();
+    const channelId = pyEnv["discuss.channel"].create({ name: "General", description: "Short" });
+    await start();
+    await openDiscuss(channelId);
+    await contains(".o-discuss-ChannelMemberList"); // wait for auto-open of this panel
+    await patchUiSize({ width: 1400 });
+    await animationFrame();
+    const description = queryOne(".o-mail-Discuss-threadDescription");
+    expect(description.offsetWidth).toBe(parseFloat(description.style.width));
 });
 
 test("Notification settings: basic rendering", async () => {

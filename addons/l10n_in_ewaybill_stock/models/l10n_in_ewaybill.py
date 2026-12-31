@@ -109,7 +109,8 @@ class Ewaybill(models.Model):
         ("1", "By Road"),
         ("2", "Rail"),
         ("3", "Air"),
-        ("4", "Ship or Ship Cum Road/Rail")
+        ("4", "Ship or Ship Cum Road/Rail"),
+        ('6', "Metro Rail"),
     ], string="Transportation Mode", copy=False, tracking=True, default="1")
 
     # Vehicle Number and Type required when transportation mode is By Road.
@@ -492,8 +493,10 @@ class Ewaybill(models.Model):
         return fields.Datetime.to_string(utc_time)
 
     @api.model
-    def _get_partner_state_code(self, partner):
-        return int(partner.state_id.l10n_in_tin) if partner.country_id.code == "IN" else 99
+    def _get_partner_state_code(self, partner, is_to_state=False):
+        if partner.country_id.code != "IN" or (is_to_state and partner.l10n_in_gst_treatment == "special_economic_zone"):
+            return 99
+        return int(partner.state_id.l10n_in_tin)
 
     def _l10n_in_tax_details(self):
         tax_details = {
@@ -585,7 +588,7 @@ class Ewaybill(models.Model):
 
         def prepare_details(key_paired_function, partner_detail):
             return {
-                f"{place}{key}": fun(partner)
+                f"{place}{key}": fun(partner, place) if key == "StateCode" else fun(partner)
                 for key, fun in key_paired_function
                 for place, partner in partner_detail
             }
@@ -602,13 +605,13 @@ class Ewaybill(models.Model):
                 ),
                 "transDistance": str(self.distance),
                 "docNo": self.document_number,
-                "docDate": (self.document_date or fields.Datetime.now()).strftime("%d/%m/%Y"),
+                "docDate": fields.Date.context_today(self.with_context(tz='Asia/Kolkata'), self.document_date).strftime("%d/%m/%Y"),
                 # bill details
                 **prepare_details(
                     key_paired_function={
                         'Gstin': lambda p: p.commercial_partner_id.vat or "URP",
                         'TrdName': lambda p: p.commercial_partner_id.name,
-                        'StateCode': self._get_partner_state_code,
+                        'StateCode': lambda p, place: self._get_partner_state_code(p, is_to_state=place == 'to'),
                     }.items(),
                     partner_detail={'from': self.partner_bill_from_id, 'to': self.partner_bill_to_id}.items()
                 ),
@@ -629,6 +632,25 @@ class Ewaybill(models.Model):
             ewaybill_json["subSupplyDesc"] = self.type_description
         return ewaybill_json
 
+    def _get_transportation_details(self):
+        """Return the transportation details that apply to the selected mode,
+        keyed as in the e-waybill JSON.
+
+        The form hides the vehicle details unless the mode is road or ship, and
+        the transport document details when no mode is set, but the values
+        typed before the mode changed stay stored. Hidden values are returned
+        as False so they never reach the e-waybill.
+        """
+        self.ensure_one()
+        has_vehicle = self.mode in ('1', '4')
+        doc_date = self.mode and self.transportation_doc_date
+        return {
+            "transDocNo": self.mode and self.transportation_doc_no,
+            "transDocDate": doc_date and doc_date.strftime("%d/%m/%Y"),
+            "vehicleNo": has_vehicle and self.vehicle_no,
+            "vehicleType": has_vehicle and self.vehicle_type,
+        }
+
     def _prepare_ewaybill_transportation_json_payload(self):
         # only pass transporter details when value is exist
         return dict(
@@ -636,10 +658,7 @@ class Ewaybill(models.Model):
                 "transporterId": self.transporter_id.vat,
                 "transporterName": self.transporter_id.name,
                 "transMode": self.mode,
-                "transDocNo": self.transportation_doc_no,
-                "transDocDate": self.transportation_doc_date and self.transportation_doc_date.strftime("%d/%m/%Y"),
-                "vehicleNo": self.vehicle_no,
-                "vehicleType": self.vehicle_type,
+                **self._get_transportation_details(),
             }.items())
         )
 

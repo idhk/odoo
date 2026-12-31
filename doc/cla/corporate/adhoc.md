@@ -54,3 +54,6 @@ Victoria Halac hav@adhoc.inc https://github.com/hav-adhoc
 Manuela Cepeda cem@adhoc.inc https://github.com/cem-adhoc
 Lara Valeri lav@adhoc.inc https://github.com/lav-adhoc
 Juan Ignacio Rivero jr@adhoc.inc https://github.com/Jradhoc
+Luciano Esperlazza les@adhoc.inc https://github.com/les-adhoc
+Andrés Zacchino az@adhoc.inc https://github.com/az-adhoc
+Diego Bollini dib@adhoc.inc https://github.com/dib-adhoc

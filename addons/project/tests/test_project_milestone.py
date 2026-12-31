@@ -38,6 +38,16 @@ class TestProjectMilestone(TestProjectCommon):
             project_form.name = 'My Mouses Project'
             self.assertTrue(project_form.allow_milestones, 'New projects allow_milestones should be True by default.')
 
+    def test_next_milestone_ordered_by_deadline(self):
+        self.milestone_pigs.deadline = '2100-02-01'
+        earlier_milestone = self.env['project.milestone'].create({
+            'name': 'Earlier Milestone',
+            'project_id': self.project_pigs.id,
+            'deadline': '2100-01-01',
+        })
+
+        self.assertEqual(self.project_pigs.next_milestone_id, earlier_milestone)
+
     def test_change_project_in_task(self):
         """ Test when a task is linked to a milestone and when we change its project the milestone is removed (and
             we fallback on the parent milestone if it belongs to the same project)
@@ -345,3 +355,71 @@ class TestProjectMilestone(TestProjectCommon):
         self.assertEqual(self.task_1.milestone_id, extra_milestone_pigs)
         self.assertEqual(task_2.milestone_id, self.milestone_pigs,
                          "The child milestone should not be updated if it is closed.")
+
+    def test_set_milestone_on_tasks_from_different_projects(self):
+        """ Setting a milestone on several tasks at once (e.g. list multi-edit) where some tasks
+            belong to another project than the milestone should not crash and should propagate the
+            milestone to the sub-tasks of the valid tasks, as when writing on a single task.
+        """
+        extra_milestone_pigs = self.env['project.milestone'].create({
+            'name': 'Extra Milestone Pigs',
+            'project_id': self.project_pigs.id,
+        })
+        self.task_1.milestone_id = extra_milestone_pigs
+        task_goats = self.env['project.task'].create({
+            'name': 'Goats Task',
+            'project_id': self.project_goats.id,
+        })
+        subtask_without_milestone, subtask_same_milestone = self.env['project.task'].create([{
+            'name': 'Sub-task without milestone',
+            'project_id': self.project_pigs.id,
+            'parent_id': self.task_1.id,
+        }, {
+            'name': 'Sub-task with the parent milestone',
+            'project_id': self.project_pigs.id,
+            'parent_id': self.task_1.id,
+            'milestone_id': extra_milestone_pigs.id,
+        }])
+
+        (self.task_1 + task_goats).write({'milestone_id': self.milestone_pigs.id})
+
+        self.assertEqual(self.task_1.milestone_id, self.milestone_pigs)
+        self.assertFalse(task_goats.milestone_id, "The milestone belongs to another project, it should be reset.")
+        self.assertEqual(subtask_without_milestone.milestone_id, self.milestone_pigs,
+                         "The milestone of the parent task should be set on its sub-tasks without milestone.")
+        self.assertEqual(subtask_same_milestone.milestone_id, self.milestone_pigs,
+                         "The sub-task sharing the previous milestone of its parent should follow the parent.")
+
+    def test_import_tasks_milestone_from_current_project(self):
+        """ Importing tasks from a project should link the milestone of that project,
+            creating them there if they only exist in another project.
+        """
+        Task = self.env['project.task'].with_context(
+            import_file=True,
+            default_project_id=self.project_goats.id,
+            name_create_enabled_fields={'milestone_id': True},
+        )
+
+        # 'Test Milestone' only exists in project Pigs: a new milestone is created in Goats
+        result = Task.load(['name', 'milestone_id'], [['Imported Task 1', 'Test Milestone']])
+        self.assertFalse(result['messages'])
+        milestone_goats = Task.browse(result['ids']).milestone_id
+        self.assertNotEqual(
+            milestone_goats,
+            self.milestone_pigs,
+            "The milestone of another project with the same name should not be reused.",
+        )
+        self.assertEqual(
+            milestone_goats.project_id,
+            self.project_goats,
+            "The milestone should be created in the project the tasks are imported into.",
+        )
+
+        # 'Test Milestone' now exists in both projects: the one of Goats is linked
+        result = Task.load(['name', 'milestone_id'], [['Imported Task 2', 'Test Milestone']])
+        self.assertFalse(result['messages'])
+        self.assertEqual(
+            Task.browse(result['ids']).milestone_id,
+            milestone_goats,
+            "The milestone of the current project should be linked, not the one with the same name from another project.",
+        )

@@ -360,18 +360,25 @@ class Website(models.Model):
                 # This can only happen when the pricelist is the public user pricelist and this pricelist is not in the available pricelist for this localization
                 # If the user is signed in, and has a special pricelist (different than the public user pricelist),
                 # then this special pricelist is amongs these available pricelists, and therefore it won't fall in this case.
-                pricelist = available_pricelists[0]
+                # A pricelist requiring a promotional code is never chosen by default: if there is no
+                # other one, keep the pricelist as if none was available.
+                pricelist = (
+                    available_pricelists.filtered(lambda pl: not pl._requires_promo_code())[:1]
+                    or pricelist
+                )
 
         return pricelist
 
     def sale_product_domain(self):
-        website_domain = self.get_current_website().website_domain()
+        website = self or self.get_current_website()
+        website_domain = website.website_domain()
         if not self.env.user._is_internal():
             website_domain = expression.AND([website_domain, [
                 ('is_published', '=', True),
                 ('service_tracking', 'in', self.env['product.template']._get_saleable_tracking_types()),
             ]])
-        return expression.AND([self._product_domain(), website_domain])
+        company_domain = [('company_id', 'in', [False, website.company_id.id])]
+        return expression.AND([self._product_domain(), website_domain, company_domain])
 
     def _product_domain(self):
         return [('sale_ok', '=', True)]
@@ -451,7 +458,10 @@ class Website(models.Model):
             request.session['website_sale_cart_quantity'] = sale_order_sudo.cart_quantity
 
         # check for change of partner_id ie after signup
-        if partner_sudo.id not in (sale_order_sudo.partner_id.id, self.partner_id.id):
+        if (
+            sale_order_sudo.state == 'draft'
+            and partner_sudo.id not in (sale_order_sudo.partner_id.id, self.partner_id.id)
+        ):
             sale_order_sudo._update_address(partner_sudo.id, ['partner_id'])
 
         return sale_order_sudo
@@ -465,7 +475,7 @@ class Website(models.Model):
 
         return {
             'company_id': self.company_id.id,
-            'fiscal_position_id': self.fiscal_position_id.id,
+            **(self.is_public_user() and {'fiscal_position_id': self.fiscal_position_id.id} or {}),
             'partner_id': partner_sudo.id,
             'pricelist_id': self.pricelist_id.id,
             'team_id': self.salesteam_id.id,

@@ -9,7 +9,7 @@
 # Wil Odoo, 2025
 # Erwin van der Ploeg <erwin@odooexperts.nl>, 2025
 # Manon Rondou, 2025
-# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025.
+# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025, 2026.
 # Bren Driesen <brdri@odoo.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
 # MAHAMADASIF ANSARI <maan@odoo.com>, 2026.
@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-16 16:38+0000\n"
-"PO-Revision-Date: 2026-03-06 13:15+0000\n"
+"PO-Revision-Date: 2026-12-18 15:34+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/base/nl/>\n"
 "Language: nl\n"
@@ -26,7 +26,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_at_reports
@@ -187,8 +187,8 @@ msgstr ""
 "versleutelde SSL/TLS-verbinding.\n"
 "Dit kan worden gebruikt om eenvoudig op e-mail gebaseerde workflows te maken "
 "voor veel Odoo-documenten met e-mail, zoals:\n"
-"-------------------------------------------------- "
-"-------------------------------------------------- ------\n"
+"-------------------------------------------------- -------------------------------------------------- ------"
+"\n"
 "    * CRM-leads/kansen\n"
 "    * CRM-claims\n"
 "    * Projectproblemen\n"
@@ -294,6 +294,84 @@ msgid ""
 "\n"
 "**Købskonto:**      4010 Restaurationsbesøg\n"
 msgstr ""
+"\n"
+"\n"
+"Lokalisatiemodule voor Denemarken\n"
+"===============================\n"
+"\n"
+"Dit is de module om het **rekeningschema voor Denemarken** te beheren. Zowel "
+"voor eenmanszaken als I/S, IVS, ApS en A/S\n"
+"\n"
+"**Modulet opsætter:**\n"
+"\n"
+"- **Dansk kontoplan**\n"
+"\n"
+"- Dansk moms\n"
+"        - 25 % moms\n"
+"        - Restaurationsmoms 6,25 %\n"
+"        - Omvendt betalingspligt\n"
+"\n"
+"- Konteringsgrupper\n"
+"        - EU (Virksomhed)\n"
+"        - EU (Privat)\n"
+"        - Tredjelande\n"
+"\n"
+"- Finansrapporter\n"
+"        - Resultatopgørelse\n"
+"        - Balance\n"
+"        - Momsafregning\n"
+"            - Afregning\n"
+"            - Rubrik A, B og C\n"
+"\n"
+"- **Anglo-saksisk regnskabsmetode**\n"
+"\n"
+".\n"
+"\n"
+"Produktopsætning:\n"
+"=================\n"
+"\n"
+"**Vare**\n"
+"\n"
+"**Salgsmoms:**      Salgsmoms 25 %\n"
+"\n"
+"**Salgskonto:**     1.010 Salg af varer inkl. moms\n"
+"\n"
+"**Købsmoms:**       Købsmoms 25 %\n"
+"\n"
+"**Købskonto:**      2.010 Direkte vareomkostninger inkl. moms\n"
+"\n"
+".\n"
+"\n"
+"**Ydelse**\n"
+"\n"
+"**Salgsmoms:**      Salgsmoms 25 %, ydelser\n"
+"\n"
+"**Salgskonto:**     1.011 Salg af ydelser inkl. moms\n"
+"\n"
+"**Købsmoms:**       Købsmoms 25 %, ydelser\n"
+"\n"
+"**Købskonto:**      2.011 Direkte omkostninger ydelser inkl. moms\n"
+"\n"
+".\n"
+"\n"
+"**Vare med omvendt betalingspligt**\n"
+"\n"
+"**Salgsmoms:**      Salg med omvendt betalingspligt\n"
+"\n"
+"**Salgskonto:**     1.012 Salg af varer ekskl. moms\n"
+"\n"
+"**Købsmoms:**       Køb med omvendt betalingspligt\n"
+"\n"
+"**Købskonto:**      2.012 Direkte vareomkostninger ekskl. moms\n"
+"\n"
+"\n"
+".\n"
+"\n"
+"**Restauration**\n"
+"\n"
+"**Købsmoms:**       Restaurationsmoms 6,25 %, købsmoms\n"
+"\n"
+"**Købskonto:**      4010 Restaurationsbesøg\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_do
@@ -1257,7 +1335,8 @@ msgstr ""
 "\n"
 "Deze module is gebaseerd op een niet-ondersteunde module van Frankrijk. Houd "
 "er rekening mee dat we deze module niet ondersteunen.\n"
-"--------------------------------------------------------------------------------------------------------\n"
+"--------------------------------------------------------------------------------------------------------"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_hk_hr_payroll_account
@@ -1492,7 +1571,7 @@ msgid ""
 "==================\n"
 msgstr ""
 "\n"
-"Boekhouding importeren\n"
+"Importeren in Boekhouding\n"
 "==================\n"
 
 #. module: base
@@ -2384,8 +2463,8 @@ msgstr ""
 "\n"
 "- het aan de website gekoppelde bedrijf is Mexicaans\n"
 "- de optie 'automatische_factuur' is ingeschakeld in de website-instellingen "
-"(\"Genereer de factuur automatisch wanneer de online betaling is "
-"bevestigd\")\n"
+"(\"Genereer de factuur automatisch wanneer de online betaling is bevestigd\")"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_crm
@@ -3402,8 +3481,8 @@ msgstr ""
 "met het ONSS-bestand (.pem). Op een UNIX\n"
 "  systeem, kun je de volgende opdrachten gebruiken:\n"
 "\n"
-"  - PFX -> CRT: openssl pkcs12 -in mijn_cert.pfx -uit mijn_cert.crt -nokeys "
-"-clcerts\n"
+"  - PFX -> CRT: openssl pkcs12 -in mijn_cert.pfx -uit mijn_cert.crt -nokeys -"
+"clcerts\n"
 "\n"
 "  - CRT -> CER: openssl x509 -inform pem -in my_cert.crt -outform der -out "
 "my_cert.cer\n"
@@ -3849,16 +3928,16 @@ msgstr ""
 "met het ONSS-bestand (.pem). Op een UNIX\n"
 "  systeem, kun je de volgende opdrachten gebruiken:\n"
 "\n"
-"  - PFX -> CRT: openssl pkcs12 -in mijn_cert.pfx -uit mijn_cert.crt -nokeys "
-"-clcerts\n"
+"  - PFX -> CRT: openssl pkcs12 -in mijn_cert.pfx -uit mijn_cert.crt -nokeys -"
+"clcerts\n"
 "\n"
 "  - CRT -> CER: openssl x509 -inform pem -in my_cert.crt -outform der -out "
 "my_cert.cer\n"
 "\n"
 "  - PFX -> PEM: openssl pkcs12 -in mijn_cert.pfx -uit mijn_cert.pem -nodes\n"
 "\n"
-"  - PFX -> SLEUTEL: openssl pkcs12 -in mijn_cert.pfx -uit mijn_cert.key "
-"-nocerts\n"
+"  - PFX -> SLEUTEL: openssl pkcs12 -in mijn_cert.pfx -uit mijn_cert.key -"
+"nocerts\n"
 "\n"
 "- Voordat je gebruik kunt maken van de webdienst REST van de sociale "
 "zekerheid, moet je een account aanmaken\n"
@@ -4241,6 +4320,9 @@ msgid ""
 "Bridge module to support the debit notes (nota di debito - NDD) by adding "
 "debit note fields.\n"
 msgstr ""
+"\n"
+"Brugmodule om de debetnota's (nota di debito - NDD) te ondersteunen door "
+"velden voor debetnota's toe te voegen.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_base_automation_hr_contract
@@ -4390,8 +4472,8 @@ msgstr ""
 "* Letse banklijst.\n"
 "\n"
 "auteur is Allegro IT (bezoek voor meer informatie https://www.allegro.lv)\n"
-"co-auteur is Chick.Farm (bezoek voor meer informatie https://"
-"www.myacc.cloud)\n"
+"co-auteur is Chick.Farm (bezoek voor meer informatie https://www.myacc.cloud)"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_lt
@@ -5917,7 +5999,8 @@ msgid ""
 "Employee payslips will be automatically integrated to the Document app.\n"
 msgstr ""
 "\n"
-"Loonstroken werknemer worden automatisch geïntegreerd in de Document-app.\n"
+"Loonstroken van werknemers worden automatisch geïntegreerd in de Documenten-"
+"app.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_documents_l10n_ch_hr_payroll
@@ -5927,7 +6010,7 @@ msgid ""
 "Document app.\n"
 msgstr ""
 "\n"
-"De individuele accountformulieren van medewerkers worden automatisch "
+"De individuele rekeningformulieren van werknemers worden automatisch "
 "geïntegreerd in de Documenten-app.\n"
 
 #. module: base
@@ -6077,6 +6160,10 @@ msgid ""
 "Extension for Poland - Accounting to add support for taxable supply date\n"
 "========================================================================\n"
 msgstr ""
+"\n"
+"Uitbreiding voor Polen - Boekhouding, om ondersteuning toe te voegen voor de "
+"datum van belastbare handeling\n"
+"========================================================================\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_generator_sale
@@ -6290,8 +6377,8 @@ msgstr ""
 "----------\n"
 "\n"
 "In staat zijn om dagboeken aan te maken in Odoo om elektronische "
-"klantfacturen te maken en vervolgens te rapporteren aan AFIP (via "
-"webserices).\n"
+"klantfacturen te maken en vervolgens te rapporteren aan AFIP (via webserices)"
+".\n"
 "De beschikbare opties zijn:\n"
 "\n"
 "    * Elektronische factuur - webservice\n"
@@ -6655,8 +6742,8 @@ msgstr ""
 "die\n"
 "de minimumvereisten vertegenwoordigen om een bedrijf in Ecuador te runnen in "
 "overeenstemming\n"
-"met de lokale regelgevende instanties, zoals de Ecuadoraanse belastingdienst "
-"-SRI- en de \n"
+"met de lokale regelgevende instanties, zoals de Ecuadoraanse "
+"belastingdienst -SRI- en de \n"
 "Toezicht op bedrijven -Super Intendencia de Compañías-\n"
 "\n"
 "Volg de volgende configuratiestappen:\n"
@@ -7396,8 +7483,8 @@ msgstr ""
 "meerdere bedrijven met hetzelfde GST-nummer, voer stap 1 dan alleen uit voor "
 "het eerste bedrijf.\n"
 "\n"
-"Raadpleeg dit document voor het aanmaken van een API-gebruikersnaam en "
-"-wachtwoord: <https://service.odoo.co.in/einvoice_create_api_user>\n"
+"Raadpleeg dit document voor het aanmaken van een API-gebruikersnaam en -"
+"wachtwoord: <https://service.odoo.co.in/einvoice_create_api_user>\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_in_edi_ewaybill
@@ -7444,6 +7531,12 @@ msgid ""
 "transport\n"
 "modes classified as Air or Sea in the e-Way Bill system.\n"
 msgstr ""
+"\n"
+"India - E-waybill-verzendhavens\n"
+"====================================\n"
+"Een nieuwe module voor het beheer van Indiase havencodes, specifiek voor\n"
+"vervoerswijzen die in het e-Way Bill-systeem zijn geclassificeerd als Lucht "
+"of Zee.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_in
@@ -8447,6 +8540,11 @@ msgid ""
 "-Profit and Loss\n"
 "-Balance Sheet\n"
 msgstr ""
+"\n"
+"Boekhoudkundige rapporten voor Mauritanië.\n"
+"====================================================\n"
+"-Winst- en verliesrekening\n"
+"-Balansrekening\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_mr
@@ -8455,6 +8553,9 @@ msgid ""
 "Mauritania basic package that contains the chart of accounts, the taxes, tax "
 "reports, etc.\n"
 msgstr ""
+"\n"
+"Basispakket voor Mauritanië met grootboekschema, belastingen, "
+"belastingaangiften, enz.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_mx_hr_payroll
@@ -8629,13 +8730,13 @@ msgid ""
 "associated to every resource. It also manages the leaves of every resource.\n"
 msgstr ""
 "\n"
-"Module voor resource management.\n"
+"Module voor het beheer van resources.\n"
 "===============================\n"
 "\n"
-"Een bron stelt iets voor dat kan gepland worden (een ontwikkelaar op een "
-"taak of een werkplek op een productieorder). Deze module beheert een "
-"resource kalender gekoppeld aan resources. Het beheert ook de bladeren van "
-"elk middel.\n"
+"Een resource is iets dat geboekt/ingepland kan worden (een ontwikkelaar op "
+"een taak of een werkplek op een productieorder). Deze module beheert een "
+"resourcekalender gekoppeld aan resources. Het beheert ook de afwezigheden "
+"van elk resource.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_se_sie4_export
@@ -8862,8 +8963,8 @@ msgstr ""
 "\n"
 "Zodra het is gedefinieerd, kun je automatisch elke dag terugroepacties "
 "afdrukken door eenvoudig op het menu te klikken:\n"
-"-------------------------------------------------- "
-"-------------------------------------------------- --\n"
+"-------------------------------------------------- -------------------------------------------------- --"
+"\n"
 "    Betalingsopvolging / E-mail en brieven verzenden\n"
 "\n"
 "Het zal een PDF genereren / e-mails verzenden / activiteiten instellen "
@@ -8887,8 +8988,8 @@ msgstr ""
 "======================================\n"
 "\n"
 "Verbeter de functie voor het importeren van bankafschriften ter "
-"ondersteuning van het door SEPA aanbevolen Cash Management-formaat "
-"(CAMT.053).\n"
+"ondersteuning van het door SEPA aanbevolen Cash Management-formaat (CAMT.053)"
+".\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_be_coda
@@ -9911,6 +10012,10 @@ msgid ""
 "============================\n"
 "Submit your Tax Reports to the Danish tax authorities\n"
 msgstr ""
+"\n"
+"RSU Denemarken Lokalisatie.\n"
+"============================\n"
+"Dien je belastingaangiften in bij de Deense belastingdienst\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_hr_payroll_expense
@@ -9939,13 +10044,12 @@ msgid ""
 "on the expense.\n"
 msgstr ""
 "\n"
-"Factureer declaraties\n"
+"Onkosten van werknemers doorfactureren\n"
 "==========================\n"
 "\n"
-"Maak een aantal producten waarvoor je de declaraties opnieuw kunt "
-"factureren.\n"
-"Met deze module kun je de declaraties factureren aan klanten, dit door de "
-"verkooporder in te stellen op de declaratie.\n"
+"Maak een aantal producten waarvoor je de onkosten kunt doorfactureren.\n"
+"Met deze module kun je de onkosten doorfactureren aan klanten door de "
+"verkooporder toe te voegen aan de onkost.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_helpdesk_repair
@@ -10480,8 +10584,8 @@ msgstr ""
 "    * Definieert belastingrapporten mod 111, 115 en 303\n"
 "\n"
 "5.3: Belastingen bijwerken vanaf Q4 2024 volgens BOE-A-2024-12944 "
-"(Koninklijk Besluit 4/2024) https://www.boe.es/buscar/act.php?id=BOE-"
-"A-2024-12944\n"
+"(Koninklijk Besluit 4/2024) https://www.boe.es/buscar/act.php?id=BOE-A-2024-"
+"12944\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_sale_renting
@@ -10626,8 +10730,8 @@ msgstr ""
 "\n"
 "Zwitserse lokalisatie\n"
 "==================\n"
-"Deze module bepaalt een grootboekschema voor Zwitserland (Swiss PME/KMU "
-"2015), de belastingen en maakt het mogelijk een QR-code te genereren bij het "
+"Deze module bepaalt een grootboekschema voor Zwitserland (Swiss PME/KMU 2015)"
+", de belastingen en maakt het mogelijk een QR-code te genereren bij het "
 "afdrukken van een factuur of het verzenden ervan per e-mail. \n"
 "De QR-factuur wordt bij de factuur gevoegd en vergemakkelijkt de betaling.\n"
 "\n"
@@ -10694,8 +10798,8 @@ msgstr ""
 "\n"
 "Taiwan - E-facturatie\n"
 "=====================\n"
-"Met deze module kan de gebruiker zijn facturen naar het Ecpay-systeem sturen."
-"\n"
+"Met deze module kan de gebruiker zijn facturen naar het Ecpay-systeem "
+"sturen.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_appointment_hr
@@ -10709,8 +10813,8 @@ msgstr ""
 "\n"
 "Houd bij het plannen van afspraken rekening met het werkrooster "
 "(ziekteverzuim, deeltijds, ...) van werknemers\n"
-"-------------------------------------------------- "
-"-------------------------------------------------- ----------\n"
+"-------------------------------------------------- -------------------------------------------------- ----------"
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_tz_account
@@ -11047,7 +11151,8 @@ msgstr ""
 "art. 286, I. 3° bis that stipulates certain criteria concerning the "
 "inalterability, security, storage and archiving of data related to sales to "
 "private individuals (B2C).\n"
-"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n"
+"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+"\n"
 "\n"
 "Install it if you use the Point of Sale app to sell to individuals.\n"
 "\n"
@@ -11933,6 +12038,12 @@ msgid ""
 "categorisation of products sold to be included in the details of the line of "
 "an invoice.\n"
 msgstr ""
+"\n"
+"Dit is de module om het CPV-identificatienummer (Common Procurement "
+"Vocabulary) aan producten toe te voegen.\n"
+"Het Roemeense CIUS-RO-formaat vereist in sommige gevallen dat de precieze "
+"categorisering van verkochte producten wordt opgenomen in de details van de "
+"factuurregel.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_ro
@@ -12407,16 +12518,14 @@ msgstr ""
 "Deze module voegt de vereiste basiscode toe voor een volledig geïntegreerd "
 "klantenportaal.\n"
 "Het bevat de basiscontrollerklasse en basissjablonen. Zakelijke add-ons\n"
-"zullen hun specifieke sjablonen en controllers toevoegen om de klant uit te "
-"breiden\n"
-"portaal.\n"
+"voegen hun specifieke sjablonen en controllers toe om het klantenportaal uit "
+"te breiden.\n"
 "\n"
-"Deze module bevat de meeste code die afkomstig is van odoo v10 "
-"website_portal. Doel\n"
+"Deze module bevat het merendeel van de code uit odoo v10 website_portal. Het "
+"doel\n"
 "van deze module is om de weergave van een klantenportaal mogelijk te maken "
 "zonder\n"
-"een afhankelijkheid van mogelijkheden voor het bewerken en aanpassen van "
-"websites."
+"afhankelijkheid van mogelijkheden voor websitebewerking en -aanpassing."
 
 #. module: base
 #: model:ir.module.module,description:base.module_account_qr_code_sepa
@@ -12486,8 +12595,8 @@ msgstr ""
 "popis_struktury_detail.faces?zkratka=DPHSHV\n"
 "\n"
 "3. Belastingrapport (XML-export). Bekijk voor meer informatie: https://"
-"adisspr.mfcr.cz/dpr/adis/idpr_pub/epo2_info/popis_struktury_detail.faces?"
-"zkratka=DPHDP3\n"
+"adisspr.mfcr.cz/dpr/adis/idpr_pub/epo2_info/"
+"popis_struktury_detail.faces?zkratka=DPHDP3\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_approvals_purchase
@@ -12762,9 +12871,8 @@ msgstr ""
 "chequepapier.\n"
 "Je kunt de uitvoer configureren (lay-out, informatie op de stubs, enz.) in "
 "de bedrijfsinstellingen en het nummerbeheer \n"
-"van de cheques regelen "
-"(indien je voorgedrukte cheques zonder nummers gebruikt) in de "
-"dagboekinstellingen.\n"
+"van de cheques regelen (indien je voorgedrukte cheques zonder nummers "
+"gebruikt) in de dagboekinstellingen.\n"
 "\n"
 "Ondersteunde formaten\n"
 "-----------------\n"
@@ -13079,8 +13187,8 @@ msgid ""
 "appropriate views and selling choices.\n"
 msgstr ""
 "\n"
-"Met deze module kun je huurproducten in je e-commerce verkopen\n"
-"passende opvattingen en verkoopkeuzes.\n"
+"Met deze module kun je huurproducten in je e-commerce verkopen met\n"
+"en juiste weergaven en verkoopopties.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_sale_subscription
@@ -13100,6 +13208,9 @@ msgid ""
 "This module also provides the possibility to generate the JPK_KR_PD in xml, "
 "for Poland.\n"
 msgstr ""
+"\n"
+"Deze module biedt ook de mogelijkheid om het JPK_KR_PD in xml te genereren "
+"voor Polen.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_hr_hourly_cost
@@ -13141,8 +13252,8 @@ msgid ""
 "Install this if you are using the Point of Sale app in Argentina.\n"
 msgstr ""
 "\n"
-"Deze module brengt de technische vereisten voor de Argentijnse "
-"regelgeving. \n"
+"Deze module brengt de technische vereisten voor de Argentijnse regelgeving. "
+"\n"
 "Installeer deze als je de Kassa-applicatie gebruikt in Argentinië.\n"
 "\n"
 
@@ -13226,8 +13337,8 @@ msgid ""
 "can be verified to make sure the code has not been tampered with.\n"
 msgstr ""
 "\n"
-"Deze module certificeert het kassasysteem bij het LNE "
-"(Laboratoire national de métrologie et d'essais),\n"
+"Deze module certificeert het kassasysteem bij het LNE (Laboratoire national "
+"de métrologie et d'essais),\n"
 "een wettelijke vereiste in bepaalde EU-landen. Het dwingt bepaalde "
 "instellingen af en levert een controlesom die\n"
 "kan worden geverifieerd om er zeker van te zijn dat er niet met de code is "
@@ -13333,10 +13444,10 @@ msgstr ""
 "\n"
 "Deze module maakt het mogelijk om de D.406-aangifte vanuit Odoo te "
 "genereren.\n"
-"De D.406-aangifte is een XML-bestand in het SAF-T-formaat dat door Roemeense "
-"bedrijven wordt aangemaakt\n"
-"moeten maandelijks of driemaandelijks worden ingediend, afhankelijk van hun "
-"btw-aangifteperiode.\n"
+"De D.406-aangifte is een XML-bestand in het SAF-T-formaat dat Roemeense "
+"bedrijven\n"
+"maandelijks of driemaandelijks moeten indienen, afhankelijk van hun btw-"
+"aangifteperiode.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_stock_barcode
@@ -13448,6 +13559,18 @@ msgid ""
 "    3.Configuration of withholding reasons and exemption reasons\n"
 "    4.Addition of Tax Offices.\n"
 msgstr ""
+"\n"
+"Deze module verbetert de basisintegratie van Nilvera door extra "
+"factuurscenario's en -types toe te voegen die nodig zijn voor naleving van "
+"de Turkse regelgeving voor elektronische facturatie.\n"
+"\n"
+"Functies zijn onder meer:\n"
+"    1.Ondersteuning voor factuurscenario's: Basis, Export en "
+"Overheidssector\n"
+"    2.Ondersteuning voor factuurtypes: Verkoop, Inhouding, Belastingvrij en "
+"Geregistreerd voor export\n"
+"    3.Configuratie van redenen voor inhouding en vrijstelling\n"
+"    4.Toevoeging van belastingdiensten.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_ch_hr_payroll_elm_transmission_5_3
@@ -13495,10 +13618,10 @@ msgid ""
 "The service is provided by the In App Purchase Odoo platform.\n"
 msgstr ""
 "\n"
-"Deze module geeft een framewerk voor SMS tekst berichten\n"
+"Deze module geeft een framework voor sms-berichten\n"
 "----------------------------------------------------\n"
 "\n"
-"De dienst wordt verzorgd door het In App Aankopen Odoo platform..\n"
+"De dienst wordt verzorgd door het Odoo-platform voor in-app aankopen.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_contacts
@@ -13930,6 +14053,12 @@ msgid ""
 "       1. Adds support for different invoice types and payment methods.\n"
 "       2. Introduces demo mode.\n"
 msgstr ""
+"\n"
+"Deze module verbetert de Jordaanse E-facturatie (JoFotara) op de volgende "
+"punten:\n"
+"       1. Voegt ondersteuning toe voor verschillende factuurtypes en "
+"betaalmethoden.\n"
+"       2. Introduceert een demomodus.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_my_edi_extended
@@ -15074,17 +15203,17 @@ msgstr ""
 "\n"
 "WMS boekhoudmodule\n"
 "======================\n"
-"Deze module maakt de link tussen de modules 'Voorraad' en 'Boekhouding' en "
+"Deze module is de brug tussen de modules 'Voorraad' en 'Boekhouding' en "
 "staat je toe om financiële boekingen te maken om je voorraad te waarderen\n"
 "\n"
 "Hoofdeigenschappen\n"
 "------------\n"
 "* Voorraadwaardering (periodiek of automatisch)\n"
-"* Factuur vanuit levering\n"
+"* Factuur vanuit picking\n"
 "\n"
-"Dashboard / Rapportages van magazijnen bevatten:\n"
+"Dashboard / Rapporten voor voorraadbeheer bevatten:\n"
 "------------------------------------------------------\n"
-"Voorraadwaarde op een gegeven datum (ondersteund datums in de geschiedenis)\n"
+"Voorraadwaarde op een gegeven datum (ondersteunt datums in het verleden)\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_helpdesk_forum
@@ -15222,6 +15351,8 @@ msgid ""
 "\n"
 "e-invoicing for Croatia\n"
 msgstr ""
+"\n"
+"e-facturatie voor Kroatië\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_rs_edi
@@ -15244,8 +15375,8 @@ msgstr ""
 "myDATA is een platform dat is opgezet door de belastingdienst van "
 "Griekenland,\n"
 "The Independent Authority for Public Revenue (IAPR),\n"
-"om de aangifte van zakelijke belasting- en boekhoudgegevens te digitaliseren."
-"\n"
+"om de aangifte van zakelijke belasting- en boekhoudgegevens te "
+"digitaliseren.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_be_hr_payroll_dmfa_sftp
@@ -15491,7 +15622,7 @@ msgstr "%y - Jaar zonder eeuw [00,99].\""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.language_install_view_form_lang_switch
 msgid "&amp; Close"
-msgstr "&amp; Afsluiten"
+msgstr "&amp; Sluiten"
 
 #. module: base
 #. odoo-python
@@ -15500,9 +15631,9 @@ msgid ""
 "'%(value)s' does not seem to be a valid Property value for field '%%"
 "(field)s'. Each property need at least 'name', 'type' and 'string' attribute."
 msgstr ""
-"'%(value)s' lijkt geen geldige Property-waarde te zijn voor veld '%%"
-"(field)s'. Elke eigenschap heeft ten minste het kenmerk 'name', 'type' en "
-"'string' nodig."
+"'%(value)s' lijkt geen geldige Property-waarde te zijn voor veld '%%(field)"
+"s'. Elke eigenschap heeft ten minste het kenmerk 'name', 'type' en 'string' "
+"nodig."
 
 #. module: base
 #. odoo-python
@@ -15590,8 +15721,7 @@ msgstr "'m-' is een gereserveerd voorvoegsel."
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "'new' is reserved, and can not be used as path."
-msgstr ""
-"'new' is 'action-' is gereserveerd en kan niet als pad worden gebruikt."
+msgstr "'new' is 'action-' is gereserveerd en kan niet als pad worden gebruikt."
 
 #. module: base
 #. odoo-python
@@ -15882,7 +16012,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
 msgid "<code>record</code>: record on which the action is triggered"
-msgstr "<code>record</code>: record op welke de actie is geactiveerd"
+msgstr "<code>record</code>: record waarop de actie is geactiveerd"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -15898,7 +16028,7 @@ msgid ""
 "<code>records</code>: recordset of all records on which the action is "
 "triggered in multi mode"
 msgstr ""
-"<code>records</code>: recordset van alle records op welke de actie is "
+"<code>records</code>: recordset van alle records waarop de actie is "
 "geactiveerd in multi mode"
 
 #. module: base
@@ -15928,8 +16058,8 @@ msgid ""
 "<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
 "<code>timezone</code>: useful Python libraries"
 msgstr ""
-"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, "
-"<code>timezone</code>: handige Python libraries"
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>, <code>"
+"timezone</code>: handige Python libraries"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_company_kanban
@@ -15952,8 +16082,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_users_kanban
 msgid "<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
-msgstr ""
-"<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
+msgstr "<i class=\"fa fa-circle\" role=\"img\" aria-label=\"Ok\" title=\"Ok\"/>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_res_users_kanban
@@ -16047,8 +16176,7 @@ msgstr "<span class=\"o_stat_text\">Qweb-weergaven</span>"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
 msgid "<span class=\"o_stat_text\">Remove from the 'Print' menu</span>"
-msgstr ""
-"<span class=\"o_stat_text\">Verwijderen van het 'Afdrukken' menu</span>"
+msgstr "<span class=\"o_stat_text\">Verwijderen van het 'Afdrukken' menu</span>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.demo_force_install_form
@@ -16086,8 +16214,8 @@ msgid ""
 "(0:Monday): %(weekday)s</span>"
 msgstr ""
 "<span colspan=\"2\">Dag van het jaar: %(doy)s</span>\n"
-"                                <span colspan=\"2\">Week van het jaar: %"
-"(woy)s</span>\n"
+"                                <span colspan=\"2\">Week van het jaar: %(woy)"
+"s</span>\n"
 "                                <span colspan=\"2\">Dag van de week  "
 "(0:Maandag): %(weekday)s</span>"
 
@@ -16282,7 +16410,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
 msgid "<strong>Inherited</strong>"
-msgstr "<strong>Overerfd</strong>"
+msgstr "<strong>Overgeërfd</strong>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -16312,8 +16440,7 @@ msgstr "<strong>Telefoon</strong>"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_users_identitycheck_view_form
 msgid "<strong>Please confirm your identity by entering your password</strong>"
-msgstr ""
-"<strong>Bevestig je identiteit door je wachtwoord in te voeren</strong>"
+msgstr "<strong>Bevestig je identiteit door je wachtwoord in te voeren</strong>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.report_irmodeloverview
@@ -16343,8 +16470,7 @@ msgstr "<strong>Seq</strong>"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_users_form
 msgid "<strong>The contact linked to this user is still active</strong>"
-msgstr ""
-"<strong>Het contact gekoppeld aan deze gebruiker is nog actief</strong>"
+msgstr "<strong>Het contact gekoppeld aan deze gebruiker is nog actief</strong>"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_upgrade
@@ -16882,12 +17008,12 @@ msgstr "API key: wizard voor het invoeren van beschrijvingen"
 #: model:ir.model.fields,field_description:base.field_res_users__api_key_ids
 #: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
 msgid "API Keys"
-msgstr "API keys"
+msgstr "API-sleutels"
 
 #. module: base
 #: model:ir.actions.act_window,name:base.action_apikeys_admin
 msgid "API Keys Listing"
-msgstr "API keys lijst"
+msgstr "Lijst API-sleutels"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
@@ -17010,12 +17136,12 @@ msgstr "Automatische boekingen"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_bank_statement_extract
 msgid "Account Bank Statement Extract"
-msgstr "Rekeningafschrift uittreksel"
+msgstr "Rekeningafschriftgegevens extraheren"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_bank_statement_import
 msgid "Account Bank Statement Import"
-msgstr "Importeren bankrenkeningnummers"
+msgstr "Bankrekeningafschriften importeren"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_accountant_batch_payment
@@ -17045,17 +17171,18 @@ msgstr "Rekeninghouder naam"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_invoice_extract
 msgid "Account Invoice Extract"
-msgstr "Factuur extraheren"
+msgstr "Boekhouding Factuurextractie"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_invoice_extract_purchase
 msgid "Account Invoice Extract Purchase"
-msgstr "Factuurextractie notificatie"
+msgstr "Boekhouding Factuurextractie Inkoop"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_no_followup
+#, fuzzy
 msgid "Account No Followup"
-msgstr ""
+msgstr "Rekening zonder betaalherinnering"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner_bank__acc_number
@@ -17076,7 +17203,7 @@ msgstr "QR-code Rekening SEPA"
 #: model_terms:ir.ui.view,arch_db:base.view_users_form
 #: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
 msgid "Account Security"
-msgstr "Accountveiligheid"
+msgstr "Accountbeveiliging"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_winbooks_import
@@ -17086,7 +17213,7 @@ msgstr "Rekening Winbooks import"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_accountant_check_printing
 msgid "Account accountant check printing"
-msgstr "Boekhoudkundige check afdrukken"
+msgstr "Boekhouding cheque afdrukken"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_partner_bank__acc_holder_name
@@ -17094,8 +17221,8 @@ msgid ""
 "Account holder name, in case it is different than the name of the Account "
 "Holder"
 msgstr ""
-"Bankrekening naamhouder, indien de naam anders is dan de naam van de "
-"bankrekeninghouder"
+"Naam van de bankrekeninghouder, indien de naam anders is dan de naam op het "
+"contactrecord van de bankrekeninghouder"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting
@@ -17199,6 +17326,9 @@ msgid ""
 "productive,\n"
 "                responsive and profitable."
 msgstr ""
+"Acme Corporation ontwerpt, ontwikkelt, integreert en ondersteunt HR- en "
+"supply chain-processen om onze klanten productiever, responsiever en "
+"winstgevender te maken."
 
 #. module: base
 #: model:res.partner,website_short_description:base.res_partner_2
@@ -17208,6 +17338,9 @@ msgid ""
 "Chain processes in order to make our customers more productive, responsive "
 "and profitable."
 msgstr ""
+"Acme Corporation ontwerpt, ontwikkelt, integreert en ondersteunt HR- en "
+"supply chain-processen om onze klanten productiever, responsiever en "
+"winstgevender te maken."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_2
@@ -17217,6 +17350,9 @@ msgid ""
 "                with Open Sources software to manage their businesses. Our\n"
 "                consultants are experts in the following areas:"
 msgstr ""
+"Acme Corporation integreert ERP voor internationale bedrijven en ondersteunt "
+"kmo's met open source software voor het beheer van hun activiteiten. Onze "
+"consultants zijn experts op de volgende gebieden:"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_act_window_view__act_window_id
@@ -17393,7 +17529,7 @@ msgstr "Toevoegen"
 #. module: base
 #: model:ir.module.module,summary:base.module_account_no_followup
 msgid "Add \"no followup\" field to journal items."
-msgstr ""
+msgstr "Voeg het veld 'geen betaalherinnering' toe aan boekingsregels."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_avatax
@@ -17493,7 +17629,7 @@ msgstr "Voeg een websitefragment toe voor de e-mailgroepen."
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_uy_website_sale
 msgid "Add address Uruguay localisation fields in address page. "
-msgstr ""
+msgstr "Voeg adresvelden voor Uruguay toe aan de adrespagina. "
 
 #. module: base
 #: model:ir.module.module,summary:base.module_account_reports_cash_basis
@@ -17635,6 +17771,7 @@ msgstr "Toevoegen"
 #: model:res.partner,website_short_description:base.res_partner_address_31
 msgid "Addison Olson is a mighty sales representative at Acme Corporation."
 msgstr ""
+"Addison Olson is een uitstekende vertegenwoordiger bij Acme Corporation."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_31
@@ -17650,7 +17787,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_ro_efactura_synchronize
 msgid "Additional module to synchronize bills with the SPV"
-msgstr ""
+msgstr "Extra module om leveranciersfacturen te synchroniseren met de SPV"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_self_order
@@ -17658,8 +17795,8 @@ msgid ""
 "Addon for the POS App that allows customers to view the menu on their "
 "smartphone."
 msgstr ""
-"Uitbreiding voor de Kassa-app dat klanten toelaat om het menu op hun "
-"smartphone te zien."
+"Uitbreiding voor de Kassa-app waarmee klanten het menu op hun smartphone "
+"kunnen zien."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_self_order_adyen
@@ -17899,9 +18036,9 @@ msgstr ""
 "hebben (gebruikersnamen moeten uniek zijn in Odoo, zelfs doorheen meerdere "
 "bedrijven). \n"
 "\n"
-"Anonieme LDAP-binding is ook ondersteund (voor LDAP-servers die het "
-"toestaan), door simpelweg de LDAP-gebruikersnaam en wachtwoord leeg te laten "
-"in de LDAP-configuratie. Dit staat geen anonieme authenticatie toe voor "
+"Anonieme LDAP-binding is ook ondersteund (voor LDAP-servers die het toestaan)"
+", door simpelweg de LDAP-gebruikersnaam en wachtwoord leeg te laten in de "
+"LDAP-configuratie. Dit staat geen anonieme authenticatie toe voor "
 "gebruikers, het is enkel voor het hoofd LDAP-account dat gebruikt wordt om "
 "te verifiëren of een gebruiker bestaat voor deze te proberen te "
 "authenticeren. \n"
@@ -18447,7 +18584,7 @@ msgstr "Sta klanten toe om een product wensenlijst te maken"
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_subscription_stock
 msgid "Allow to create recurring order on storable product"
-msgstr "Laat toe om terugkerende orders te maken op voorraadproducten"
+msgstr "Laat de aanmaak van terugkerende orders toe op voorraadproducten"
 
 #. module: base
 #: model:ir.module.module,description:base.module_appointment_microsoft_calendar
@@ -18568,14 +18705,14 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,summary:base.module_account_accountant_batch_payment
 msgid "Allows using Reconciliation with the Batch Payment feature."
-msgstr ""
-"Maakt het gebruik van afletteren met de functie batchbetaling mogelijk."
+msgstr "Maakt het gebruik van afletteren met de functie batchbetaling mogelijk."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_account_accountant_check_printing
 msgid "Allows using Reconciliation with the account check printing."
 msgstr ""
-"Maakt het gebruik van afletteren mogelijk met de functie cheque afdrukken."
+"Maakt het gebruik van aflettering met de functie 'boekhouding cheque "
+"afdrukken' mogelijk."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_website_delivery_sendcloud
@@ -19919,7 +20056,7 @@ msgstr "Thema artiesten - Kunstgalerijen, Fotografie, Schilderkunst"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_art_craft
 msgid "Arts & Crafts Store"
-msgstr "Kunstnijverheidswinkel"
+msgstr "Kunst- & hobbywinkel"
 
 #. module: base
 #: model:res.country,name:base.aw
@@ -20402,7 +20539,7 @@ msgstr "Beheer van activa"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_asset_fleet
 msgid "Assets/Fleet bridge"
-msgstr "Activa/wagenparkbrug"
+msgstr "Brugmodule Activa/Wagenpark"
 
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_partner_category_form
@@ -20878,7 +21015,7 @@ msgstr "Avatax Brazilië"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_edi_fiscal_reform
 msgid "Avatax Brazil Fiscal Reform"
-msgstr ""
+msgstr "Avatax Brazilië fiscale hervorming"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_avatax_sale
@@ -20888,12 +21025,12 @@ msgstr "Verkoop Avatax Brazilië"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_edi_sale_fiscal_reform
 msgid "Avatax Brazil Sale Fiscal Reform"
-msgstr ""
+msgstr "Avatax Brazilië Verkoop Fiscale hervorming"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_website_sale_fiscal_reform
 msgid "Avatax Brazil eCommerce Fiscal Reform"
-msgstr ""
+msgstr "Avatax Brazilië E-commerce fiscale hervorming"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_avatax_stock
@@ -20903,7 +21040,7 @@ msgstr "Avatax voor Voorraad"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_avatax_sale
 msgid "Avatax for SO"
-msgstr "Avatar voor SO"
+msgstr "Avatax voor verkooporders"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_avatax_geolocalize
@@ -21019,7 +21156,7 @@ msgstr "Onjuist bestandsformaat: %s"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_users__barcode
 msgid "Badge ID"
-msgstr "Badge ID"
+msgstr "Badge-ID"
 
 #. module: base
 #: model:res.country,name:base.bs
@@ -21436,7 +21573,7 @@ msgstr "Belgische loonadministratie - Aanwezigheid"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_pos_blackbox_be
 msgid "Belgian Registered Cash Register"
-msgstr "Belgische geregistreerde kassa"
+msgstr "Belgisch geregistreerd kassasysteem"
 
 #. module: base
 #: model:res.country,name:base.be
@@ -21768,7 +21905,7 @@ msgstr "Bowlingbaan"
 #: model:ir.model.fields,field_description:base.field_res_company__child_ids
 #: model_terms:ir.ui.view,arch_db:base.view_company_form
 msgid "Branches"
-msgstr "Branches"
+msgstr "Filialen"
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_15
@@ -21876,8 +22013,7 @@ msgstr "Koppelmodule tussen voorraad en boekhouding"
 #. module: base
 #: model:ir.module.module,description:base.module_sale_subscription_timesheet
 msgid "Bridge created to add computation of timesheet to subscription"
-msgstr ""
-"Brug gemaakt om berekening van urenbriefje toe te voegen aan abonnement"
+msgstr "Brug gemaakt om berekening van urenbriefje toe te voegen aan abonnement"
 
 #. module: base
 #: model:ir.module.module,description:base.module_project_account_asset
@@ -21917,8 +22053,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,description:base.module_project_helpdesk
 msgid "Bridge created to convert tickets to tasks and tasks to tickets"
-msgstr ""
-"Bridge gemaakt om tickets om te zetten naar taken en taken naar tickets"
+msgstr "Bridge gemaakt om tickets om te zetten naar taken en taken naar tickets"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_amazon_avatax
@@ -22156,7 +22291,7 @@ msgstr "HTML-veld opschonen overslaan"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_C
 msgid "C - MANUFACTURING"
-msgstr "C - PRODUCTIE"
+msgstr "C - INDUSTRIE"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__report_paperformat__format__c5e
@@ -22280,7 +22415,7 @@ msgstr "Ga af op"
 #. module: base
 #: model:res.country,name:base.kh
 msgid "Cambodia"
-msgstr "Cambodja"
+msgstr "Cambodia"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_kh
@@ -22993,7 +23128,7 @@ msgstr "Clientactie-label"
 #: model_terms:ir.ui.view,arch_db:base.view_base_module_update
 #: model_terms:ir.ui.view,arch_db:base.wizard_lang_export
 msgid "Close"
-msgstr "Afsluiten"
+msgstr "Sluiten"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_clothing_boutique
@@ -23418,7 +23553,7 @@ msgstr "Volledige naam"
 #: model:ir.model.fields,field_description:base.field_ir_model_fields__compute
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_server__evaluation_type__equation
 msgid "Compute"
-msgstr "Bereken"
+msgstr "Berekenen"
 
 #. module: base
 #. odoo-python
@@ -23555,7 +23690,7 @@ msgstr ""
 "Maak verbinding met je server via je gebruikelijke gebruikersnaam en "
 "wachtwoord.\n"
 "Dit is het meest elementaire SMTP-authenticatieproces en wordt mogelijk niet "
-"door alle providers geaccepteerd.\n"
+"door alle providers geaccepteerd. \n"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_mail_server_form
@@ -23645,7 +23780,7 @@ msgstr "Beperkingen met dezelfde naam zijn uniek per module."
 #: model:ir.module.module,shortdesc:base.module_construction
 #: model:res.partner.industry,name:base.res_partner_industry_F
 msgid "Construction"
-msgstr "Constructie"
+msgstr "Bouwsector"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_theme_paptic
@@ -23759,8 +23894,7 @@ msgstr "Contextwaarde"
 #: model:ir.model.fields,help:base.field_ir_actions_client__context
 #: model:ir.model.fields,help:base.field_ir_embedded_actions__context
 msgid "Context dictionary as Python expression, empty by default (Default: {})"
-msgstr ""
-"Context dictionary als Python expressie, standaard leeg (Standaard: {})"
+msgstr "Context dictionary als Python expressie, standaard leeg (Standaard: {})"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_hr_contract_sign
@@ -23866,6 +24000,8 @@ msgid ""
 "have a 'company_id' or 'company_ids' field, and isn't company-dependent "
 "either."
 msgstr ""
+"Kan geen bedrijfsafhankelijk domein genereren voor veld %s. Het model heeft "
+"geen veld 'company_id' of 'company_ids' en is ook niet bedrijfsafhankelijk."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model__count
@@ -24084,7 +24220,7 @@ msgstr ""
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.res_partner_industry_action
 msgid "Create an Industry"
-msgstr "Maak een branche"
+msgstr "Maak een sector"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_web_studio
@@ -24396,7 +24532,7 @@ msgstr "Kroatië - Boekhoudrapporten"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_hr_edi
 msgid "Croatia - e-invoicing"
-msgstr ""
+msgstr "Kroatië - elektronische facturatie"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_cron_progress__cron_id
@@ -24701,7 +24837,7 @@ msgstr "Ivoorkust"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_D
 msgid "D - ELECTRICITY, GAS, STEAM AND AIR CONDITIONING SUPPLY"
-msgstr "D - ELEKTRICITEITS-, GAS-, STOOM- EN AIRCONDITIONING-TOEVOER"
+msgstr "D - ELEKTRICITEIT-, GAS-, STOOM- EN AIRCONDITIONING-VOORZIENING"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_delivery_dhl_rest
@@ -24822,7 +24958,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_logging__dbname
 msgid "Database Name"
-msgstr "Databasenaam"
+msgstr "Naam database"
 
 #. module: base
 #: model:ir.ui.menu,name:base.next_id_9
@@ -25114,7 +25250,7 @@ msgstr "Demo"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_module_module__demo
 msgid "Demo Data"
-msgstr "Demogegevens"
+msgstr "Demodata"
 
 #. module: base
 #: model:ir.model,name:base.model_ir_demo_failure_wizard
@@ -25132,8 +25268,8 @@ msgid ""
 "Demo data should only be used on test databases!\n"
 "                             Once they are loaded, they cannot be removed!"
 msgstr ""
-"Demo data zou alleen gebruikt moeten worden op test databases!\n"
-"Als de demo data geladen is kan deze niet meer verwijderd worden!"
+"Gebruik Demodata enkel in testdatabases!\n"
+"Als de Demodata geladen zijn, kunnen ze niet meer verwijderd worden!"
 
 #. module: base
 #: model:ir.model,name:base.model_ir_demo_failure
@@ -25193,7 +25329,7 @@ msgstr "Denemarken - Intrastat"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_dk_rsu
 msgid "Denmark - RSU"
-msgstr ""
+msgstr "Denemarken - RSU"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_dk_saft_import
@@ -25208,7 +25344,7 @@ msgstr "Denemarken EDI - Nemhandel"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_dk_rsu
 msgid "Denmark Localization - RSU"
-msgstr ""
+msgstr "Lokalisatie voor Denemarken - RSU"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_fields__depends
@@ -25551,7 +25687,7 @@ msgstr "Weergave"
 #: model:ir.model.fields,field_description:base.field_reset_view_arch_wizard__display_name
 #: model:ir.model.fields,field_description:base.field_wizard_ir_model_menu_create__display_name
 msgid "Display Name"
-msgstr "Schermnaam"
+msgstr "Weergavenaam"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_hr_preparation_display
@@ -25652,14 +25788,13 @@ msgstr "Weergeven telefoon iconen"
 #. odoo-python
 #: code:addons/base/models/ir_qweb_fields.py:0
 msgid "Display the country image if the field is present on the record"
-msgstr ""
-"Geef de afbeelding van het land weer als deze aanwezig is op het record"
+msgstr "Geef de afbeelding van het land weer als deze aanwezig is op het record"
 
 #. module: base
 #. odoo-python
 #: code:addons/base/models/ir_qweb_fields.py:0
 msgid "Display the phone icons even if no_marker is True"
-msgstr "Geef de telefoonpictogrammen weer, zelfs als no_marker True is"
+msgstr "Geef de telefooniconen weer, zelfs als no_marker True is"
 
 #. module: base
 #. odoo-python
@@ -25928,6 +26063,8 @@ msgstr "Dong"
 #: model:res.partner,website_short_description:base.res_partner_address_3
 msgid "Douglas Fletcher is a mighty functional consultant at Acme Corporation"
 msgstr ""
+"Douglas Fletcher is een zeer bekwame functioneel consultant bij Acme "
+"Corporation"
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_3
@@ -25996,6 +26133,12 @@ msgid ""
 "back in 19.0.\n"
 "    This module ports the feature back in 18.0"
 msgstr ""
+"Tijdens de herwerking van het betaalherinneringsrapport in 18.0 werd het\n"
+"    veld \"Geen betaalherinnering\" uit boekingsregels verwijderd, waardoor "
+"het onmogelijk werd om\n"
+"    individuele boekingsregels uit te sluiten van het activeren van een "
+"betaalherinnering. Dit werd in 19.0 weer toegevoegd.\n"
+"    Deze module brengt de functie terug in 18.0"
 
 #. module: base
 #: model:ir.module.module,description:base.module_pos_no_followup
@@ -26007,6 +26150,12 @@ msgid ""
 "back in 19.0.\n"
 "    This module ports the feature back in 18.0 for point of sale."
 msgstr ""
+"Tijdens de herwerking van het betaalherinneringsrapport in 18.0 werd het\n"
+"    veld \"Geen betaalherinnering\" uit boekingsregels verwijderd, waardoor "
+"het onmogelijk werd om\n"
+"    individuele boekingsregels uit te sluiten van het activeren van een "
+"betaalherinnering. Dit werd in 19.0 weer toegevoegd.\n"
+"    Deze module brengt de functie terug in 18.0 voor Kassa."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_nl_reports_sbr
@@ -26016,7 +26165,7 @@ msgstr "Nederlandse lokalisatie voor SBR-documenten"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_E
 msgid "E - WATER SUPPLY; SEWERAGE, WASTE MANAGEMENT AND REMEDIATION ACTIVITIES"
-msgstr "E - WATERVOORZIENING; RIOOL-, AFVALBEHEER- EN SANERINGACTIVITEITEN"
+msgstr "E - WATERVOORZIENING; RIOLEN, AFVALWATERBEHEER EN SANERINGSACTIVITEITEN"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_co_edi_website_sale
@@ -26210,7 +26359,7 @@ msgstr "Ecuadoraanse website"
 #: model:ir.module.category,name:base.module_category_theme_education
 #: model:res.partner.industry,name:base.res_partner_industry_P
 msgid "Education"
-msgstr "Opleiding"
+msgstr "Onderwijs"
 
 #. module: base
 #: model:res.country,name:base.eg
@@ -26484,8 +26633,8 @@ msgid ""
 "Enable customers to pay invoices on the portal and post payments when "
 "transactions are processed."
 msgstr ""
-"Stel klanten in staat facturen op de portal te betalen en betalingen te "
-"boeken wanneer transacties worden verwerkt."
+"Laat klanten facturen betalen op het portaal en boek betalingen wanneer "
+"transacties worden verwerkt."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.enable_profiling_wizard
@@ -26542,7 +26691,7 @@ msgstr "Thema Enark"
 #. module: base
 #: model:res.partner.industry,name:base.res_partner_industry_D
 msgid "Energy supply"
-msgstr "Energie aanbod"
+msgstr "Energievoorziening"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_uy_edi_stock
@@ -26711,8 +26860,7 @@ msgstr "Fout! Het is niet mogelijk recursieve categorieën te maken."
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model_constraint__message
 msgid "Error message returned when the constraint is violated."
-msgstr ""
-"Foutmelding die teruggestuurd wordt nadat de beperking niet voldaan is."
+msgstr "Foutmelding die teruggestuurd wordt nadat de beperking niet voldaan is."
 
 #. module: base
 #. odoo-python
@@ -27518,7 +27666,7 @@ msgstr "Groep uitbreiden"
 #: model:ir.module.category,name:base.module_category_human_resources_expenses
 #: model:ir.module.module,shortdesc:base.module_hr_expense
 msgid "Expenses"
-msgstr "Declaraties"
+msgstr "Onkosten"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_hr_payroll_expense
@@ -27587,6 +27735,8 @@ msgstr "Export voltooid"
 msgid ""
 "Export FA(3) compliant XML invoices and prepare for integration with KSeF."
 msgstr ""
+"Exporteer FA(3)-conforme XML-facturen en bereid je voor op integratie met "
+"KSeF."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_exports__export_fields
@@ -27719,7 +27869,7 @@ msgstr "Uitgebreide adressen"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_jo_edi_extended
 msgid "Extended features for JoFotara"
-msgstr ""
+msgstr "Uitgebreide functies voor JoFotara"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_my_edi_extended
@@ -27843,7 +27993,7 @@ msgstr "Onttrek data vanuit factuur scans om ze automatisch in te vullen"
 #. module: base
 #: model:res.partner.industry,name:base.res_partner_industry_U
 msgid "Extraterritorial"
-msgstr "NGO's"
+msgstr "Extraterritoriaal"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_eyewear_shop
@@ -27853,7 +28003,7 @@ msgstr "Brillenwinkel"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_F
 msgid "F - CONSTRUCTION"
-msgstr "F - CONSTRUCTIE"
+msgstr "F - BOUW"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_website_sale_fedex
@@ -27878,8 +28028,7 @@ msgstr "Mislukt"
 #. module: base
 #: model:ir.actions.server,name:base.demo_failure_action
 msgid "Failed to install demo data for some modules, demo disabled"
-msgstr ""
-"Kon demo data niet installeren voor sommige modules, demo uitgeschakeld"
+msgstr "Kon demo data niet installeren voor sommige modules, demo uitgeschakeld"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_cron__failure_count
@@ -28463,7 +28612,7 @@ msgstr "Bloemist, tuinen, bloemen, natuur, groen, schoonheid, winkels"
 #. module: base
 #: model:res.partner,website_short_description:base.res_partner_address_4
 msgid "Floyd Steward is a mighty analyst at Acme Corporation."
-msgstr ""
+msgstr "Floyd Steward is een vooraanstaand analist bij Acme Corporation."
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_address_4
@@ -28499,7 +28648,7 @@ msgstr "Foodtrucks"
 #. module: base
 #: model:res.partner.industry,name:base.res_partner_industry_I
 msgid "Food/Hospitality"
-msgstr "Eten/gastvrijheid"
+msgstr "Voeding/hospitality"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_company__report_footer
@@ -28598,7 +28747,7 @@ msgstr "Formulier"
 #. odoo-python
 #: code:addons/base/models/ir_qweb_fields.py:0
 msgid "Format"
-msgstr "Formatteer"
+msgstr "Formaat"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_partner__email_formatted
@@ -28700,7 +28849,7 @@ msgstr "Frankrijk - Loonadministratie met boekhouding"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_fr_facturx_chorus_pro
 msgid "France - Peppol integration with Chorus Pro"
-msgstr ""
+msgstr "Frankrijk - Peppol-integratie met Chorus Pro"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_fr_hr_holidays
@@ -28816,6 +28965,8 @@ msgid ""
 "Functionality to manage GSTR Document Summary (Table 13) for India GST "
 "returns."
 msgstr ""
+"Functionaliteit voor het beheren van GSTR-documentoverzichten (Tabel 13) "
+"voor GST-aangiften in India."
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_furniture_store
@@ -28908,7 +29059,7 @@ msgstr "GSTIN"
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_in_reports_gstr_document_summary
 msgid "GSTR Document Summary Management"
-msgstr ""
+msgstr "Beheer van GSTR-documentoverzichten"
 
 #. module: base
 #: model:res.country,name:base.ga
@@ -29009,7 +29160,7 @@ msgstr "Genereer leads wanneer verkoopkansen afspraken plannen"
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_subscription
 msgid "Generate recurring invoices and manage renewals"
-msgstr "Genereer terugkerende facturen en beheer vernieuwingen"
+msgstr "Genereer terugkerende facturen en beheer verlengingen"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_website_links
@@ -29033,9 +29184,9 @@ msgid ""
 msgstr ""
 "Generieke wizard om rekeningafschriften te importeren.\n"
 "\n"
-"(Deze module bevat geen import formaten).\n"
+"(Deze module bevat geen importformaten).\n"
 "\n"
-"OFX en QIF imports zijn beschikbaar in de enterprise versie."
+"OFX- en QIF-imports zijn beschikbaar in de Enterprise-versie."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_partner__partner_latitude
@@ -29601,7 +29752,7 @@ msgstr "Verwerk lunchorders van je werknemers"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_handyman
 msgid "Handyman Services"
-msgstr "Handyman Diensten"
+msgstr "Klusjesdiensten"
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_1
@@ -30002,7 +30153,7 @@ msgstr "Hostnaam of IP van SMTP server"
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_cron__interval_type__hours
 msgid "Hours"
-msgstr "Uren"
+msgstr "Uur"
 
 #. module: base
 #: model:res.partner.industry,name:base.res_partner_industry_T
@@ -30101,8 +30252,8 @@ msgid ""
 "I'll be happy to send a webhook for you, but you really need to give me a "
 "URL to reach out to..."
 msgstr ""
-"Ik stuur graag een webhook voor je, maar je moet me echt een URL geven "
-"waarmee ik contact kan opnemen..."
+"Ik stuur graag een webhook voor je, maar je moet me dan wel echt een URL "
+"geven die ik kan bereiken..."
 
 #. module: base
 #. odoo-python
@@ -30301,7 +30452,7 @@ msgstr "Icoon"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_module_module__icon
 msgid "Icon URL"
-msgstr "URL pictogram"
+msgstr "URL icoon"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_partner_merge_line__aggr_ids
@@ -30447,11 +30598,11 @@ msgid ""
 "enabled\n"
 "         "
 msgstr ""
-"Als deze weergave overerfd is,\n"
+"Als deze weergave overgeëerfd is,\n"
 "* indien waar zal de weergave altijd de bovenliggende uitbreiden\n"
 "* indien niet waar zal de weergave niet de bovenliggende uitbreiden maar kan "
 "dit wel worden ingeschakeld\n"
-"             "
+"         "
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_rule_form
@@ -30626,8 +30777,8 @@ msgstr "Implementeert het geregistreerde geldsysteem"
 msgid ""
 "Implements the registered cash system, adhering to guidelines by FPS Finance."
 msgstr ""
-"Implementeert het geregistreerde kas systeem, in overeenstemming met de "
-"richtlijnen van FPS Finance."
+"Implementeert het geregistreerd kassasysteem, in overeenstemming met de "
+"richtlijnen van FOD Financiën."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_base_import_language
@@ -30890,7 +31041,7 @@ msgstr "India - E-waybill Voorraad"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_in_reports_gstr_document_summary
 msgid "Indian - GSTR Document Summary"
-msgstr ""
+msgstr "India - GSTR-documentoverzicht"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_in_reports_gstr
@@ -30920,7 +31071,7 @@ msgstr "India - Verkoop rapportages (GST)"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_in_ewaybill_port
 msgid "Indian - Shipping Ports for E-waybill"
-msgstr ""
+msgstr "India - Verzendhavens voor E-waybill"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_in_stock
@@ -31064,7 +31215,7 @@ msgstr "Sectoren"
 #: model_terms:ir.ui.view,arch_db:base.res_partner_industry_view_form
 #: model_terms:ir.ui.view,arch_db:base.res_partner_industry_view_tree
 msgid "Industry"
-msgstr "Branche"
+msgstr "Sector"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model__info
@@ -31075,7 +31226,7 @@ msgstr "Informatie"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_view_search
 msgid "Inherit"
-msgstr "Overerfd"
+msgstr "Overgeërfd"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_groups_form
@@ -31085,17 +31236,17 @@ msgstr "Overerfd"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_ui_view__inherit_id
 msgid "Inherited View"
-msgstr "Overerfde weergave"
+msgstr "Overgeërfde weergave"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_view_form
 msgid "Inherited Views"
-msgstr "Overerfde weergaven"
+msgstr "Overgeërfde weergaven"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model__inherited_model_ids
 msgid "Inherited models"
-msgstr "Overerfde modellen"
+msgstr "Overgeërfde modellen"
 
 #. module: base
 #. odoo-python
@@ -31440,7 +31591,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/template_inheritance.py:0
 msgid "Invalid Expression while parsing xpath “%s”"
-msgstr "Ongeldige uitdrukking bij het verwerken van xpath “%s”"
+msgstr "Ongeldige expressie bij het verwerken van xpath “%s”"
 
 #. module: base
 #. odoo-python
@@ -31468,7 +31619,7 @@ msgid ""
 "\n"
 " %(error)s"
 msgstr ""
-"Ongeldige context: “%(expr)s” is geen geldige Python-uitdrukking \n"
+"Ongeldige context: “%(expr)s” is geen geldige Python-expressie \n"
 "\n"
 " %(error)s"
 
@@ -31882,8 +32033,8 @@ msgstr ""
 "                    turbomachines en andere gespecialiseerde "
 "testfaciliteiten, sommige\n"
 "                     die uniek of de grootste ter wereld zijn. Uitgebreid\n"
-"                     onderzoek naar experimentele, computatertechnische "
-"en                  theoretische\n"
+"                     onderzoek naar experimentele, computatertechnische en"
+"                  theoretische\n"
 "                      aspecten van gas- en vloeistofstromen wordt uitgevoerd "
 "onder de\n"
 "                     richting van de faculteit en onderzoekingenieurs, "
@@ -31941,6 +32092,8 @@ msgstr ""
 msgid ""
 "Italy - E-invoicing - Bridge module between Italy NDD and Account Debit Note"
 msgstr ""
+"Italië - E-facturatie - Brugmodule tussen Italië NDD en Debetnota's in "
+"boekhouding"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_it_pos
@@ -32041,7 +32194,7 @@ msgstr "Jordanië E-facturatie"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_jo_edi_extended
 msgid "Jordan E-Invoicing Extended Features"
-msgstr ""
+msgstr "Uitgebreide functies voor Jordaanse Facturatie"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_partner_merge_automatic_wizard__exclude_journal_item
@@ -32057,7 +32210,7 @@ msgstr "Json"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_K
 msgid "K - FINANCIAL AND INSURANCE ACTIVITIES"
-msgstr "K - FINANCILE EN VERZEKERINGSACTIVITEITEN"
+msgstr "K - FINANCIËLE EN VERZEKERINGSDIENSTEN"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_digest
@@ -32689,7 +32842,7 @@ msgstr "Start configuratie wizard"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_industry_lawyer
 msgid "Law Firm"
-msgstr "Advokatenkantoor"
+msgstr "Advocatenkantoor"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_company__layout_background
@@ -32729,7 +32882,7 @@ msgstr "Leadstatistieken en -generatie op social"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.module_view_kanban
 msgid "Learn More"
-msgstr "Leer meer"
+msgstr "Meer informatie"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_in_hr_holidays
@@ -33124,7 +33277,7 @@ msgstr "Een vertaling laden"
 #. module: base
 #: model:ir.actions.act_window,name:base.demo_force_install_action
 msgid "Load demo data"
-msgstr "Laad demo data"
+msgstr "Demodata laden"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_loans
@@ -33842,8 +33995,7 @@ msgstr "Beheer de vaardigheden, kennis en CV van je werknemers"
 #. module: base
 #: model_terms:ir.actions.act_window,help:base.action_country
 msgid "Manage the list of countries that can be set on your contacts."
-msgstr ""
-"Beheer de lijst met landen die op je contacten kunnen worden ingesteld."
+msgstr "Beheer de lijst met landen die op je contacten kunnen worden ingesteld."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_hr_recruitment_sign
@@ -33861,7 +34013,7 @@ msgstr "Beheer werkboekingen"
 #: model:ir.module.module,description:base.module_social_facebook
 #: model:ir.module.module,summary:base.module_social_facebook
 msgid "Manage your Facebook pages and schedule posts"
-msgstr "Beheer je Facebook pagina's en plan postst"
+msgstr "Beheer je Facebookpagina's en plan posts in"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_social_instagram
@@ -34051,7 +34203,7 @@ msgstr "Marketingkaart"
 #. module: base
 #: model:res.country,name:base.mh
 msgid "Marshall Islands"
-msgstr "Marshalleilanden"
+msgstr "Marshall-eilanden"
 
 #. module: base
 #: model:res.country,name:base.mq
@@ -34066,8 +34218,7 @@ msgstr "Bulkmail testen"
 #. module: base
 #: model:ir.module.module,summary:base.module_test_mass_mailing
 msgid "Mass Mail Tests: feature and performance tests for mass mailing"
-msgstr ""
-"Bulkmailing testen: mogelijkheden en prestatie testen voor bulk mailing"
+msgstr "Bulkmailing testen: mogelijkheden en prestatie testen voor bulk mailing"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_mass_mailing_themes
@@ -34143,12 +34294,12 @@ msgstr "Mauretanië"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_mr
 msgid "Mauritania - Accounting"
-msgstr ""
+msgstr "Mauritanië - Boekhouding"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_mr_reports
 msgid "Mauritania - Accounting Reports"
-msgstr ""
+msgstr "Mauritanië - Boekhoudrapporten"
 
 #. module: base
 #: model:res.country,name:base.mu
@@ -34355,7 +34506,7 @@ msgstr "Millimes"
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_attachment__mimetype
 msgid "Mime Type"
-msgstr "Mime Type"
+msgstr "MIME-type"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_base_partner_merge_line__min_id
@@ -34559,7 +34710,7 @@ msgstr "Mej."
 #. odoo-python
 #: code:addons/template_inheritance.py:0
 msgid "Missing 'expr' attribute in xpath specification"
-msgstr ""
+msgstr "Ontbrekend 'expr'-attribuut in xpath-specificatie"
 
 #. module: base
 #. odoo-python
@@ -34921,7 +35072,7 @@ msgstr ""
 #. module: base
 #: model:res.country,name:base.md
 msgid "Moldova"
-msgstr "Moldavië"
+msgstr "Moldova"
 
 #. module: base
 #: model:res.country,name:base.mc
@@ -35106,7 +35257,7 @@ msgstr "Myanmar (Birma)"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_N
 msgid "N - ADMINISTRATIVE AND SUPPORT SERVICE ACTIVITIES"
-msgstr "N - ADMINISTRATIEVE EN ONDERSTEUNENDE DIENSTVERLENING"
+msgstr "N - ADMINISTRATIEVE EN ONDERSTEUNENDE DIENSTEN"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_us_payment_nacha
@@ -35309,7 +35460,7 @@ msgstr "Nieuwe API key"
 #. module: base
 #: model:res.country,name:base.nc
 msgid "New Caledonia"
-msgstr "Nieuw-Caledonië"
+msgstr "Nieuw Caledonië"
 
 #. module: base
 #. odoo-python
@@ -35493,7 +35644,7 @@ msgstr "Er zijn momenteel geen groepen die deze bewerking toestaan."
 #. odoo-python
 #: code:addons/fields.py:0
 msgid "No inverse field \"%(inverse_field)s\" found for \"%(comodel)s\""
-msgstr ""
+msgstr "Geen inverse field \"%(inverse_field)s\" gevonden voor \"%(comodel)s\""
 
 #. module: base
 #. odoo-python
@@ -35616,7 +35767,7 @@ msgstr "Noord-Macedonië"
 #. module: base
 #: model:res.country,name:base.mp
 msgid "Northern Mariana Islands"
-msgstr "Noordelijke Marianen"
+msgstr "Noordelijke Marianaeilanden"
 
 #. module: base
 #: model:res.country,name:base.no
@@ -35716,7 +35867,7 @@ msgstr "N° Tahiti"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_O
 msgid "O - PUBLIC ADMINISTRATION AND DEFENCE; COMPULSORY SOCIAL SECURITY"
-msgstr "O - OPENBAAR BESTUUR EN DEFENTIE; VERPLICHTE SOCIALE ZEKERHEID"
+msgstr "O - OPENBAAR BESTUUR EN DEFENSIE; VERPLICHTE SOCIALE ZEKERHEID"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_auth_oauth
@@ -35890,8 +36041,8 @@ msgstr ""
 "Laat je blogposts moeiteloos in meerdere talen vertalen. Ons\n"
 "vertaling \"on demand\" functie stelt je in staat om te profiteren van "
 "professionele\n"
-"vertalers om al je wijzigingen automatisch te vertalen. (\\$ 0,05 per "
-"woord)\n"
+"vertalers om al je wijzigingen automatisch te vertalen. (\\$ 0,05 per woord)"
+"\n"
 "Vertaalde versies worden automatisch bijgewerkt zodra ze door professionals "
 "zijn vertaald\n"
 "(ongeveer 32 uur).\n"
@@ -35915,7 +36066,7 @@ msgstr ""
 "Met de knop *Volgen* met één klik kunnen bezoekers je blogberichten "
 "ontvangen door\n"
 "e-mailen zonder enige moeite, zonder dat je zich hoeft te registreren. "
-"Pictogrammen voor sociale media toestaan\n"
+"Iconen voor sociale media toestaan\n"
 "bezoekers om je beste blogposts gemakkelijk te delen.\n"
 "\n"
 "Google Analytics-integratie\n"
@@ -36321,9 +36472,8 @@ msgstr ""
 "Odoo Personeelszaken\n"
 "--------------------\n"
 "\n"
-"Beheer met Odoo <a href=\"https://www.odoo.com/app/"
-"employees\">Personeelszaken</a>, het belangrijkste kapitaal in je bedrijf: "
-"mensen\n"
+"Beheer met Odoo <a href=\"https://www.odoo.com/app/employees\">"
+"Personeelszaken</a>, het belangrijkste kapitaal in je bedrijf: mensen\n"
 "\n"
 "Beheer al je HR-activiteiten eenvoudig: kennisdeling, werving & selectie,\n"
 "evaluaties, urenstaten, contracten, aanwezigheden, loonadministratie, enz.\n"
@@ -36990,112 +37140,116 @@ msgstr ""
 "Odoo Kassa\n"
 "-----------------------------\n"
 "\n"
-"<a href=\"https://www.odoo.com/app/point-of-sale-shop\">Kassa</a> van Odoo "
-"introduceert een schone interface die online en offline werkt op moderne "
+"<a href=\"https://www.odoo.com/app/point-of-sale-shop\">Het kassasysteem</a> "
+"van Odoo heeft een strakke interface die online en offline werkt op moderne "
 "hardware, zonder aparte installatie\n"
 "\n"
 "De volledige integratie met de voorraad en boekhouding van het bedrijf geeft "
-"je realtime statistieken en consolidaties tussen alle winkels zonder het "
+"je realtime statistieken en consolidatie met al je vestigingen zonder het "
 "gedoe van te veel verschillende apps.\n"
 "\n"
 "Werk met de hardware die je al hebt\n"
+"\n"
 "---------------------------------------\n"
 "\n"
 "### In je webbrowser\n"
 "\n"
-"Odoo Kassa is een webapplicatie die kan draaien op elk apparaat dat websites "
-"kan weergeven met weinig tot geen vereiste installatie.\n"
+"Odoo Kassa is een webapplicatie die werkt op eender welk apparaat dat "
+"websites kan weergeven, en vergt weinig tot geen installatie.\n"
 "\n"
 "### Touchscreen of toetsenbord?\n"
 "\n"
-"Kassa werkt perfect op elk type touchscreenapparaat, of het nu gaat om "
-"multitouch-tablets zoals een iPad of resistieve touchscreenterminals zonder "
-"toetsenbord.\n"
+"Het kassasysteem werkt perfect op eender welk touchscreen-apparaat, of het "
+"nu gaat om multi-touchtablets zoals een iPad of om terminals met een "
+"resistieve touchscreen.\n"
 "\n"
 "### Weegschalen en printers\n"
 "\n"
-"Barcodescanners en printers worden standaard ondersteund, zonder "
-"installatie. Weegschalen, kassa's en andere randapparatuur kunnen worden "
-"gebruikt met de API-proxy.\n"
+"Barcodescanners en -printers worden standaard ondersteund, zonder "
+"installatie. Weegschalen, kassalades en randapparatuur kunnen worden "
+"gebruikt via de Proxy API.\n"
 "\n"
 "Online en offline\n"
 "------------------\n"
 "\n"
-"### Odoo's Kassa blijft betrouwbaar, zelfs als je verbinding dat niet is\n"
+"### Je kunt blijven rekenen op Odoo Kassa, ook wanneer je internetverbinding "
+"het begeeft\n"
 "\n"
-"Implementeer nieuwe winkels met alleen een internetverbinding: **geen "
-"installatie of specifieke hardware vereist**. Het werkt met elke **iPad, "
-"tablet-pc, laptop** of industriële Kassa-machine.\n"
+"Zet nieuwe winkels op met alleen een internetverbinding: **geen installatie "
+"of specifieke hardware nodig**. Het werkt op **iPads, tablets, laptops** en "
+"industriële kassaterminals.\n"
 "\n"
-"Een internetverbinding is vereist om de Kassa te starten, maar daarna blijft "
-"het systeem operationeel, zelfs na een volledig onderbroken verbindin.\n"
+"Een internetverbinding is nodig om het kassasysteem op te starten, maar "
+"daarna blijft het operationeel, zelfs wanneer de verbinding volledig "
+"wegvalt.\n"
 "\n"
 "\n"
-"Een superschone gebruikersinterface\n"
+"Een superstrakke interface\n"
 "----------------------------\n"
 "\n"
 "### Eenvoudig en mooi\n"
 "\n"
-"Zeg vaarwel tegen lelijke, verouderde Kassasoftware en geniet van de Odoo-"
-"webinterface die werd ontworpen voor de moderne retailer.\n"
+"Gedaan met lelijke, verouderde kassasoftware! Geniet van de moderne "
+"webinterface van Odoo, speciaal ontworpen voor hedendaagse retailers.\n"
 "\n"
-"### Ontworpen voor productiviteit\n"
+"### Ontworpen voor maximale productiviteit\n"
 "\n"
-"Zowel in restaurants al in winkels kun je meerdere orders parallel "
-"activeren, zodat je klanten niet hoeven te wachten.\n"
+"Zowel in restaurants als in winkels kun je meerdere bestellingen "
+"tegelijkertijd verwerken zodat klanten nooit onnodig hoeven te wachten.\n"
 "\n"
-"### Razendsnel zoeken\n"
+"### Razendsnelle zoekfunctie\n"
 "\n"
-"Scan producten, blader door hiërarchische categorieën of krijg snel "
-"informatie over producten met de razendsnelle filter voor al je producten.\n"
+"Scan producten, blader door hiërarchische categorieën of vind direct de "
+"juiste producten dankzij de uiterst snelle zoek- en filterfunctie.\n"
 "\n"
 "Geïntegreerd voorraadbeheer\n"
 "-------------------------------\n"
 "\n"
-"Geef alle je verkoopteams accurate informatie: winkels, e-commerce, "
-"verkoopteams. Krijg realtime controle over de voorraad en nauwkeurige "
-"voorspelling om de inkoop te beheren.\n"
+"Beheer al je verkoopteams in realtime: winkels, e-commerce, verkoopteams. "
+"Krijg realtime controle over je voorraad en nauwkeurige voorspellingen voor "
+"je inkoop.\n"
 "\n"
-"Een volledig magazijnbeheersysteem binnen handbereik: krijg informatie over "
-"productbeschikbaarheid, trigger inkoopverzoeken, enz.\n"
+"Je beschikt over een compleet magazijnbeheersysteem waarmee je "
+"productbeschikbaarheid kunt controleren, inkoopaanvragen kunt activeren en "
+"nog veel meer.\n"
 "\n"
-"Klantenservice in de winkel leveren\n"
+"Diensten voor klanten aanbieden in de winkel\n"
 "----------------------------------\n"
 "\n"
-"Geef je klanten een positieve ervaring door klantendiensten in de winkel aan "
-"te bieden. Reparaties, garanties, claims van klanten, leveringsopdrachten "
-"plannen, enz.\n"
+"Bied je klanten een optimale winkelervaring door diensten aan te bieden in "
+"de winkel. Beheer reparaties, volg garanties op, behandel klachten en plan "
+"leveringen.\n"
 "\n"
-"Integratie van facturatie en boekhouding\n"
+"Integratie met facturatie en boekhouding\n"
 "----------------------------------\n"
 "\n"
-"Maak facturen in slechts een paar klikken. Beheer verkoop en contant geld in "
-"realtime en gebruik Odoo's krachtige rapportage om slimmere beslissingen te "
-"nemen en je winkel efficiënter te runnen.\n"
+"Maak in enkele klikken facturen voor klanten aan. Beheer je verkopen en "
+"kasstromen in realtime en gebruik de krachtige rapportages van Odoo om "
+"betere beslissingen te nemen en je winkel efficiënter te runnen.\n"
 "\n"
-"Geen gedoe meer met moeilijke softwareintegraties: Verkopen en "
-"voorraadbewerkingen worden automatisch geboekt in je grootboek.\n"
+"Geen ingewikkelde softwarekoppelingen meer: alle verkoop- en "
+"voorraadtransacties worden automatisch verwerkt in je grootboek.\n"
 "\n"
-"Uniforme gegevens voor alle winkels\n"
+"Eén centrale gegevensbron voor al je winkels\n"
 "------------------------------\n"
 "\n"
 "Nieuwe producten, prijsstrategieën en promoties worden automatisch toegepast "
-"op geselecteerde winkels. Werk met een eenduidig klantenbestand. Je hebt "
-"geen complexe interface nodig om een globale strategie uit te werken voor al "
-"je winkels.\n"
+"op de geselecteerde winkels. Werk met één centraal klantenbestand en beheer "
+"al je vestigingen vanuit één systeem, zonder complexe interfaces.\n"
 "\n"
-"Met Odoo als backend heb je een systeem waarvan bewezen is dat het perfect "
-"is voor kleine winkels of grote multinationals.\n"
+"Met odoo als backend beschik je over een systeem dat zich heeft bewezen bij "
+"zowel kleine winkels als grote multinationals.\n"
 "\n"
-"Ken je klanten - in de winkel en daarbuiten\n"
+"Ken je klanten, zowel in de winkel als daarbuiten\n"
 "--------------------------------------\n"
 "\n"
-"Succesvolle merken integreren al hun klantrelaties in al hun kanalen om een "
-"nauwkeurig klantprofiel te ontwikkelen en met klanten te communiceren "
-"terwijl ze aankoopbeslissingen nemen, in de winkel of online.\n"
+"Succesvolle merken brengen alle klantinteracties uit verschillende "
+"verkoopkanalen samen om een compleet klantprofiel op te bouwen en klanten op "
+"het juiste moment te helpen met hun koopbeslissingen, zowel in de winkel als "
+"online\n"
 "\n"
-"Met Odoo krijg je een 360°-beeld van klanten, inclusief cross-channel-"
-"verkoop, interactiegeschiedenis, profielen en meer.\n"
+"Met Odoo krijg je een 360°-beeld van de klant, inclusief cross-channel-"
+"sales, interactiegeschiedenis, profielen en meer.\n"
 "\n"
 
 #. module: base
@@ -37691,8 +37845,8 @@ msgstr ""
 "\n"
 "### Optimaliseer je verkoop met een geweldige online winkel.\n"
 "\n"
-"Een <a href=\"https://www.odoo.com/app/ecommerce\">Open Source e-commerce</"
-"a>\n"
+"Een <a href=\"https://www.odoo.com/app/ecommerce\">Open Source e-commerce</a>"
+"\n"
 "zoals die van Odoo heb je nog nooit eerder gezien. Je krijgt een geweldige "
 "productcatalogus en geweldige pagina's met productbeschrijvingen.\n"
 "\n"
@@ -38085,7 +38239,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/res_users.py:0
 msgid "Only internal users can create API keys"
-msgstr "Alleen interne gebruikers kunnen API keys maken"
+msgstr "Alleen interne gebruikers kunnen API-sleutels"
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_res_currency_rate_unique_name_per_day
@@ -38110,7 +38264,7 @@ msgid ""
 "Only the portal users can delete their accounts. The user(s) %s can not be "
 "deleted."
 msgstr ""
-"Alleen de portalgebruikers kunnen hun accounts verwijderen. De gebruiker(s) "
+"Alleen de portaalgebruikers kunnen hun accounts verwijderen. De gebruiker(s) "
 "%s kunnen niet worden verwijderd."
 
 #. module: base
@@ -38177,8 +38331,7 @@ msgstr "Optie"
 #: model:ir.model.fields,help:base.field_ir_actions_act_window__domain
 msgid ""
 "Optional domain filtering of the destination data, as a Python expression"
-msgstr ""
-"Optionele domeinfiltering van de doelgegevens, als een Python-expressie"
+msgstr "Optionele domeinfiltering van de doelgegevens, als een Python-expressie"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_actions_act_url__help
@@ -38840,7 +38993,7 @@ msgstr "POEdit"
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_no_followup
 msgid "POS \"no followup\" handeling."
-msgstr ""
+msgstr "Gebruik van 'Geen betaalherinnering' in Kassa."
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_pos_barcodelookup
@@ -38925,7 +39078,7 @@ msgstr "Kassa Mercado Pago"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_pos_no_followup
 msgid "POS No Followup"
-msgstr ""
+msgstr "Kassa 'Geen betaalherinnering'"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_pos_paytm
@@ -39793,7 +39946,7 @@ msgstr "Peppol"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_peppol_selfbilling
 msgid "Peppol Self Billing"
-msgstr ""
+msgstr "Peppol Self-billing"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_theme_personal
@@ -39803,7 +39956,7 @@ msgstr "Privé"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_personal_trainer
 msgid "Personal Trainer"
-msgstr "Persoonlijke Trainer"
+msgstr "Personal Trainer"
 
 #. module: base
 #: model_terms:res.partner,website_description:base.res_partner_2
@@ -39888,7 +40041,7 @@ msgstr "Apotheek"
 #. module: base
 #: model:res.country,name:base.ph
 msgid "Philippines"
-msgstr "Filipijnen"
+msgstr "Filippijnen"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_ph
@@ -40026,8 +40179,8 @@ msgid ""
 "Please confirm that you want to <b>irreversibly</b> make this database a "
 "demo database."
 msgstr ""
-"Bevestig alsjeblieft dat je van deze database een demo database wilt maken, "
-"deze optie is <b>onomkeerbaar</b>."
+"Bevestig alsjeblieft dat je van deze database een testdatabase wilt maken, "
+"want deze optie is <b>onomkeerbaar</b>."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_access_view_form
@@ -40169,17 +40322,17 @@ msgstr "Polen - Loonadministratie met Boekhouding"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pl_reports_account_saft
 msgid "Poland - SAFT Income Tax Report (JPK KR PD)"
-msgstr ""
+msgstr "Polen - SAFT inkomstenbelasting (JPK KR PD)"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pl_taxable_supply_date
 msgid "Poland - Taxable Supply Date"
-msgstr ""
+msgstr "Polen - Datum van belastbare handeling"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_pl_edi
 msgid "Polish E-Invoicing FA(3)"
-msgstr ""
+msgstr "Poolse elektronische facturatie FA(3)"
 
 #. module: base
 #: model:res.groups,name:base.group_portal
@@ -40194,7 +40347,7 @@ msgstr "Portaal beoordeling"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_users_search
 msgid "Portal Users"
-msgstr "Portalgebruikers"
+msgstr "Portaalgebruikers"
 
 #. module: base
 #: model:res.groups,comment:base.group_portal
@@ -41126,7 +41279,7 @@ msgstr "Python-methode die een actie retourneert"
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_Q
 msgid "Q - HUMAN HEALTH AND SOCIAL WORK ACTIVITIES"
-msgstr "Q - MENSELIJKE GEZONDHEID EN SOCIALE WERKACTIVITEITEN"
+msgstr "Q - MENSELIJKE GEZONDHEID EN SOCIAAL WERK"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_ui_view__type__qweb
@@ -41314,7 +41467,7 @@ msgstr "Qweb veld afbeelding"
 #. module: base
 #: model:ir.model,name:base.model_ir_qweb_field_integer
 msgid "Qweb Field Integer"
-msgstr "Qweb veld interger"
+msgstr "Qweb-veld Geheel getal"
 
 #. module: base
 #: model:ir.model,name:base.model_ir_qweb_field_many2one
@@ -41603,7 +41756,7 @@ msgstr "Recursiefout in module-afhankelijkheden!"
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "Recursion found in child server actions"
-msgstr "Recursie gevonden in de onderliggende server acties"
+msgstr "Recursie gevonden in onderliggende serveracties"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_data__reference
@@ -41703,12 +41856,12 @@ msgstr "Resterend"
 #: model:ir.module.category,name:base.module_category_human_resources_remote_work
 #: model:ir.module.module,shortdesc:base.module_hr_homeworking
 msgid "Remote Work"
-msgstr "Op afstand werken"
+msgstr "Telewerk"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_hr_homeworking_calendar
 msgid "Remote Work with calendar"
-msgstr "Op afstand werken met kalender"
+msgstr "Telewerk met kalender"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__ir_asset__directive__remove
@@ -42085,7 +42238,7 @@ msgstr "Roumenië - Boekhoudrapporten"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_ro_cpv_code
 msgid "Romania - CPV Code"
-msgstr ""
+msgstr "Roemenië - CPV-code"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_ro_edi_stock
@@ -42120,7 +42273,7 @@ msgstr "Roemenië - SAF-T Import"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_ro_efactura_synchronize
 msgid "Romania - Synchronize E-Factura"
-msgstr ""
+msgstr "Roemenië - E-Factura synchroniseren"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_ro_saft
@@ -42237,7 +42390,7 @@ msgstr "Rupiah"
 #. module: base
 #: model:res.country,name:base.ru
 msgid "Russian Federation"
-msgstr "Rusland"
+msgstr "Russische Federatie"
 
 #. module: base
 #: model:res.country,name:base.rw
@@ -42257,7 +42410,7 @@ msgstr "Rwanda - Boekhoudrapporten"
 #. module: base
 #: model:res.country,name:base.re
 msgid "Réunion"
-msgstr "Réunion"
+msgstr "Reünie"
 
 #. module: base
 #: model:res.partner.industry,full_name:base.res_partner_industry_S
@@ -42424,7 +42577,7 @@ msgstr "Saint Kitts en Nevis"
 #. module: base
 #: model:res.country,name:base.lc
 msgid "Saint Lucia"
-msgstr "Saint Lucia"
+msgstr "Santa Lucia"
 
 #. module: base
 #: model:res.country,name:base.mf
@@ -42604,14 +42757,14 @@ msgid ""
 msgstr ""
 "Verkoop Abonnementen Voorraad\n"
 "\n"
-"Verkoop Abonnementsn Voorraad is een brugmodule tussen sale_subscription en\n"
+"Verkoop Abonnementen Voorraad is een brugmodule tussen sale_subscription en\n"
 "sale_stock. Het doel van de module is om de gebruiker toe te laten om\n"
 "een abonnementverkooporder te maken met voorraadproducten waardoor \n"
-"een terugkerende leveringsbon en de terugkerende facturatie van deze "
+"een terugkerende leveringsorder en de terugkerende facturatie van deze "
 "producten worden bereikt.\n"
 "Functies:\n"
 "- Het aanmaken van terugkerende voorraadproducten toestaan\n"
-"- Het automatisch aanmaken van leveringsbonnen voor de terugkerende "
+"- Het automatisch aanmaken van leveringsbonnen voor de herhalende "
 "voorraadproducten\n"
 "- Het factureren van geleverde terugkerende producten aan het einde van de "
 "facturatieperiode\n"
@@ -42660,7 +42813,7 @@ msgstr "Verkoop"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
 msgid "Sales & Purchase"
-msgstr "Verkopen & Inkopen"
+msgstr "Verkoop & Inkoop"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_sale_async_emails
@@ -42969,7 +43122,7 @@ msgstr "Zoek partnercategorie"
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.res_partner_industry_view_search
 msgid "Search Partner Industry"
-msgstr "Zoek branche van partner"
+msgstr "Zoek sector van partner"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_act_window__search_view_id
@@ -43063,7 +43216,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_model_fields__selectable
 msgid "Selectable"
-msgstr "Kiesbaar"
+msgstr "Selecteerbaar"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.base_partner_merge_automatic_wizard_form
@@ -43198,7 +43351,7 @@ msgstr "Webhook notificatie verzenden"
 #. module: base
 #: model:ir.module.module,summary:base.module_account_peppol_selfbilling
 msgid "Send and receive self-billing invoices on PEPPOL"
-msgstr ""
+msgstr "Verzend en ontvang verkoopfacturen op basis van Self-billing via PEPPOL"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_sign
@@ -43843,7 +43996,7 @@ msgid ""
 msgstr ""
 "Een bedrijfscontrole overslaan voor model %(model_name)s. De velden %"
 "(field_names)s zijn ingesteld als bedrijfsafhankelijk, maar het model heeft "
-"geen `company_id` of `company_ids` veld!"
+"geen veld `company_id` of `company_ids`!"
 
 #. module: base
 #. odoo-python
@@ -44030,7 +44183,7 @@ msgstr "Sorry, je hebt geen toegang tot dit document."
 #. odoo-python
 #: code:addons/base/models/ir_attachment.py:0
 msgid "Sorry, you are not allowed to write on this document"
-msgstr "Sorry, je mag niet op dit document schrijven"
+msgstr "Sorry, je mag dit document niet bewerken"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_filters__sort
@@ -44604,7 +44757,7 @@ msgstr "Sla werknemerscontracten op in de Document-app"
 #. module: base
 #: model:ir.module.module,summary:base.module_documents_hr_payroll
 msgid "Store employee payslips in the Document app"
-msgstr "Loonstroken werknemer opslaan in de documenten app"
+msgstr "Loonstroken van werknemers opslaan in de Documenten-app"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_documents_l10n_ke_hr_payroll
@@ -44626,7 +44779,7 @@ msgstr "Sla declaratie-documenten op in de Documenten-app"
 #. module: base
 #: model:ir.module.module,summary:base.module_documents_l10n_ch_hr_payroll
 msgid "Store individual accounts in Documents application"
-msgstr "Bewaar individuele accounts in de Documenten-applicatie"
+msgstr "Bewaar individuele rekeningen in de Documenten-app"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_documents_l10n_hk_hr_payroll
@@ -44749,7 +44902,7 @@ msgstr "Achtervoegsel"
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_sequence__suffix
 msgid "Suffix value of the record for the sequence"
-msgstr "Volgnummer achtervoegsel voor het record"
+msgstr "Volgnummer achtervoegsel voor de reeks"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_module_module__summary
@@ -44769,12 +44922,12 @@ msgstr "Aanvullende argumenten"
 #. module: base
 #: model:ir.module.category,name:base.module_category_supply_chain
 msgid "Supply Chain"
-msgstr "Leverancier"
+msgstr "Supply Chain"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_pl_edi
 msgid "Support for FA(3) electronic invoices in Poland via KSeF"
-msgstr ""
+msgstr "Ondersteuning voor FA(3) elektronische facturatie in Polen via KSeF"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_website_event_track_live
@@ -44958,9 +45111,8 @@ msgid ""
 "T - ACTIVITIES OF HOUSEHOLDS AS EMPLOYERS; UNDIFFERENTIATED GOODS- AND "
 "SERVICES-PRODUCING ACTIVITIES OF HOUSEHOLDS FOR OWN USE"
 msgstr ""
-"T - ACTIVITEITEN VAN HUISHOUDENS ALS WERKGEVER; NIET-GEDIFFERENTIEERDE "
-"GOEDEREN- EN DIENSTENPRODUCERENDE ACTIVITEITEN VAN HUISHOUDENS VOOR EIGEN "
-"GEBRUIK"
+"T - HUISHOUDENS ALS WERKGEVER; NIET-GEDIFFERENTIEERDE GOEDEREN- EN "
+"DIENSTENPRODUCERENDE ACTIVITEITEN VAN HUISHOUDENS VOOR EIGEN GEBRUIK"
 
 #. module: base
 #: model:ir.model.fields.selection,name:base.selection__base_language_export__format__tgz
@@ -46132,7 +46284,7 @@ msgid ""
 "[('color','=','red')]"
 msgstr ""
 "Het optionele domein om mogelijke waardes voor relatievelden te beperken, in "
-"de vorm van een Python uitdrukking bestaande uit een lijst van triplets. "
+"de vorm van een Python-expressie bestaande uit een lijst van triplets. "
 "Bijvoorbeeld: [('color','=','red')]"
 
 #. module: base
@@ -46245,11 +46397,11 @@ msgid ""
 "(record_id)s."
 msgstr ""
 "Het record %(xml_id)s heeft het modulevoorvoegsel %(module_name)s. Dit is "
-"het gedeelte vóór de '.' in de externe id. Omdat het voorvoegsel naar een "
-"bestaande module verwijst, wordt het record verwijderd wanneer de module "
-"wordt geüpgraded. Gebruik geen voorvoegsel en geen punt, of een voorvoegsel "
-"dat geen bestaande module is. Bijvoorbeeld __import__, resulterend in de "
-"externe id __import__.%(record_id)s."
+"het gedeelte vóór de '.' in de externe id. Omdat het voorvoegsel verwijst "
+"naar een bestaande module, zou het record worden verwijderd wanneer de "
+"module wordt geüpgraded. Gebruik geen voorvoegsel en geen punt, of een "
+"voorvoegsel dat geen bestaande module is. Bijvoorbeeld __import__, wat "
+"resulteert in de externe id __import__.%(record_id)s."
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_company__company_registry
@@ -46761,8 +46913,8 @@ msgid ""
 "*Recruitment* app."
 msgstr ""
 "Met deze module kun je je beschikbare vacatures op je website publiceren en "
-"de ingediende aanvragen gemakkelijk bijhouden. Het komt als een add-on van "
-"de  Werving en selectie -app."
+"de ingediende aanvragen gemakkelijk bijhouden. Het komt als een add-on van de"
+"  Werving en selectie -app."
 
 #. module: base
 #: model:ir.module.module,description:base.module_product_barcodelookup
@@ -47378,8 +47530,8 @@ msgid ""
 "remaining=task_remaining_count)</code>"
 msgstr ""
 "Om de voortgang voor geplande actie-jobs te melden en een melding opnieuw te "
-"triggeren als er nog taken over zijn, gebruik "
-"<code>env['ir.cron']._notify_progress(done=task_done_count, "
+"triggeren als er nog taken over zijn, gebruik <code>"
+"env['ir.cron']._notify_progress(done=task_done_count, "
 "remaining=task_remaining_count)</code>"
 
 #. module: base
@@ -47393,7 +47545,7 @@ msgstr ""
 #: model:ir.module.category,name:base.module_category_productivity_to-do
 #: model:ir.module.module,shortdesc:base.module_project_todo
 msgid "To-Do"
-msgstr "To-Do"
+msgstr "To-do"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.ir_actions_todo_tree
@@ -47777,7 +47929,7 @@ msgstr "Turkije - Nilvera  E-Factuur"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_tr_nilvera_einvoice_extended
 msgid "Türkiye - Nilvera E-Invoice Extended"
-msgstr ""
+msgstr "Turkije - Nilvera elektronische facturatie uitgebreid"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_tr_hr_payroll
@@ -47965,7 +48117,7 @@ msgid ""
 "Unable to delete %(record)s because it is used as the default value of %"
 "(field)s"
 msgstr ""
-"Kan %(record)s niet verwijderen omdat het wordt gebruikt als de "
+"%(record)s kan niet worden verwijderd omdat het wordt gebruikt als "
 "standaardwaarde van %(field)s"
 
 #. module: base
@@ -48219,8 +48371,8 @@ msgstr "Onbekend veld \"%(model)s.%(field)s\" in %(use)s)"
 msgid ""
 "Unknown field name \"%(field_name)s\" in related field \"%(related_field)s\""
 msgstr ""
-"Onbekende veldnaam \"%(field_name)s\" in gerelateerd veld \"%"
-"(related_field)s\""
+"Onbekende veldnaam \"%(field_name)s\" in gerelateerd veld \"%(related_field)"
+"s\""
 
 #. module: base
 #. odoo-python
@@ -48383,7 +48535,7 @@ msgstr "Uruguay - Elektronische factuur"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_uy_website_sale
 msgid "Uruguay Website"
-msgstr ""
+msgstr "Website voor Uruguay"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_uy_pos
@@ -48407,8 +48559,7 @@ msgstr "Gebruik '1' voor ja en '0' voor nee"
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_loyalty
 msgid "Use Coupons, Gift Cards and Loyalty programs in Point of Sale"
-msgstr ""
-"Gebruik kortingsbonnen, cadeaubonnen en loyaliteitsprogramma's in Kassa"
+msgstr "Gebruik kortingsbonnen, cadeaubonnen en loyaliteitsprogramma's in Kassa"
 
 #. module: base
 #: model:ir.module.module,description:base.module_pos_self_order_epson_printer
@@ -48567,7 +48718,7 @@ msgstr ""
 #. module: base
 #: model:ir.model.fields,help:base.field_res_users__login
 msgid "Used to log into the system"
-msgstr "Gebruikt voor aanmelding aan het systeem"
+msgstr "Wordt gebruikt om in te loggen op het systeem"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_res_company__sequence
@@ -49953,7 +50104,7 @@ msgstr "Je kunt niet twee gebruikers met dezelfde login hebben!"
 msgid ""
 "You can not remove API keys unless they're yours or you are a system user"
 msgstr ""
-"Je kunt API keys alleen verwijderen als ze van je zijn of als je een "
+"Je kunt API-sleutels alleen verwijderen als ze van je zijn of als je een "
 "systeemgebruiker bent"
 
 #. module: base
@@ -50063,7 +50214,7 @@ msgstr "Het is niet mogelijk een recursieve partnerhiërarchie te maken."
 #. odoo-python
 #: code:addons/base/models/ir_ui_view.py:0
 msgid "You cannot create recursive inherited views."
-msgstr "Het is niet mogelijk een recursieve overerfde weergave te maken."
+msgstr "Het is niet mogelijk een recursieve overgeërfde weergave te maken."
 
 #. module: base
 #: model:ir.model.constraint,message:base.constraint_ir_sequence_date_range_unique_range_per_sequence
@@ -50087,7 +50238,7 @@ msgid ""
 "You cannot delete %(to_delete_record)s, as it is used by %"
 "(on_restrict_record)s"
 msgstr ""
-"Je kunt %(to_delete_record)s niet verwijderen, omdat deze wordt gebruikt "
+"%(to_delete_record)s kan niet worden verwijderd, omdat het wordt gebruikt "
 "door %(on_restrict_record)s"
 
 #. module: base
@@ -50214,8 +50365,8 @@ msgid ""
 "You cannot use “%(property_name)s” because the linked “%(model_name)s” model "
 "doesn't exist or is invalid"
 msgstr ""
-"Je kunt “%(property_name)s” niet gebruiken omdat het gekoppeld model “%"
-"(model_name)s” niet bestaat of ongeldig is"
+"Je kunt \"%(property_name)s\" niet gebruiken omdat het gekoppelde model \"%"
+"(model_name)s\" niet bestaat of ongeldig is"
 
 #. module: base
 #. odoo-python
@@ -50227,9 +50378,9 @@ msgid ""
 "\n"
 "Operation: %(operation)s"
 msgstr ""
-"Je hebt onvoldoende rechten om toegang te krijgen tot de velden \"%"
-"(fields)s\" op %(document_kind)s (%(document_model)s). Neem contact op met "
-"je systeembeheerder.\n"
+"Je hebt onvoldoende rechten om toegang te krijgen tot de velden \"%(fields)"
+"s\" op %(document_kind)s (%(document_model)s). Neem contact op met je "
+"systeembeheerder.\n"
 "\n"
 "Bewerking: %(operation)s"
 
@@ -50237,7 +50388,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/models/ir_actions.py:0
 msgid "You don't have enough access rights to run this action."
-msgstr "Je hebt niet voldoende rechten om deze actie uit te voeren."
+msgstr "Je hebt onvoldoende toegangsrechten om deze actie uit te voeren."
 
 #. module: base
 #. odoo-python
@@ -50425,7 +50576,7 @@ msgstr "actief"
 #. odoo-python
 #: code:addons/models.py:0
 msgid "allowed for groups %s"
-msgstr "toegestaan voor de groepen %s"
+msgstr "Toegestaan voor de groepen %s"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_partner_form
@@ -50698,12 +50849,12 @@ msgstr "eCommerce/Gelato brug"
 #: model:ir.module.category,name:base.module_category_website_elearning
 #: model:ir.module.module,shortdesc:base.module_website_slides
 msgid "eLearning"
-msgstr "eLearning"
+msgstr "E-learning"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_services_expenses
 msgid "expenses"
-msgstr "declaraties"
+msgstr "onkosten"
 
 #. module: base
 #. odoo-python

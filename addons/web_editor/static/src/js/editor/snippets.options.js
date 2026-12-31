@@ -1996,8 +1996,8 @@ const MediapickerUserValueWidget = UserValueWidget.extend({
             noIcons: true,
             noDocuments: true,
             isForBgVideo: true,
-            vimeoPreviewIds: ['528686125', '430330731', '509869821', '397142251', '763851966', '486931161',
-                '499761556', '1092009120', '728584384', '865314310', '511727912', '466830211'],
+            vimeoPreviewIds: ['528686125', '430330731', '745787040', '397142251', '763851966', '486931161',
+                '385559735', '644752175', '728584384', '865314310', '511727912', '466830211'],
             'res_model': $editable.data('oe-model'),
             'res_id': $editable.data('oe-id'),
             save,
@@ -2290,7 +2290,7 @@ const ListUserValueWidget = UserValueWidget.extend({
         }
         currentValues.forEach(value => {
             if (typeof value === 'object') {
-                const recordData = value;
+                const recordData = { ...value };
                 const { id, display_name } = recordData;
                 delete recordData.id;
                 delete recordData.display_name;

@@ -115,7 +115,7 @@ class MassMailing(models.Model):
         copy=False,
         help="Date at which the mailing was or will be sent.")
     # don't translate 'body_arch', the translations are only on 'body_html'
-    body_arch = fields.Html(string='Body', translate=False, sanitize='email_outgoing', sanitize_output_method="html")
+    body_arch = fields.Html(string='Body', translate=False, sanitize='email_outgoing', sanitize_output_method="html", render_engine='qweb')
     body_html = fields.Html(
         string='Body converted to be sent by mail', sanitize='email_outgoing',
         render_engine='qweb', render_options={'post_process': True})
@@ -911,7 +911,7 @@ class MassMailing(models.Model):
         }
 
     def _get_ab_testing_siblings_mailings(self):
-        return self.campaign_id.mailing_mail_ids.filtered(lambda m: m.ab_testing_enabled)
+        return self.with_context(prefetch_fields=False).campaign_id.mailing_mail_ids.filtered(lambda m: m.ab_testing_enabled)
 
     def _get_ab_testing_winner_selection(self):
         ab_testing_winner_selection_description = dict(
@@ -1045,9 +1045,19 @@ class MassMailing(models.Model):
         done_res_ids = {record['res_id'] for record in already_mailed}
         return [rid for rid in res_ids if rid not in done_res_ids]
 
+    def _get_recipient_base_url(self):
+        """ Base URL of the recipient record passed in context when sending,
+        so links stay on the recipient's website in multi-website setups (see
+        mail.mail). Only a recordset is used, never a plain value, so a context
+        set from an RPC call cannot redirect the links to another host. """
+        recipient = self.env.context.get('mailing_recipient_record')
+        if isinstance(recipient, models.BaseModel):
+            return recipient.get_base_url()
+        return self.get_base_url()
+
     def _get_unsubscribe_oneclick_url(self, email_to, res_id):
         url = werkzeug.urls.url_join(
-            self.get_base_url(), 'mailing/%(mailing_id)s/unsubscribe_oneclick?%(params)s' % {
+            self._get_recipient_base_url(), 'mailing/%(mailing_id)s/unsubscribe_oneclick?%(params)s' % {
                 'mailing_id': self.id,
                 'params': werkzeug.urls.url_encode({
                     'document_id': res_id,
@@ -1060,7 +1070,7 @@ class MassMailing(models.Model):
 
     def _get_unsubscribe_url(self, email_to, res_id):
         url = werkzeug.urls.url_join(
-            self.get_base_url(), 'mailing/%(mailing_id)s/confirm_unsubscribe?%(params)s' % {
+            self._get_recipient_base_url(), 'mailing/%(mailing_id)s/confirm_unsubscribe?%(params)s' % {
                 'mailing_id': self.id,
                 'params': werkzeug.urls.url_encode({
                     'document_id': res_id,
@@ -1073,7 +1083,7 @@ class MassMailing(models.Model):
 
     def _get_view_url(self, email_to, res_id):
         url = werkzeug.urls.url_join(
-            self.get_base_url(), 'mailing/%(mailing_id)s/view?%(params)s' % {
+            self._get_recipient_base_url(), 'mailing/%(mailing_id)s/view?%(params)s' % {
                 'mailing_id': self.id,
                 'params': werkzeug.urls.url_encode({
                     'document_id': res_id,

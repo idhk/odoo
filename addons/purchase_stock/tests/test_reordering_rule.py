@@ -354,6 +354,42 @@ class TestReorderingRule(TransactionCase):
         self.assertEqual(pol.product_qty, 2.0)
         self.assertEqual(rr.qty_to_order, 0.0)
 
+    def test_reordering_rule_and_mto_delivery(self):
+        """
+        Check that confirming a purchase through MTO after an automatic RR trigger does not merge the PO lines
+        """
+        warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
+        stock_location = warehouse.lot_stock_id
+        customer_location = self.env.ref('stock.stock_location_customers')
+        self.env['stock.warehouse.orderpoint'].create({
+            'location_id': stock_location.id,
+            'product_id': self.product_01.id,
+            'product_min_qty': 0,
+            'product_max_qty': 0,
+            'qty_multiple': 1,
+        })
+        mts_delivery, mto_delivery = self.env['stock.picking'].create([{
+            'picking_type_id': warehouse.out_type_id.id,
+            'location_id': stock_location.id,
+            'location_dest_id': customer_location.id,
+            'move_ids': [Command.create({
+                'name': self.product_01.name,
+                'product_id': self.product_01.id,
+                'product_uom_qty': qty,
+                'procure_method': procure_method,
+                'location_id': stock_location.id,
+                'location_dest_id': customer_location.id,
+            })],
+        } for qty, procure_method in [(10, 'make_to_stock'), (5, 'make_to_order')]])
+        mts_delivery.action_confirm()
+        mto_delivery.action_confirm()
+
+        pols = self.env['purchase.order.line'].search([('product_id', '=', self.product_01.id)])
+        self.assertRecordValues(pols.sorted('product_qty'), [
+            {'product_qty': 5.0},
+            {'product_qty': 10.0},
+        ])
+
     def test_replenish_report_1(self):
         """Tests the auto generation of manual orderpoints.
 
@@ -1608,3 +1644,49 @@ class TestReorderingRule(TransactionCase):
         self.assertRecordValues(purchase_order_line, [
             {'product_uom_qty': 100, 'move_dest_ids': [delivery.move_ids.id, delivery.backorder_ids.move_ids.id]}
         ])
+
+    def test_replenish_expired_seller(self):
+        self.product_01.standard_price = 50.0
+        self.product_01.seller_ids.price = 100.0
+        warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
+        orderpoint = self.env['stock.warehouse.orderpoint'].with_user(2).create({
+            'warehouse_id': warehouse.id,
+            'location_id': warehouse.lot_stock_id.id,
+            'product_id': self.product_01.id,
+            'product_min_qty': 0.0,
+            'product_max_qty': 10.0,
+            'trigger': 'manual',
+        })
+        orderpoint.qty_to_order = 5.0
+        orderpoint.action_replenish()
+        po = self.env['purchase.order'].search([('partner_id', '=', self.partner.id)], order='id desc', limit=1)
+        self.assertRecordValues(po.order_line, [{
+            'product_id': self.product_01.id,
+            'product_qty': 5.0,
+            'price_unit': 100.0,
+        }])
+
+        # Expire the seller
+        self.product_01.seller_ids.date_end = Date.today() - td(days=1)
+        # Second replenishment with expired seller using the same orderpoint
+        orderpoint.qty_to_order = 1.0
+        orderpoint.action_replenish()
+        self.assertRecordValues(po.order_line, [{
+            'product_id': self.product_01.id,
+            'product_qty': 6.0,
+            'price_unit': 100.0,
+        }])
+
+    def test_set_supplier_in_orderpoint_uses_buy_route(self):
+        """ Set as Supplier on an orderpoint should assign the warehouse's Buy route """
+        warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
+        orderpoint = self.env['stock.warehouse.orderpoint'].create({
+            'warehouse_id': warehouse.id,
+            'location_id': warehouse.lot_stock_id.id,
+            'product_id': self.product_01.id,
+            'product_min_qty': 0,
+            'product_max_qty': 0,
+        })
+        self.assertFalse(orderpoint.route_id)
+        self.product_01.seller_ids.with_context(orderpoint_id=orderpoint.id).action_set_supplier()
+        self.assertEqual(orderpoint.route_id, warehouse.buy_pull_id.route_id, 'Buy route should be selected')

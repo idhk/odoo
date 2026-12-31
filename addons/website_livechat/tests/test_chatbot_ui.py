@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+import json
+
+from markupsafe import Markup
+
 from odoo import Command, tests
+from odoo.addons.bus.models.bus import json_dump
 from odoo.addons.im_livechat.tests.chatbot_common import ChatbotCase
 from odoo.addons.website_livechat.tests.common import TestLivechatCommon as TestWebsiteLivechatCommon
 from odoo.addons.im_livechat.tests.common import TestImLivechatCommon
+from odoo.tools import html2plaintext
 
 
 @tests.tagged('post_install', '-at_install')
@@ -77,10 +83,10 @@ class TestLivechatChatbotUI(TestImLivechatCommon, TestWebsiteLivechatCommon, Cha
             ("I help lost visitors find their way.", operator, False),
             ("How can I help you?", operator, self.step_dispatch_operator),
             ("I want to speak with an operator", False, False),
-            ("I will transfer you to a human", operator, False),
+            ("I will transfer you to a human.", operator, False),
+            # Wrap with div to keep html2plaintext output consistent for comparison.
             (
-                'invited <a href="#" data-oe-model="res.partner" data-oe-id="'
-                f'{operator_member.partner_id.id}">@Operator Michel</a> to the channel',
+                f'<div class="o_mail_notification">invited <a href="#" data-oe-model="res.partner" data-oe-id="{operator_member.partner_id.id}">@Operator Michel</a> to the channel</div>',
                 self.chatbot_script.operator_partner_id,
                 False,
             ),
@@ -109,6 +115,13 @@ class TestLivechatChatbotUI(TestImLivechatCommon, TestWebsiteLivechatCommon, Cha
                         ('mail_message_id', '=', conversation_message.id)
                     ], limit=1).user_script_answer_id
                 )
+        # History should only include messages after the conversation restart.
+        history = livechat_discuss_channel._get_channel_history()
+        visitor_partner = conversation_messages.author_id.filtered(lambda p: p != operator)
+        expected_history = Markup("").join(
+            Markup("%s: %s<br/>") % (operator.name if operator else visitor_partner.name or livechat_discuss_channel.anonymous_name, html2plaintext(body)) for body, operator, _ in expected_messages[-6:]
+        )
+        self.assertEqual(history, expected_history)
 
     def test_complete_chatbot_flow_ui(self):
         tests.new_test_user(self.env, login="portal_user", groups="base.group_portal")
@@ -130,6 +143,15 @@ class TestLivechatChatbotUI(TestImLivechatCommon, TestWebsiteLivechatCommon, Cha
         self.livechat_channel.user_ids += bob_operator
         test_page_url = f"/chatbot/{'-'.join(self.chatbot_script.title.split(' '))}-{self.chatbot_script.id}/test"
         self.start_tour(test_page_url, "website_livechat_chatbot_test_page_tour", login="bob_user")
+        # tests never deliver the /help reply to the page, so check that it was recorded instead
+        notifications = self.env["bus.bus"].search([
+            ("channel", "=", json_dump((self.cr.dbname, "res.partner", bob_operator.partner_id.id)))
+        ])
+        help_notification = notifications.filtered(
+            lambda notif: json.loads(notif.message)["type"] == "discuss.channel/transient_message"
+        )
+        self.assertEqual(len(help_notification), 1)
+        self.assertIn("@Testing Bot", help_notification.message)
 
     def test_chatbot_redirect(self):
         chatbot_redirect_script = self.env["chatbot.script"].create(
@@ -212,6 +234,18 @@ class TestLivechatChatbotUI(TestImLivechatCommon, TestWebsiteLivechatCommon, Cha
         default_website.channel_id = livechat_channel.id
         self.env.ref("website.default_website").channel_id = livechat_channel.id
         self.start_tour("/contactus", "website_livechat.chatbot_trigger_selection")
+
+    def test_chatbot_lang_change(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env.ref("website.default_website").language_ids = self.env["res.lang"].search(
+            [("code", "in", ("fr_FR", "en_US"))],
+        )
+        self.step_hello.update_field_translations("message", {"fr_FR": "Bonjour ! Je suis un bot !"})
+        self.step_dispatch.update_field_translations(
+            "message", {"fr_FR": "Comment puis-je vous aider ?"},
+        )
+        self.step_dispatch_pricing.update_field_translations("name", {"fr_FR": "Question de prix"})
+        self.start_tour("/", "website_livechat_chatbot_lang_change")
 
     def test_chatbot_fw_operator_matching_lang(self):
         fr_op = self._create_operator(lang_code="fr_FR")

@@ -464,14 +464,15 @@ window.SelectorEngine.find = function (...args) {
 registry.slider = publicWidget.Widget.extend({
     selector: '.carousel',
     disabledInEditableMode: false,
-    edit_events: {
-        'content_changed': '_onContentChanged',
-    },
 
     /**
      * @override
      */
     start: function () {
+        if (this.editableMode) {
+            window.top.$(this.$el[0]).on('content_changed', () => this._onContentChanged());
+            window.top.$(this.$el[0]).on('image_changed', () => this._onContentChanged());
+        }
         this.$('img').on('load.slider', () => this._computeHeights());
         this._computeHeights();
         $(window).on('resize.slider', debounce(() => this._computeHeights(), 250));
@@ -948,7 +949,12 @@ registry.backgroundVideo = publicWidget.Widget.extend(MobileYoutubeAutoplayMixin
     start: function () {
         var proms = [this._super(...arguments)];
 
-        this.videoSrc = this.el.dataset.bgVideoSrc;
+        this.videoSrc = this.el.dataset.bgVideoSrc
+            && wUtils.verifyHttpsUrl(this.el.dataset.bgVideoSrc);
+        if (!this.videoSrc) {
+            return Promise.all(proms);
+        }
+        this.videoSrc = this.videoSrc.href;
         this.iframeID = uniqueId("o_bg_video_iframe_");
         proms.push(this._setupAutoplay(this.videoSrc));
         if (this.isYoutubeVideo && this.isMobileEnv && !this.videoSrc.includes('enablejsapi=1')) {
@@ -1001,7 +1007,7 @@ registry.backgroundVideo = publicWidget.Widget.extend(MobileYoutubeAutoplayMixin
 
         $(window).off('resize.' + this.iframeID);
 
-        this.throttledUpdate.cancel();
+        this.throttledUpdate?.cancel();
 
         if (this.$bgVideoContainer) {
             this.$bgVideoContainer.remove();

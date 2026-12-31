@@ -1,6 +1,8 @@
 import { isBlock } from "@html_editor/utils/blocks";
 import { blendColors } from "@html_editor/utils/color";
 import { getAdjacentPreviousSiblings } from "@html_editor/utils/dom_traversal";
+import { backgroundImageCssToParts } from "@html_editor/utils/image";
+import { loadImage, loadImageInfo } from "@html_editor/utils/image_processing";
 
 function parentsGet(node, root = undefined) {
     const parents = [];
@@ -38,6 +40,7 @@ const RE_PADDING_MATCH = /[ ]*padding[^;]*;/g;
 const RE_PADDING = /([\d.]+)/;
 const RE_WHITESPACE = /[\s\u200b]*/;
 const SELECTORS_IGNORE = /(^\*$|:hover|:before|:after|:active|:link|::|'|\([^(),]+[,(])|@page/;
+const RE_THEME_COLOR_CLASS = /^bg-o-color-\d+$/;
 // CSS properties relating to font, which Outlook seem to have trouble inheriting.
 const FONT_PROPERTIES_TO_INHERIT = [
     "color",
@@ -513,8 +516,13 @@ export function classToStyle(element, cssRules) {
         // Flexbox
         for (const styleName of node.style) {
             if (styleName.includes("flex") || `${node.style[styleName]}`.includes("flex")) {
+                // inline-flex falls back to inline-block so inline elements (e.g. buttons) keep their box
+                const fallback =
+                    styleName === "display" && node.style[styleName] === "inline-flex"
+                        ? "inline-block"
+                        : "";
                 writes.push(() => {
-                    node.style[styleName] = "";
+                    node.style[styleName] = fallback;
                 });
             }
         }
@@ -538,6 +546,18 @@ export function classToStyle(element, cssRules) {
                 node.setAttribute("style", style);
                 if (node.style.width) {
                     node.setAttribute("width", node.style.width.replace("px", "").trim());
+                }
+            });
+        }
+
+        const themeColorClasses = [...node.classList].filter((c) => RE_THEME_COLOR_CLASS.test(c));
+        if (themeColorClasses.length) {
+            writes.push(() => {
+                for (const cls of themeColorClasses) {
+                    node.classList.remove(cls);
+                }
+                if (!node.classList.length) {
+                    node.removeAttribute("class");
                 }
             });
         }
@@ -820,6 +840,7 @@ function enforceImagesResponsivity(element) {
  *                            specificity: number;}>
  */
 export async function toInline(element, cssRules) {
+    await waitUntilImagesLoaded(element);
     // Fix card-img-top heights (must happen before we transform everything).
     for (const imgTop of element.querySelectorAll(".card-img-top")) {
         imgTop.style.setProperty("height", _getHeight(imgTop) + "px");
@@ -835,6 +856,7 @@ export async function toInline(element, cssRules) {
     attachmentThumbnailToLinkImg(element);
     fontToImg(element);
     await svgToPng(element);
+    await webpToPng(element);
 
     // Fix img-fluid for Outlook.
     for (const image of element.querySelectorAll("img.img-fluid")) {
@@ -1435,38 +1457,134 @@ function responsiveToStaticForOutlook(element) {
     }
 }
 /**
+ * Convert image element to an image element with type png
+ *
+ * @param {HTMLElement} img
+ */
+async function convertToPng(img) {
+    // Make sure the image is loaded before we convert it.
+    await new Promise((resolve) => {
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+        if (img.complete) {
+            resolve();
+        }
+    });
+    const image = document.createElement("img");
+    const canvas = document.createElement("CANVAS");
+    const width = _getWidth(img);
+    const height = _getHeight(img);
+
+    canvas.setAttribute("width", width);
+    canvas.setAttribute("height", height);
+
+    for (const attribute of img.attributes) {
+        image.setAttribute(attribute.name, attribute.value);
+    }
+
+    try {
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+        image.setAttribute("src", canvas.toDataURL("png"));
+    } catch {
+        // A broken or cross-origin image can't be converted: keep its source.
+    }
+    image.setAttribute("width", width);
+    image.setAttribute("height", height);
+    return image;
+}
+/**
  * Convert images of type svg to png.
+ *
+ * @param {HTMLElement} editable
+ */
+async function svgToPng(editable) {
+    for (const svg of editable.querySelectorAll('img[src*=".svg"]')) {
+        const image = await convertToPng(svg);
+        svg.before(image);
+        svg.remove();
+    }
+}
+/**
+ * Convert images of type webp to png.
+ *
+ * @param {HTMLElement} editable
+ */
+async function webpToPng(editable) {
+    for (const webp of editable.querySelectorAll('img[src*=".webp"]')) {
+        const image = await convertToPng(webp);
+        webp.before(image);
+        webp.remove();
+    }
+
+    for (const webp of editable.querySelectorAll('[style*="background-image"][style*=".webp"]')) {
+        // Create an image element with the background image and replace the url
+        // with the png converted image url
+        const width = _getWidth(webp);
+        const height = _getHeight(webp);
+        const tempImage = document.createElement("img");
+        tempImage.setAttribute("src", webp.style.backgroundImage.slice(5, -2));
+        tempImage.setAttribute("width", width);
+        tempImage.setAttribute("height", height);
+        webp.before(tempImage);
+        const image = await convertToPng(tempImage);
+        webp.style.backgroundImage = `url(${image.getAttribute("src")})`;
+        tempImage.remove();
+    }
+}
+/**
+ * Turns the webp images into png ones saved by `savePendingImages`, as most
+ * mail clients cannot display webp.
  *
  * @param {HTMLElement} element
  */
-async function svgToPng(element) {
-    for (const svg of element.querySelectorAll('img[src*=".svg"]')) {
-        // Make sure the svg is loaded before we convert it.
-        await new Promise((resolve) => {
-            svg.onload = () => resolve();
-            if (svg.complete) {
-                resolve();
-            }
-        });
-        const image = document.createElement("img");
-        const canvas = document.createElement("CANVAS");
-        const width = _getWidth(svg);
-        const height = _getHeight(svg);
-
-        canvas.setAttribute("width", width);
-        canvas.setAttribute("height", height);
-        canvas.getContext("2d").drawImage(svg, 0, 0, width, height);
-
-        for (const attribute of svg.attributes) {
-            image.setAttribute(attribute.name, attribute.value);
+export async function convertWebpImages(element) {
+    const selector = 'img[src*=".webp"], [style*="background-image"][style*=".webp"]';
+    for (const el of element.querySelectorAll(selector)) {
+        const isBackground = !el.matches("img");
+        const src = isBackground
+            ? backgroundImageCssToParts(el.style.backgroundImage).url?.slice(5, -2)
+            : el.getAttribute("src");
+        // Keep the images from other sites, the browser cannot read them back.
+        if (new URL(src, window.location.href).origin !== window.location.origin) {
+            continue;
         }
-
-        image.setAttribute("src", canvas.toDataURL("png"));
-        image.setAttribute("width", width);
-        image.setAttribute("height", height);
-
-        svg.before(image);
-        svg.remove();
+        try {
+            await loadImageInfo(el, src);
+        } catch {
+            // Keep the images whose attachment the user cannot read.
+            continue;
+        }
+        const { originalId, mimetype, mimetypeBeforeConversion } = el.dataset;
+        // Keep the format picked in the image options.
+        if (mimetype && mimetype !== "image/webp" && mimetype !== mimetypeBeforeConversion) {
+            continue;
+        }
+        // Only an img can be saved as a new attachment.
+        if (!originalId && isBackground) {
+            continue;
+        }
+        let dataURL;
+        try {
+            const image = new Image();
+            image.src = src;
+            await image.decode();
+            const canvas = document.createElement("canvas");
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+            canvas.getContext("2d").drawImage(image, 0, 0);
+            dataURL = canvas.toDataURL("image/png");
+        } catch {
+            // Keep the images that the browser cannot load or read back.
+            continue;
+        }
+        el.dataset.mimetype = "image/png";
+        el.dataset.fileName = "image.png";
+        if (isBackground) {
+            el.dataset.bgSrc = dataURL;
+        } else {
+            el.setAttribute("src", dataURL);
+        }
+        el.classList.add(originalId ? "o_modified_image_to_save" : "o_b64_image_to_save");
     }
 }
 
@@ -1853,7 +1971,12 @@ function _getMatchedCSSRules(node, cssRules) {
     // flexboxes are not supported in Windows Outlook
     for (const styleName in processedStyle) {
         if (styleName.includes("flex") || `${processedStyle[styleName]}`.includes("flex")) {
-            delete processedStyle[styleName];
+            if (styleName === "display" && processedStyle[styleName] === "inline-flex") {
+                // inline-flex falls back to inline-block so inline elements (e.g. buttons) keep their box
+                processedStyle[styleName] = "inline-block";
+            } else {
+                delete processedStyle[styleName];
+            }
         }
     }
 
@@ -2046,4 +2169,12 @@ function correctBorderAttributes(style) {
         return style;
     }
     return style.trim().replace(/;?$/, "; border-style: solid;");
+}
+
+function waitUntilImagesLoaded(root) {
+    const promises = [];
+    for (const img of root.querySelectorAll('img[src]:not([src=""])')) {
+        promises.push(loadImage(img.getAttribute("src")));
+    }
+    return Promise.allSettled(promises);
 }

@@ -112,6 +112,28 @@ describe(parseUrl(import.meta.url), () => {
         ]);
     });
 
+    test("makeExpect with flags given as matcher options", () => {
+        const [customExpect, hooks] = makeExpect({ headless: true });
+
+        hooks.before();
+
+        customExpect(1).toBe(2, { not: true });
+        customExpect(1).not.toBe(1, { not: false });
+        customExpect("abc").toHaveLength(2, { not: true });
+        customExpect(5).toBeWithin(1, 2, { not: true });
+        customExpect(1).toBe(1, { silent: true });
+
+        const results = hooks.after();
+
+        expect(results.pass).toBe(true);
+        expect(results.events.map(({ label }) => label)).toEqual([
+            "toBe",
+            "toBe",
+            "toHaveLength",
+            "toBeWithin",
+        ]);
+    });
+
     test("makeExpect with unconsumed matchers", () => {
         const [customExpect, hooks] = makeExpect({ headless: true });
 
@@ -638,6 +660,14 @@ describe(parseUrl(import.meta.url), () => {
             }
 
             expect.verifySteps(DOM_MATCHERS.map(([matcher]) => matcher));
+        });
+
+        test("toHaveValue typed input", async () => {
+            await mountForTest(/* xml */ `
+                <input type="time" value="11:11" />
+            `);
+            expect("input").toHaveValue("1970-01-01T11:11:00.000Z");
+            expect("input").toHaveValue("11:11", { raw: true });
         });
     });
 });

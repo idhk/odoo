@@ -24,6 +24,18 @@ export const DISCUSS_ACTION_ID = 104;
 
 const { DateTime } = luxon;
 
+/** Same as a search by id, but archived channels are included. */
+export function find_channel(channelId) {
+    /** @type {import("mock_models").DiscussChannel} */
+    const DiscussChannel = MockServer.env["discuss.channel"];
+    return DiscussChannel.browse(
+        DiscussChannel.search(
+            [["id", "=", channelId]],
+            makeKwArgs({ context: { ...DiscussChannel.env.context, active_test: false } })
+        )
+    );
+}
+
 /** @param {import("./mock_model").MailGuest} guest */
 export const authenticateGuest = (guest) => {
     const { env } = MockServer;
@@ -163,6 +175,10 @@ async function load_attachments(request) {
         limit = 30,
         older_attachment_id = null,
     } = await parseRequestParams(request);
+    const channel = find_channel(channel_id);
+    if (!channel.length) {
+        return;
+    }
     const attachmentIds = IrAttachment.filter(
         ({ id, res_id, res_model }) =>
             res_id === channel_id &&
@@ -280,11 +296,8 @@ async function discuss_channel_fold(request) {
 registerRoute("/discuss/channel/info", discuss_channel_info);
 /** @type {RouteCallback} */
 async function discuss_channel_info(request) {
-    /** @type {import("mock_models").DiscussChannel} */
-    const DiscussChannel = this.env["discuss.channel"];
-
     const { channel_id } = await parseRequestParams(request);
-    const channel = DiscussChannel.search([["id", "=", channel_id]]);
+    const channel = find_channel(channel_id);
     if (!channel.length) {
         return;
     }
@@ -294,11 +307,12 @@ async function discuss_channel_info(request) {
 registerRoute("/discuss/channel/members", discuss_channel_members);
 /** @type {RouteCallback} */
 async function discuss_channel_members(request) {
-    /** @type {import("mock_models").DiscussChannel} */
-    const DiscussChannel = this.env["discuss.channel"];
-
     const { channel_id, known_member_ids } = await parseRequestParams(request);
-    return DiscussChannel._load_more_members([channel_id], known_member_ids);
+    const channel = find_channel(channel_id);
+    if (!channel.length) {
+        return;
+    }
+    return channel._load_more_members([channel_id], known_member_ids);
 }
 
 registerRoute("/discuss/channel/messages", discuss_channel_messages);
@@ -315,6 +329,10 @@ async function discuss_channel_messages(request) {
         limit = 30,
         search_term,
     } = await parseRequestParams(request);
+    const channel = find_channel(channel_id);
+    if (!channel.length) {
+        return;
+    }
     const domain = [
         ["res_id", "=", channel_id],
         ["model", "=", "discuss.channel"],
@@ -354,6 +372,10 @@ async function discuss_channel_sub_channel_fetch(request) {
     /** @type {import("mock_models").MailMessage} */
     const MailMessage = this.env["mail.message"];
     const { parent_channel_id, before, limit } = await parseRequestParams(request);
+    const [channel] = find_channel(parent_channel_id);
+    if (!channel) {
+        return;
+    }
     const domain = [["parent_channel_id", "=", parent_channel_id]];
     if (before) {
         domain.push(["id", "<", before]);
@@ -439,6 +461,10 @@ async function discuss_channel_pins(request) {
     const MailMessage = this.env["mail.message"];
 
     const { channel_id } = await parseRequestParams(request);
+    const channel = find_channel(channel_id);
+    if (!channel.length) {
+        return;
+    }
     const messageIds = MailMessage.search([
         ["model", "=", "discuss.channel"],
         ["res_id", "=", channel_id],
@@ -566,6 +592,22 @@ async function mail_link_preview(request) {
             "mail.record/insert",
             new mailDataHelpers.Store(MailLinkPreview.browse(linkPreviewId)).get_result()
         );
+    } else {
+        const linkPreviewIds = MailLinkPreview.search([["message_id", "=", message_id]]);
+        for (const linkPreviewId of linkPreviewIds) {
+            BusBus._sendone(
+                MailMessage._bus_notification_target(message_id),
+                "mail.record/insert",
+                new mailDataHelpers.Store(MailMessage.browse(message_id), {
+                    linkPreviews: mailDataHelpers.Store.many(
+                        MailLinkPreview.browse(linkPreviewId),
+                        "DELETE",
+                        makeKwArgs({ only_id: true })
+                    ),
+                }).get_result()
+            );
+        }
+        MailLinkPreview.unlink(linkPreviewIds);
     }
 }
 
@@ -698,7 +740,7 @@ async function mail_message_update_content(request) {
     /** @type {import("mock_models").MailMessage} */
     const MailMessage = this.env["mail.message"];
 
-    const { attachment_ids, body, message_id } = await parseRequestParams(request);
+    const { attachment_ids, body, message_id, ...kwargs } = await parseRequestParams(request);
     const [message] = MailMessage.browse(message_id);
     const msg_values = {};
     if (body !== null) {
@@ -722,23 +764,30 @@ async function mail_message_update_content(request) {
         );
         msg_values.attachment_ids = attachment_ids;
     }
+    if ("subject" in kwargs) {
+        msg_values.subject = kwargs.subject;
+    }
     MailMessage.write([message_id], msg_values);
     if (body === "" && attachment_ids.length === 0) {
         MailMessage.write([message_id], { pinned_at: false });
         MailMessage._cleanup_side_records([message_id]);
     }
+    const res = {
+        attachment_ids: mailDataHelpers.Store.many(IrAttachment.browse(message.attachment_ids)),
+        body: message.body,
+        pinned_at: message.pinned_at,
+        recipients: mailDataHelpers.Store.many(
+            this.env["res.partner"].browse(message.partner_ids),
+            makeKwArgs({ fields: ["avatar_128", "name"] })
+        ),
+    };
+    if ("subject" in kwargs) {
+        res.subject = message.subject;
+    }
     BusBus._sendone(
         MailMessage._bus_notification_target(message.id),
         "mail.record/insert",
-        new mailDataHelpers.Store(MailMessage.browse(message.id), {
-            attachment_ids: mailDataHelpers.Store.many(IrAttachment.browse(message.attachment_ids)),
-            body: message.body,
-            pinned_at: message.pinned_at,
-            recipients: mailDataHelpers.Store.many(
-                this.env["res.partner"].browse(message.partner_ids),
-                makeKwArgs({ fields: ["avatar_128", "name"] })
-            ),
-        }).get_result()
+        new mailDataHelpers.Store(MailMessage.browse(message.id), res).get_result()
     );
     return new mailDataHelpers.Store(
         MailMessage.browse(message_id),
@@ -820,10 +869,13 @@ async function session_update_and_broadcast(request) {
 
     const { session_id, values } = await parseRequestParams(request);
     const [session] = DiscussChannelRtcSession.search_read([["id", "=", session_id]]);
+    if (!session) {
+        return;
+    }
     const [currentChannelMember] = DiscussChannelMember.search_read([
         ["id", "=", session.channel_member_id[0]],
     ]);
-    if (session && currentChannelMember.partner_id[0] === serverState.partnerId) {
+    if (currentChannelMember.partner_id[0] === serverState.partnerId) {
         DiscussChannelRtcSession._update_and_broadcast(session.id, values);
     }
 }

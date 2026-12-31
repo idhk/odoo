@@ -13,11 +13,11 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from odoo.exceptions import UserError
 
-from odoo.addons.l10n_pl_edi.exceptions import KSeFRateLimitError
+from odoo.addons.l10n_pl_edi.exceptions import KSeFRateLimitError, KSeFTimeoutError, KSeFUnavailableError
 
 
 _logger = logging.getLogger(__name__)
-TIMEOUT = 10
+TIMEOUT = 30
 
 
 class KsefApiService:
@@ -25,10 +25,10 @@ class KsefApiService:
         self.company = company
         self.env = company.env
         self.mode = self.env['ir.config_parameter'].sudo().get_param('l10n_pl_edi_ksef.mode') or 'prod'
-        self.refresh_token = company.l10n_pl_edi_refresh_token
         self.api_url = self._get_api_url()
-        self.raw_symmetric_key = base64.b64decode(company.l10n_pl_edi_session_key) if company.l10n_pl_edi_session_key else None
-        self.raw_iv = base64.b64decode(company.l10n_pl_edi_session_iv) if company.l10n_pl_edi_session_iv else None
+        company_sudo = company.sudo()
+        self.raw_symmetric_key = base64.b64decode(company_sudo.l10n_pl_edi_session_key) if company_sudo.l10n_pl_edi_session_key else None
+        self.raw_iv = base64.b64decode(company_sudo.l10n_pl_edi_session_iv) if company_sudo.l10n_pl_edi_session_iv else None
 
     def _get_api_url(self):
         """Gets the correct KSeF API URL from the company's settings."""
@@ -42,6 +42,19 @@ class KsefApiService:
             'Content-Type': 'application/json',
         }
 
+    @staticmethod
+    def _get_request_error_class(error):
+        """ Return the exception class matching a failed request: KSeFUnavailableError (or its
+        KSeFTimeoutError subclass) when KSeF could not be reached or failed on its side, UserError otherwise.
+        """
+        if isinstance(error, requests.exceptions.Timeout):
+            return KSeFTimeoutError
+        if isinstance(error, requests.exceptions.ConnectionError) or (
+            error.response is not None and error.response.status_code >= 500
+        ):
+            return KSeFUnavailableError
+        return UserError
+
     def _make_request(self, method, endpoint, is_auth_retry=False, **kwargs):
         """
         Helper method to make authenticated requests, handling token refresh on 401.
@@ -52,7 +65,7 @@ class KsefApiService:
         """
         kwargs.setdefault('headers', {})
         kwargs.setdefault('timeout', TIMEOUT)
-        kwargs['headers'].update(self._make_headers(self.company.l10n_pl_edi_access_token))
+        kwargs['headers'].update(self._make_headers(self.company.sudo().l10n_pl_edi_access_token))
         try:
             response = requests.request(method, endpoint, **kwargs)
 
@@ -71,7 +84,7 @@ class KsefApiService:
         except requests.exceptions.RequestException as e:
             error_text = e.response.text if e.response is not None else str(e)
             _logger.exception("KSeF API request failed: %s", error_text)
-            raise UserError(self.env._("KSeF API Error: %s", error_text))
+            raise self._get_request_error_class(e)(self.env._("KSeF API Error: %s", error_text))
 
     def _get_public_keys(self):
         """
@@ -115,11 +128,11 @@ class KsefApiService:
             return public_keys
 
         except requests.exceptions.RequestException as e:
-            raise UserError(self.env._("Could not fetch KSeF public keys: %s", e.response.text if e.response else e))
+            raise self._get_request_error_class(e)(self.env._("Could not fetch KSeF public keys: %s", e.response.text if e.response is not None else e))
 
     def open_ksef_session(self):
         """Builds the encrypted request and opens an interactive session, with one retry on token expiry."""
-        if self.company.l10n_pl_edi_session_id and self.get_session_status().get('code') == 100:
+        if self.company.sudo().l10n_pl_edi_session_id and self.get_session_status().get('code') == 100:
             return
         self.raw_symmetric_key = os.urandom(32)
         self.raw_iv = os.urandom(16)
@@ -153,16 +166,23 @@ class KsefApiService:
                 'l10n_pl_edi_session_key': base64.b64encode(self.raw_symmetric_key),
                 'l10n_pl_edi_session_iv': base64.b64encode(self.raw_iv),
             })
+        except KSeFTimeoutError as e:
+            raise KSeFTimeoutError(self.env._("Failed to open KSeF session: %s", e))
+        except KSeFUnavailableError as e:
+            raise KSeFUnavailableError(self.env._("Failed to open KSeF session: %s", e))
+        except KSeFRateLimitError as e:
+            raise KSeFRateLimitError(self.env._("Failed to open KSeF session: %s", e), retry_after=e.retry_after)
         except UserError as e:
             raise UserError(self.env._("Failed to open KSeF session: %s", e))
 
     def refresh_access_token(self):
         """Uses a refresh token to obtain a new access token and updates the service and company."""
-        if not self.refresh_token:
+        refresh_token = self.company.sudo().l10n_pl_edi_refresh_token
+        if not refresh_token:
             raise UserError(self.env._("No refresh token found to renew the session."))
 
         endpoint = f"{self.api_url}/auth/token/refresh"
-        headers = self._make_headers(self.refresh_token)
+        headers = self._make_headers(refresh_token)
 
         try:
             response = requests.post(endpoint, headers=headers, timeout=TIMEOUT)
@@ -173,17 +193,19 @@ class KsefApiService:
             if not new_access_token:
                 raise UserError(self.env._("Failed to retrieve a new access token from KSeF response."))
 
-            self.company.l10n_pl_edi_access_token = new_access_token
+            self.company.sudo().write({'l10n_pl_edi_access_token': new_access_token})
             _logger.info("KSeF access token successfully refreshed.")
             return new_access_token
 
         except requests.exceptions.RequestException as e:
-            error_text = e.response.text if e.response else str(e)
+            error_text = e.response.text if e.response is not None else str(e)
             _logger.exception("Failed to refresh KSeF access token: %s", error_text)
             raise UserError(self.env._("Failed to refresh KSeF access token. You may need to re-authenticate manually. Error: %s", error_text))
 
-    def send_invoice(self, xml_content_bytes):
-        """Encrypts a single invoice and sends it within an open session."""
+    def send_invoice(self, xml_content_bytes, offline_mode=False):
+        """Encrypts a single invoice and sends it within an open session.
+        :param offline_mode: True for an invoice issued in an offline mode (e.g. Offline24) and submitted afterwards.
+        """
         padder = sym_padding.PKCS7(128).padder()
         padded_data = padder.update(xml_content_bytes) + padder.finalize()
         cipher = Cipher(algorithms.AES(self.raw_symmetric_key), modes.CBC(self.raw_iv))
@@ -197,8 +219,10 @@ class KsefApiService:
             'encryptedInvoiceSize': len(encrypted_data),
             'encryptedInvoiceContent': base64.b64encode(encrypted_data).decode('utf-8'),
         }
+        if offline_mode:
+            payload['offlineMode'] = True
 
-        endpoint = f"{self.api_url}/sessions/online/{self.company.l10n_pl_edi_session_id}/invoices"
+        endpoint = f"{self.api_url}/sessions/online/{self.company.sudo().l10n_pl_edi_session_id}/invoices"
         headers = {'Content-Type': 'application/json'}
 
         response = self._make_request(
@@ -211,11 +235,12 @@ class KsefApiService:
 
     def close_ksef_session(self):
         """Closes an interactive session."""
-        if not self.company.l10n_pl_edi_session_id:
+        session_id = self.company.sudo().l10n_pl_edi_session_id
+        if not session_id:
             _logger.warning("No KSeF session data found to close.")
             return
 
-        endpoint = f"{self.api_url}/sessions/online/{self.company.l10n_pl_edi_session_id}/close"
+        endpoint = f"{self.api_url}/sessions/online/{session_id}/close"
         try:
             self._make_request('POST', endpoint)
             _logger.info("KSeF session closed gracefully")
@@ -229,41 +254,68 @@ class KsefApiService:
             ], False))
 
     def get_session_status(self):
-        if not self.company.l10n_pl_edi_session_id:
+        session_id = self.company.sudo().l10n_pl_edi_session_id
+        if not session_id:
             raise UserError(self.env._("No active KSeF session found. Please open a session first."))
-        endpoint = f"{self.api_url}/sessions/{self.company.l10n_pl_edi_session_id}"
+        endpoint = f"{self.api_url}/sessions/{session_id}"
         try:
             response = self._make_request('GET', endpoint)
             return response.json().get('status')
+        except KSeFTimeoutError as e:
+            raise KSeFTimeoutError(self.env._("Failed to check KSeF session: %s", e))
+        except KSeFUnavailableError as e:
+            raise KSeFUnavailableError(self.env._("Failed to check KSeF session: %s", e))
         except UserError as e:
             raise UserError(self.env._("Failed to check KSeF session: %s", e))
 
-    def get_invoices_status(self, page_size=100, page_offset=0):
+    def get_invoices_status(self, page_size=100, page_offset=0, session_id=None, continuation_token=None):
         """
-        Gets the status of all invoices sent within the current session (paginated).
-        Corresponds to: GET /api/v2/sessions/online/{referenceNumber}/invoices
+        Gets one page of the status of the invoices sent within a session (the current one by default).
+        Corresponds to: GET /api/v2/sessions/{referenceNumber}/invoices
+        The endpoint paginates with the continuation token of the previous page, page_offset is ignored.
         """
-        if not self.company.l10n_pl_edi_session_id:
+        session_id = session_id or self.company.sudo().l10n_pl_edi_session_id
+        if not session_id:
             raise UserError(self.env._("No active KSeF session found. Please open a session first."))
 
-        endpoint = f"{self.api_url}/sessions/online/{self.company.l10n_pl_edi_session_id}/invoices"
-        params = {'pageSize': page_size, 'pageOffset': page_offset}
-        response = self._make_request('GET', endpoint, params=params)
+        endpoint = f"{self.api_url}/sessions/{session_id}/invoices"
+        headers = {'x-continuation-token': continuation_token} if continuation_token else {}
+        response = self._make_request('GET', endpoint, params={'pageSize': page_size}, headers=headers)
         return response.json()
+
+    @staticmethod
+    def get_invoice_hash(xml_content_bytes):
+        return base64.b64encode(hashlib.sha256(xml_content_bytes).digest()).decode()
+
+    def find_invoice_in_session(self, invoice_hash, session_id):
+        """ Return the status of the invoice of the session whose hash is invoice_hash, None if there is none. """
+        continuation_token = None
+        while True:
+            response = self.get_invoices_status(
+                page_size=1000,
+                session_id=session_id,
+                continuation_token=continuation_token,
+            )
+            for invoice in response.get('invoices', []):
+                if invoice.get('invoiceHash') == invoice_hash:
+                    return invoice
+            continuation_token = response.get('continuationToken')
+            if not continuation_token:
+                return None
 
     def get_invoice_status(self, invoice_reference_number, session_id=None):
         """
         Gets the processing status of a specific invoice within the current session.
         :param invoice_reference_number: The 'invoiceReferenceNumber' returned by the send_invoice response.
         """
-        session_id = session_id or self.company.l10n_pl_edi_session_id
+        session_id = session_id or self.company.sudo().l10n_pl_edi_session_id
         endpoint = f"{self.api_url}/sessions/{session_id}/invoices/{invoice_reference_number}"
 
         response = self._make_request('GET', endpoint)
         return response.json()
 
     def get_invoice_upo(self, invoice_reference_number, session_id=None):
-        session_id = session_id or self.company.l10n_pl_edi_session_id
+        session_id = session_id or self.company.sudo().l10n_pl_edi_session_id
         endpoint = f"{self.api_url}/sessions/{session_id}/invoices/{invoice_reference_number}/upo"
         response = self._make_request('GET', endpoint)
         return response.content
@@ -276,7 +328,7 @@ class KsefApiService:
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
-            raise UserError(self.env._("Failed to get challenge code: %s", e.response.text if e.response else e))
+            raise UserError(self.env._("Failed to get challenge code: %s", e.response.text if e.response is not None else e))
 
     def authenticate_xades(self, signed_xml):
         """Sends a XAdES signed challenge to authenticate."""
@@ -287,7 +339,7 @@ class KsefApiService:
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
-            raise UserError(self.env._("Failed to authenticate with XAdES: %s", e.response.text if e.response else e))
+            raise UserError(self.env._("Failed to authenticate with XAdES: %s", e.response.text if e.response is not None else e))
 
     def authenticate_token(self, nip, challenge, encrypted_token_b64):
         """Starts authentication using a KSeF token."""
@@ -302,7 +354,7 @@ class KsefApiService:
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
-            raise UserError(self.env._("Failed to start token authentication: %s", e.response.text if e.response else e))
+            raise UserError(self.env._("Failed to start token authentication: %s", e.response.text if e.response is not None else e))
 
     def check_auth_status(self, ref_number, temp_token):
         """Checks auth status with a retry loop for pending statuses."""
@@ -329,7 +381,7 @@ class KsefApiService:
                     status_description=status_description
                 ))
             except requests.exceptions.RequestException as e:
-                raise UserError(self.env._("Failed to check KSeF auth status: %s", e.response.text if e.response else e))
+                raise UserError(self.env._("Failed to check KSeF auth status: %s", e.response.text if e.response is not None else e))
 
         raise UserError(self.env._("KSeF Authentication timed out. Please try again in a moment."))
 
@@ -342,7 +394,7 @@ class KsefApiService:
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
-            raise UserError(self.env._("Failed to redeem token: %s", e.response.text if e.response else e))
+            raise UserError(self.env._("Failed to redeem token: %s", e.response.text if e.response is not None else e))
 
     def query_invoice_metadata(self, query_criteria, page_size=100, page_offset=0):
         endpoint = f"{self.api_url}/invoices/query/metadata"
